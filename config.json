@@ -6,7 +6,7 @@
   "tg_image": false,
   "tg_image_buttons": true,
   "tg_text": true,
-  "tg_html": true,
+  "tg_html": false,
   "browser_path": "",
   "tg_preview_top": true,
   "total_picks": 20,

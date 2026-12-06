@@ -1,7 +1,7 @@
 # 📰 뉴스 클리핑 (Morning Clipping)
 
 물류·항공·해운 / 에너지 / 지배구조·지주회사 뉴스를 매일 아침 모아
-중요도 순으로 20건을 골라 **텔레그램(카드형 텍스트 + 대시보드 파일)**으로 보내고,
+중요도 순으로 20건을 골라 **텔레그램(카드형 텍스트 + 그날 대시보드 링크·버튼)**으로 보내고,
 **웹 대시보드**를 GitHub Pages에 올립니다.
 
 - 대시보드: https://jayryu77-analyst.github.io/news-clipping/
@@ -57,7 +57,7 @@
 | `total_picks` | 하루 전체 기사 수 (기본 20) |
 | `min_per_category` / `max_per_category` | 분야별 최소·최대 (기본 3~8), 그 사이는 중요도순 자동 배분 |
 | `tg_style` | `card`(기본) / `brief` / `compact` |
-| `tg_text` / `tg_html` / `tg_image` | 텍스트 / 대시보드 파일 / 요약 이미지 전송 여부 |
+| `tg_text` / `tg_html` / `tg_image` | 텍스트 / 대시보드 파일 첨부(기본 끔, 링크로 대체) / 요약 이미지 전송 여부 |
 | `send_on_fallback` | `false`면 Claude 실패한 날 그룹 전송 보류 (개인 대화방으로 알림) |
 | `lookback_hours` | 수집 기간 (기본 24시간, 월요일 72시간) |
 

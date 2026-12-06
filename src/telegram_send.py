@@ -69,6 +69,14 @@ def _article_brief(i: int, a: dict) -> str:
     return line
 
 
+def dashboard_link(result: dict, cfg: dict) -> str:
+    """그날 날짜 페이지 주소 (지난 메시지를 눌러도 그날 클리핑이 열림)."""
+    base = (cfg.get("dashboard_url") or "").strip()
+    if not base:
+        return ""
+    return base.rstrip("/") + f"/{result['date']}.html"
+
+
 def vlen(t: str) -> int:
     """텔레그램 글자 수 기준: 태그·링크 주소는 빼고 보이는 글자만."""
     return len(html.unescape(re.sub(r"<[^>]+>", "", t)))
@@ -78,8 +86,11 @@ def build_messages(result: dict, cfg: dict) -> list[str]:
     """style=card(기본): 카테고리별 카드형 / compact: 한 줄 요약형. 4000자 넘으면 분할."""
     style = cfg.get("tg_style", "brief")
     total = sum(len(c["picks"]) for c in result["categories"])
+    dash = dashboard_link(result, cfg)
     head = (f"<b>{e(cfg['author_header'])}</b>\n"
             f"📰 <b>{e(result['date_label'])} 아침 뉴스 클리핑</b>\n")
+    if dash:
+        head += f"📊 <a href=\"{html.escape(dash)}\">대시보드에서 한눈에 보기</a>\n"
     if style in ("card", "brief"):
         briefs = [f"{c['icon']} {e(c['brief'])}" for c in result["categories"] if c.get("brief")]
         if briefs:
@@ -105,8 +116,8 @@ def build_messages(result: dict, cfg: dict) -> list[str]:
 
     tail = f"{LINE}\n" if style == "card" else ""
     tail += f"<i>수집 {result.get('collected', 0)}건 → {total}건 선정</i>"
-    if cfg.get("dashboard_url"):
-        tail += f"\n📊 <a href=\"{html.escape(cfg['dashboard_url'])}\">대시보드에서 전체 보기</a>"
+    if dash:
+        tail += f"\n📊 <a href=\"{html.escape(dash)}\">대시보드에서 전체 보기</a>"
     tail += f"\n\n{e(cfg['channel_footer'])}"
 
     msgs, cur = [], head + "\n"
@@ -128,7 +139,8 @@ def top_preview_url(result: dict) -> str:
     return picks[0]["url"] if picks else ""
 
 
-def send(messages: list[str], chat_id: str | None = None, preview_url: str = "") -> bool:
+def send(messages: list[str], chat_id: str | None = None, preview_url: str = "",
+         last_markup: dict | None = None) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = (chat_id or os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
     if not token or not chat:
@@ -143,8 +155,8 @@ def send(messages: list[str], chat_id: str | None = None, preview_url: str = "")
             try:
                 r = requests.post(
                     f"https://api.telegram.org/bot{token}/sendMessage",
-                    json={"chat_id": chat, "text": m, "parse_mode": "HTML",
-                          "link_preview_options": lp},
+                    json={"chat_id": chat, "text": m, "parse_mode": "HTML", "link_preview_options": lp,
+                          **({"reply_markup": last_markup} if last_markup and idx == len(messages) - 1 else {})},
                     timeout=15,
                 )
                 if r.ok:

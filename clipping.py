@@ -165,8 +165,11 @@ def main():
             # 이미지가 실패했거나 tg_text=true 이면 텍스트 메시지도 전송
             if not photo_ok or cfg.get("tg_text", True):
                 use_preview = cfg.get("tg_preview_top", True) and not png
+                dash = telegram_send.dashboard_link(result, cfg)
+                button = {"inline_keyboard": [[{"text": "📊 대시보드 전체 보기", "url": dash}]]} if dash else None
                 telegram_send.send(telegram_send.build_messages(result, cfg),
-                                   preview_url=telegram_send.top_preview_url(result) if use_preview else "")
+                                   preview_url=telegram_send.top_preview_url(result) if use_preview else "",
+                                   last_markup=button)
             if cfg.get("tg_html", True):
                 share = OUT_DIR / f"share_{result['date']}.html"
                 telegram_send.send_document(
