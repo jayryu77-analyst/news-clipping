@@ -1,0 +1,45 @@
+name: telegram-commands
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"        # 5분마다 텔레그램 명령 확인 (GitHub 사정에 따라 지연될 수 있음)
+  workflow_dispatch:
+
+concurrency:
+  group: telegram-commands
+  cancel-in-progress: false
+
+permissions:
+  actions: write                 # clipping.yml 실행 + 실행 기록 조회
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: commands.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q requests
+
+      - id: cmd
+        name: 명령 확인
+        env:
+          TZ: Asia/Seoul
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python commands.py
+
+      - name: 클리핑 실행 요청
+        if: steps.cmd.outputs.mode != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clipping.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=${{ steps.cmd.outputs.mode }}

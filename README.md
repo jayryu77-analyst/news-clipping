@@ -43,9 +43,20 @@
 
 실행 기록·오류도 같은 화면에서 확인할 수 있습니다.
 
-### 텔레그램 명령 (Cloudflare Worker 연결 후)
-봇 개인 대화방에서 `/clip` `/preview` `/resend` `/status` `/help`
-→ 설정 방법은 `cloudflare/worker.js` 맨 위 설명 참고
+### 텔레그램 명령
+**@MiraeTHEnewsBot 개인 대화방**에서 보내면 됨 (본인 대화방 명령만 처리, 그룹 멤버는 실행 불가)
+
+| 명령 | 동작 |
+|---|---|
+| `/clip` | 지금 수집해서 그룹으로 전송 |
+| `/preview` | 지금 수집해서 나에게만 전송 |
+| `/resend` | 오늘 결과 재전송 (재수집 없음) |
+| `/status` | 최근 실행 상태 |
+| `/help` | 명령 안내 |
+
+- 5분마다 명령을 확인함 (`.github/workflows/commands.yml`) → 실행까지 보통 5~15분
+- 20분 넘게 지난 명령은 뒤늦게 실행하지 않고 안내만 보냄
+- 즉시 반응이 필요하면 `cloudflare/worker.js` 방식으로 바꿀 수 있음 (Cloudflare 설정 필요)
 
 ---
 
