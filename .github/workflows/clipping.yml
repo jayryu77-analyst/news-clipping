@@ -1,0 +1,80 @@
+name: news-clipping
+
+on:
+  schedule:
+    - cron: "30 21 * * *"        # 매일 06:30 KST (UTC 21:30). 서버 혼잡 시 몇 분 지연될 수 있음
+  workflow_dispatch:              # GitHub 앱 'Run workflow' 버튼 / 텔레그램 명령(Worker)에서 실행
+    inputs:
+      mode:
+        description: "send = 그룹 전송 / preview = 나에게만 / resend = 오늘 결과 재전송"
+        type: choice
+        options: [send, preview, resend]
+        default: send
+
+concurrency:
+  group: clipping
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul
+      PYTHONUTF8: "1"
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+      NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+      NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: 뉴스 클리핑 실행
+        run: |
+          MODE="${{ github.event.inputs.mode || 'send' }}"
+          echo "mode=$MODE"
+          case "$MODE" in
+            preview) python clipping.py --to-admin ;;
+            resend)  python clipping.py --resend ;;
+            *)       python clipping.py ;;
+          esac
+
+      - name: 결과 저장 (data, output)
+        if: always()
+        run: |
+          git config user.name  "clipping-bot"
+          git config user.email "clipping-bot@users.noreply.github.com"
+          mkdir -p data output
+          git add data output
+          git diff --cached --quiet || (git commit -m "clipping $(date +%F_%H%M)" && git push)
+
+      - name: 대시보드 업로드
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+  pages:
+    needs: clip
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true       # Pages 설정 전이어도 클리핑 전송에는 영향 없음
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+# CLAUDE.md — 뉴스 클리핑 v2
+
+## 목적
+매일 06:00 KST, 3개 섹터(물류·항공·해운 / 에너지 / 지배구조·지주회사) 뉴스를 수집해
+카테고리별 Top 5 선정 → 날짜별 HTML 대시보드 → 텔레그램 자동 전송.
+사용자: 셀사이드 애널리스트(운송·에너지·지주). 코딩 입문자이므로 쉬운 설명·깔끔한 파일 정리 우선.
+
+## 구조 / 흐름
+- `clipping.py` : 진입점. collect → rank → write_dashboard → telegram send
+- `src/collector.py` : 네이버 뉴스 API(description=요약문, originallink) + Google News RSS(ko/en). 중복 시 요약문 있는 쪽 정보로 병합
+- `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
+- `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html
+- `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
+- `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
+- 실행: GitHub Actions `.github/workflows/clipping.yml` — 매일 06:30 KST(cron 30 21 * * * UTC) + workflow_dispatch(mode=send/preview/resend)
+- 결과 data/·output/ 은 워크플로가 저장소에 커밋, output/ 은 GitHub Pages로 게시 (dashboard_url)
+- 텔레그램 명령: cloudflare/worker.js (웹훅 → workflow_dispatch). ADMIN_CHAT_ID 에서 온 명령만 처리
+- 비밀값: GitHub Secrets 6개 (ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ADMIN_CHAT_ID, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET)
+- PC(윈도우) 실행 파일(*.bat, install_schedule.ps1)은 보조용. 클라우드와 동시에 예약 실행하지 말 것(중복 전송)
+
+## 규칙
+- 텔레그램 문체: 음슴체, 첫 줄 "미래에셋 류제현", 끝 "t.me/RYU_THE"
+- 비밀키는 `.env`에만. config.json·코드에 키 넣지 말 것
+- 외부 패키지는 requests만 (설치 부담 최소화)
+- .bat/.ps1은 ASCII 전용 + CRLF (윈도우 인코딩 문제 방지)
+- 요약 근거는 제목+요약문만. 원문에 없는 숫자가 든 요약 줄은 코드로 삭제(_grounded). 요약문 없는 기사는 basis=title → '제목 기반' 표시
+
+## 이전 버전
+`../news_telegram_bot/` = v1 (NewsAPI 영문, 명령어형 봇). 참고용으로만 보관.

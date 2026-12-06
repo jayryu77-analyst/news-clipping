@@ -1,0 +1,235 @@
+"""텔레그램 전송: HTML 모드 (제목에 원문 링크 내장, 특수문자 이스케이프 문제 없음)."""
+import html
+import json
+import re
+import logging
+import os
+import time
+
+import requests
+
+log = logging.getLogger("telegram")
+LIMIT = 4000
+NUM = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣"]
+
+
+def e(s: str) -> str:
+    return html.escape(s or "", quote=False)
+
+
+LINE = "━━━━━━━━━━"
+
+
+def _stars(score: int) -> str:
+    k = max(1, min(5, round(score / 2)))
+    return "★" * k + "☆" * (5 - k)
+
+
+def _article_card(i: int, a: dict) -> str:
+    """카드형: 번호·제목(원문 링크) / 출처·중요도·태그 / 인용 블록 요약."""
+    title = a.get("title_ko") or a["title"]
+    hot = " 🔥" if a.get("score", 0) >= 8 else ""
+    num = NUM[i] if i < len(NUM) else f"{i+1}."
+    lines = [f"{num} <b><a href=\"{html.escape(a['url'])}\">{e(title)}</a></b>{hot}"]
+    meta = [e(a["source"])] if a.get("source") else []
+    meta.append(_stars(a.get("score", 5)))
+    if a.get("tag"):
+        meta.append("#" + e(a["tag"].replace(" ", "_")))
+    lines.append("<i>" + " · ".join(meta) + "</i>")
+    summ = a.get("summary") or []
+    if summ:
+        body = [f"▪️ {e(x)}" for x in summ[:-1]] + [f"💡 <b>{e(summ[-1])}</b>"] if len(summ) > 1 \
+            else [f"▪️ {e(summ[0])}"]
+        lines.append("<blockquote>" + "\n".join(body) + "</blockquote>")
+    elif a.get("snippet"):
+        snip = a["snippet"][:110] + ("…" if len(a["snippet"]) > 110 else "")
+        lines.append(f"<blockquote>{e(snip)}</blockquote>")
+    return "\n".join(lines)
+
+
+def _article_compact(i: int, a: dict) -> str:
+    title = a.get("title_ko") or a["title"]
+    num = NUM[i] if i < len(NUM) else f"{i+1}."
+    line = f"{num} <a href=\"{html.escape(a['url'])}\">{e(title)}</a>"
+    if a.get("source"):
+        line += f" <i>({e(a['source'])})</i>"
+    if a.get("tg_line"):
+        line += f"\n   └ {e(a['tg_line'])}"
+    return line
+
+
+def _article_brief(i: int, a: dict) -> str:
+    """간결형: '1. 제목(링크) 🔥' + 회색 기울임 한 줄(요약 · 언론사)."""
+    title = a.get("title_ko") or a["title"]
+    hot = " 🔥" if a.get("score", 0) >= 8 else ""
+    sub = " · ".join(x for x in [a.get("tg_line", ""), a.get("source", "")] if x)
+    line = f"{i+1}. <a href=\"{html.escape(a['url'])}\">{e(title)}</a>{hot}"
+    if sub:
+        line += f"\n<i>    └ {e(sub)}</i>"
+    return line
+
+
+def vlen(t: str) -> int:
+    """텔레그램 글자 수 기준: 태그·링크 주소는 빼고 보이는 글자만."""
+    return len(html.unescape(re.sub(r"<[^>]+>", "", t)))
+
+
+def build_messages(result: dict, cfg: dict) -> list[str]:
+    """style=card(기본): 카테고리별 카드형 / compact: 한 줄 요약형. 4000자 넘으면 분할."""
+    style = cfg.get("tg_style", "brief")
+    total = sum(len(c["picks"]) for c in result["categories"])
+    head = (f"<b>{e(cfg['author_header'])}</b>\n"
+            f"📰 <b>{e(result['date_label'])} 아침 뉴스 클리핑</b>\n")
+    if style in ("card", "brief"):
+        briefs = [f"{c['icon']} {e(c['brief'])}" for c in result["categories"] if c.get("brief")]
+        if briefs:
+            head += "\n<b>오늘의 핵심</b>\n<blockquote>" + "\n".join(briefs) + "</blockquote>\n"
+    blocks = []
+    for c in result["categories"]:
+        if not c["picks"]:
+            continue
+        if style == "brief":
+            parts = [f"{c['icon']} <b>{e(c['label'])}</b> <i>· {len(c['picks'])}건</i>"]
+            parts += [_article_brief(i, a) for i, a in enumerate(c["picks"])]
+            blocks.append("\n".join(parts) + "\n\n")
+        elif style == "card":
+            parts = [f"{LINE}\n{c['icon']} <b>{e(c['label'])}</b>  <code>TOP {len(c['picks'])}</code>\n{LINE}"]
+            parts += [_article_card(i, a) for i, a in enumerate(c["picks"])]
+            blocks.append("\n\n".join(parts) + "\n\n")
+        else:
+            parts = [f"\n{c['icon']} <b>{e(c['label'])}</b>"]
+            if c.get("brief"):
+                parts.append(f"<i>{e(c['brief'])}</i>")
+            parts += [_article_compact(i, a) for i, a in enumerate(c["picks"])]
+            blocks.append("\n".join(parts) + "\n")
+
+    tail = f"{LINE}\n" if style == "card" else ""
+    tail += f"<i>수집 {result.get('collected', 0)}건 → {total}건 선정</i>"
+    if cfg.get("dashboard_url"):
+        tail += f"\n📊 <a href=\"{html.escape(cfg['dashboard_url'])}\">대시보드에서 전체 보기</a>"
+    tail += f"\n\n{e(cfg['channel_footer'])}"
+
+    msgs, cur = [], head + "\n"
+    for b in blocks:
+        if vlen(cur) + vlen(b) > LIMIT and cur.strip():
+            msgs.append(cur.rstrip()); cur = b
+        else:
+            cur += b
+    if vlen(cur) + vlen(tail) > LIMIT:
+        msgs.append(cur.rstrip()); cur = ""
+    msgs.append((cur + tail).strip())
+    return msgs
+
+
+def top_preview_url(result: dict) -> str:
+    """첫 메시지에 띄울 링크 미리보기: 전체 최고점 기사 (구글 우회링크 말고 원문링크 우선)."""
+    picks = [a for c in result["categories"] for a in c["picks"]]
+    picks.sort(key=lambda a: (-a.get("score", 0), "news.google.com" in a["url"]))
+    return picks[0]["url"] if picks else ""
+
+
+def send(messages: list[str], chat_id: str | None = None, preview_url: str = "") -> bool:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = (chat_id or os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
+    if not token or not chat:
+        log.warning("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 미설정 → 전송 생략")
+        return False
+    ok = True
+    for idx, m in enumerate(messages):
+        lp = {"is_disabled": True}
+        if idx == 0 and preview_url:
+            lp = {"url": preview_url, "prefer_large_media": True, "show_above_text": False}
+        for attempt in range(3):
+            try:
+                r = requests.post(
+                    f"https://api.telegram.org/bot{token}/sendMessage",
+                    json={"chat_id": chat, "text": m, "parse_mode": "HTML",
+                          "link_preview_options": lp},
+                    timeout=15,
+                )
+                if r.ok:
+                    break
+                log.error("텔레그램 오류 %s: %s", r.status_code, r.text[:200])
+                if r.status_code == 429:
+                    time.sleep(int(r.json().get("parameters", {}).get("retry_after", 5)))
+                    continue
+                if r.status_code == 400:     # 형식 문제 → 링크 빼고 일반 텍스트로 재시도
+                    m = html.unescape(re.sub(r"<[^>]+>", "", m))
+                    r2 = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                                       json={"chat_id": chat, "text": m,
+                                             "disable_web_page_preview": True}, timeout=15)
+                    if r2.ok:
+                        break
+                ok = False
+                break
+            except requests.RequestException as ex:
+                log.warning("텔레그램 연결 실패(%d/3): %s", attempt + 1, ex)
+                time.sleep(3 * (attempt + 1))
+        else:
+            ok = False
+        time.sleep(1)
+    log.info("텔레그램 %d개 메시지 전송 %s", len(messages), "완료" if ok else "일부 실패")
+    return ok
+
+
+def link_buttons(result: dict, per_row: int = 4) -> dict:
+    """이미지 번호와 같은 원문 링크 버튼: 분야별로 [🚢1][🚢2]... 줄 단위 배치."""
+    rows = []
+    for c in result["categories"]:
+        btns = [{"text": f"{c['icon']}{i+1}", "url": a["url"]}
+                for i, a in enumerate(c["picks"]) if a.get("url", "").startswith("http")]
+        rows += [btns[j:j + per_row] for j in range(0, len(btns), per_row)]
+    return {"inline_keyboard": rows}
+
+
+def send_photo(png_path, caption: str = "", chat_id: str | None = None,
+               reply_markup: dict | None = None) -> bool:
+    """요약 이미지 전송 (캡션은 HTML, 1024자 이내)."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = (chat_id or os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
+    if not token or not chat or not png_path:
+        return False
+    for attempt in range(3):
+        try:
+            with open(png_path, "rb") as f:
+                data = {"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"}
+                if reply_markup:
+                    data["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", data=data,
+                                  files={"photo": ("clipping.png", f, "image/png")}, timeout=60)
+            if r.ok:
+                log.info("텔레그램 이미지 전송 완료")
+                return True
+            log.error("이미지 전송 오류 %s: %s", r.status_code, r.text[:200])
+            if r.status_code != 429:
+                return False
+            time.sleep(5)
+        except (requests.RequestException, OSError) as ex:
+            log.warning("이미지 전송 실패(%d/3): %s", attempt + 1, ex)
+            time.sleep(3)
+    return False
+
+
+def send_document(path, filename: str, caption: str = "", chat_id: str | None = None) -> bool:
+    """파일 첨부 전송 (대시보드 HTML 등)."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = (chat_id or os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
+    if not token or not chat or not path:
+        return False
+    for attempt in range(3):
+        try:
+            with open(path, "rb") as f:
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendDocument",
+                                  data={"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"},
+                                  files={"document": (filename, f, "text/html")}, timeout=60)
+            if r.ok:
+                log.info("텔레그램 파일 전송 완료: %s", filename)
+                return True
+            log.error("파일 전송 오류 %s: %s", r.status_code, r.text[:200])
+            if r.status_code != 429:
+                return False
+            time.sleep(5)
+        except (requests.RequestException, OSError) as ex:
+            log.warning("파일 전송 실패(%d/3): %s", attempt + 1, ex)
+            time.sleep(3)
+    return False

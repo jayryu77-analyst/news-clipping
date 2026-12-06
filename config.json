@@ -1,0 +1,78 @@
+{
+  "author_header": "미래에셋 류제현",
+  "channel_footer": "t.me/RYU_THE",
+  "dashboard_url": "https://jayryu77-analyst.github.io/news-clipping/",
+  "tg_style": "card",
+  "tg_image": false,
+  "tg_image_buttons": true,
+  "tg_text": true,
+  "tg_html": true,
+  "browser_path": "",
+  "tg_preview_top": true,
+  "total_picks": 20,
+  "min_per_category": 3,
+  "max_per_category": 8,
+  "send_on_fallback": false,
+  "lookback_hours": 24,
+  "monday_lookback_hours": 72,
+  "max_candidates_per_category": 60,
+  "skip_repeat_days": 3,
+  "claude_model": "claude-sonnet-5-5",
+
+  "categories": [
+    {
+      "id": "logistics",
+      "icon": "🚢",
+      "label": "물류·항공·해운",
+      "queries_ko": [
+        "해운 운임", "컨테이너 SCFI", "HMM 해운", "팬오션 벌크", "BDI 벌크선",
+        "대한항공", "아시아나 통합", "항공화물", "저비용항공 LCC", "인천공항 여객",
+        "CJ대한통운", "한진 물류", "택배 물류센터", "해운 관세 항만"
+      ],
+      "queries_en": [
+        "container shipping rates", "Maersk", "air cargo demand",
+        "dry bulk Baltic index", "tanker rates", "Red Sea shipping"
+      ],
+      "priority_keywords": [
+        "운임", "SCFI", "BDI", "HMM", "대한항공", "아시아나", "통합", "실적", "영업이익",
+        "항공화물", "유류할증", "파업", "인수", "합병", "수에즈", "홍해", "관세",
+        "freight", "rates", "Maersk", "cargo"
+      ]
+    },
+    {
+      "id": "energy",
+      "icon": "⚡",
+      "label": "에너지",
+      "queries_ko": [
+        "국제유가 OPEC", "LNG 가격", "한국전력 전기요금", "정제마진 정유",
+        "SK이노베이션", "S-Oil", "한국가스공사", "수소 연료전지", "원전 SMR", "호르무즈"
+      ],
+      "queries_en": [
+        "oil prices OPEC", "LNG market", "refining margins", "natural gas prices"
+      ],
+      "priority_keywords": [
+        "OPEC", "유가", "WTI", "브렌트", "LNG", "전기요금", "한전", "정제마진", "감산",
+        "증산", "호르무즈", "실적", "SMR", "수소", "가스요금",
+        "oil", "Brent", "LNG", "refining"
+      ]
+    },
+    {
+      "id": "governance",
+      "icon": "🏢",
+      "label": "지배구조·지주회사",
+      "queries_ko": [
+        "지주회사", "지배구조 개편", "상법 개정", "자사주 소각", "중복상장",
+        "행동주의 펀드", "주주제안 주주총회", "밸류업 공시", "공정위 대기업집단",
+        "한진칼", "SK㈜ 지주", "LG 지주회사", "HD현대 지주", "한화 지주", "LS 지주", "CJ 지주"
+      ],
+      "queries_en": [
+        "Korea corporate governance", "Korea value-up program"
+      ],
+      "priority_keywords": [
+        "지주", "지배구조", "상법", "자사주", "소각", "중복상장", "물적분할", "인적분할",
+        "합병", "행동주의", "주주제안", "밸류업", "배당", "공정위", "승계", "NAV", "할인율",
+        "governance", "activist", "value-up"
+      ]
+    }
+  ]
+}
