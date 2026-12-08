@@ -1,0 +1,444 @@
+{
+ "date": "2026-12-09",
+ "date_label": "12/09(수)",
+ "generated_at": "2026-12-09T06:20:41.534665+09:00",
+ "lookback_hours": 24,
+ "collected": 1872,
+ "mode": "claude",
+ "categories": [
+  {
+   "id": "logistics",
+   "icon": "🚢",
+   "label": "물류·항공·해운",
+   "brief": "17일 대한항공·아시아나 통합 D-8, 운임·운항 차질 이슈 부각",
+   "picks": [
+    {
+     "title": "\"잘가 색동 날개\"…아시아나 노조, 16일 김포공항서 고별 행사",
+     "url": "https://www.news1.kr/industry/general-industry/6380212",
+     "source": "뉴스1",
+     "lang": "ko",
+     "published": "2026-12-08T17:42:03+09:00",
+     "snippet": "아시아나 항공은 17일 통합 대한항공에 합병된다. 대한항공이 2024년 12월 아시아나 항공을 자회사로 인수한 지 2년 만에 합병 절차를 마무리하는 것이다. 통합 사는 직원 2만 8000여 명에 항공기 230여 대, 취항 도시 120여...",
+     "query": "아시아나 통합",
+     "category": "logistics",
+     "score": 8,
+     "title_ko": "아시아나 노조, 16일 김포공항서 고별 행사…17일 대한항공에 합병",
+     "summary": [
+      "아시아나항공은 17일 대한항공에 합병됨. 대한항공이 2024년 12월 자회사로 인수한 지 2년 만에 합병 절차를 마무리하는 것임.",
+      "통합 항공사는 직원 2만 8000여 명, 항공기 230여 대, 취항 도시 120여 곳 규모임."
+     ],
+     "tg_line": "아시아나항공은 17일 대한항공에 합병됨. 대한항공이 2024년 12…",
+     "tag": "항공/M&A",
+     "basis": "snippet"
+    },
+    {
+     "title": "[단독]아시아나 통합 앞둔 대한항공 , 美노선 운임 최대 35만원 올려",
+     "url": "https://www.donga.com/news/Economy/article/all/20261209/135165510/2",
+     "source": "동아일보",
+     "lang": "ko",
+     "published": "2026-12-09T04:34:00+09:00",
+     "snippet": "대한항공 이 아시아나항공과의 통합을 앞두고 주요 미국 노선의 왕복 운임을 최대 35만 원 인상한 것으로 확인됐다. 상대적으로 저렴했던 평일 운임도 주말 운임 수준으로 올려 통일했다. 독과점 방지를 위한 운임...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "[단독] 통합 앞둔 대한항공, 미국 노선 운임 최대 35만원 인상",
+     "summary": [
+      "대한항공이 아시아나 통합을 앞두고 주요 미국 노선 왕복 운임을 최대 35만 원 인상한 것으로 확인됨.",
+      "상대적으로 저렴했던 평일 운임도 주말 운임 수준으로 올려 통일함.",
+      "독과점 방지를 위한 운임 관리 논란이 불거질 수 있어 수익성 개선 기대와 규제 리스크가 동시에 존재함."
+     ],
+     "tg_line": "미국 노선 왕복 최대 35만원↑, 독과점 논란",
+     "tag": "항공/운임",
+     "basis": "snippet"
+    },
+    {
+     "title": "[단독] 통합 앞둔 대한항공· 아시아나 ‘기내식 대란’…주말 지연율 6...",
+     "url": "https://www.hani.co.kr/arti/economy/marketing/1291117.html",
+     "source": "한겨레",
+     "lang": "ko",
+     "published": "2026-12-08T19:52:00+09:00",
+     "snippet": "대한항공과 아시아나 항공이 17일 통합 출범을 앞두고 기내식 미탑재 등으로 지난 4일 이후 항공편이 하루 최대 60% 안팎 지연되는 등 대규모 운항 지연 사태가 빚어졌다. 이는 기내식과 서비스용품 업체의 교차 운영을...",
+     "query": "아시아나 통합",
+     "via": "naver",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "[단독] 통합 앞둔 대한항공·아시아나 '기내식 대란'…주말 지연율 60% 안팎",
+     "summary": [
+      "17일 통합 출범을 앞두고 기내식 미탑재 등으로 지난 4일 이후 항공편이 하루 최대 60% 안팎 지연되는 대규모 운항 지연이 발생함.",
+      "기내식·서비스용품 업체의 교차 운영 과정에서 문제가 생긴 것으로 지목됨.",
+      "통합 초기 운영 안정성과 고객 신뢰 훼손 여부가 관건임."
+     ],
+     "tg_line": "기내식 차질로 지연율 최대 60%, 통합 초기 부담",
+     "tag": "항공/운영",
+     "basis": "snippet"
+    },
+    {
+     "title": "대한항공 , 아시아나 통합에 '계열사 일감 몰아주기' 의혹",
+     "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734063",
+     "source": "EBN",
+     "lang": "ko",
+     "published": "2026-12-09T05:20:00+09:00",
+     "snippet": "대한항공 과 아시아나항공의 통합이 한진그룹 계열사의 일감 확대로 이어지고 있다. 아시아나항공 승무원들에게 지급하는 유니폼부터 복지용 생수 배송까지 한진택배를 이용하면서 물류업체 선정 과정과 계약단가의...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 6,
+     "title_ko": "대한항공, 아시아나 통합에 '계열사 일감 몰아주기' 의혹",
+     "summary": [
+      "통합 과정에서 한진그룹 계열사 일감이 확대되고 있음. 아시아나 승무원 유니폼부터 복지용 생수 배송까지 한진택배를 이용함.",
+      "물류업체 선정 과정과 계약단가의 적정성 문제가 제기됨.",
+      "지배구조·내부거래 관련 규제 및 여론 리스크 요인임."
+     ],
+     "tg_line": "한진택배 일감 확대, 내부거래 논란",
+     "tag": "지배구조",
+     "basis": "snippet"
+    },
+    {
+     "title": "컨테이너 운임 한 달째 내리막…KCCI, 4300p 붕괴",
+     "url": "https://www.dailian.co.kr/news/view/1724699/?sc=Naver",
+     "source": "데일리안",
+     "lang": "ko",
+     "published": "2026-12-08T16:22:00+09:00",
+     "snippet": "상하이발 컨테이너 운임지수( SCFI )은 상승했다. 지난 4일 기준 SCFI 는 3606.44p로 전주 대비 36.9p(1.03%) 올랐다. 해진공 분석에 따르면 SCFI 는 미주항로 운임 하락에도 불구하고, 유럽·지중해 항로 운임 상승세가 지속되는...",
+     "query": "컨테이너 SCFI",
+     "via": "naver",
+     "category": "logistics",
+     "score": 6,
+     "title_ko": "컨테이너 운임 한 달째 내리막…KCCI 4300p 붕괴",
+     "summary": [
+      "부산발 컨테이너 운임지수 KCCI가 한 달째 하락하며 4300p를 하회함.",
+      "상하이발 SCFI는 지난 4일 3606.44p로 전주 대비 36.9p(1.03%) 상승함.",
+      "미주항로 운임은 하락했으나 유럽·지중해 항로 운임 상승세가 지속되며 항로별 차별화가 나타남."
+     ],
+     "tg_line": "KCCI 4300p 붕괴, SCFI는 유럽항로로 반등",
+     "tag": "해운/운임",
+     "basis": "snippet"
+    },
+    {
+     "title": "Strong demand helps ECSA-US freight rates climb to nearly two-year high",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNGlLYkdtVWFiSjZQaExaSUNkWnl6aHczNzYwdnhDZkpFVVB6LXMwR3dLUzZqNmJYRjNSekd6czFTamtCd0JrYUVhNHYxMTdKMjFHdEg0NWlFSnVKVi1TVkdSQjJ4TFhjMDJmcDBaXy04NjJnVEVwZF9IR2ZMSHZFWHluUHR0STZFaEVfdkpBWU1qeDR4UExqdnhYREtYckFMeGFranlvYzdfVXc?oc=5",
+     "source": "Journal of Commerce",
+     "lang": "en",
+     "published": "2026-12-09T04:45:00+09:00",
+     "snippet": "",
+     "query": "container shipping rates",
+     "category": "logistics",
+     "score": 5,
+     "title_ko": "Strong demand helps ECSA-US freight rates climb to nearly two-year high",
+     "summary": [],
+     "tg_line": "",
+     "tag": "해운/운임",
+     "basis": "title"
+    },
+    {
+     "title": "수에즈 열렸지만 운임은 고공행진 … HMM, 실적 호조 이어간다",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQnliSmN1Y2wxd19GWWstU3pnWnFhZEFnbUFBc0NYOGhTN0JIT1JRTkttXzU3ZHczZlBBZDlyeGVXejBTaTItV0Iyb3djekFtR2JQN2ltdlB0RTVhUEdXRThsUGNnYkpXMlM2dzAwcXlyWERteFFXeWExQlZpNWtiONIBgAFBVV95cUxPQnliSmN1Y2wxd19GWWstU3pnWnFhZEFnbUFBc0NYOGhTN0JIT1JRTkttXzU3ZHczZlBBZDlyeGVXejBTaTItV0Iyb3djekFtR2JQN2ltdlB0RTVhUEdXRThsUGNnYkpXMlM2dzAwcXlyWERteFFXeWExQlZpNWtiOA?oc=5",
+     "source": "뉴데일리 경제",
+     "lang": "ko",
+     "published": "2026-12-08T15:46:00+09:00",
+     "snippet": "",
+     "query": "해운 운임",
+     "category": "logistics",
+     "score": 5,
+     "title_ko": "수에즈 열렸지만 운임은 고공행진…HMM 실적 호조 이어간다",
+     "summary": [
+      "제목상 수에즈 항로 정상화에도 운임이 높은 수준을 유지해 HMM 실적 호조가 이어질 것이라는 내용임."
+     ],
+     "tg_line": "수에즈 재개에도 운임 강세, HMM 호조 전망",
+     "tag": "해운/HMM",
+     "basis": "title"
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "icon": "⚡",
+   "label": "에너지",
+   "brief": "호르무즈 피격에도 공급과잉 우려로 유가 4일 하락, LNG·조선 이슈 부각",
+   "picks": [
+    {
+     "title": "LNG선 피격에도… 국제유가 나흘째 하락 이유는",
+     "url": "https://www.hankyung.com/article/202612087598i",
+     "source": "한국경제",
+     "lang": "ko",
+     "published": "2026-12-08T19:28:00+09:00",
+     "snippet": "(현지시간) 국제 유가 는 4일 연속 하락세를 기록했다. 8일 국제 벤치마크 브렌트유 선물은 그리니치표준시... 위험보다 유가 에 더 큰 영향을 미친다”고 강조했다. OPEC +가 2027년에도 현재의 원유 생산 할당량을...",
+     "query": "국제유가 OPEC",
+     "via": "naver",
+     "category": "energy",
+     "score": 8,
+     "title_ko": "LNG선 피격에도 국제유가 나흘째 하락",
+     "summary": [
+      "국제 유가가 4일 연속 하락했으며, 8일 브렌트유 선물도 약세를 이어감",
+      "호르무즈 해협 LNG선 피격에도 지정학 위험보다 공급 요인이 유가에 더 큰 영향을 미친다는 평가임",
+      "OPEC+가 2027년에도 현재 원유 생산 할당량을 유지하는 방안이 거론되며 공급 부담 요인으로 작용함"
+     ],
+     "tg_line": "지정학 리스크보다 공급과잉이 유가 압도, 4일 연속 하락",
+     "tag": "유가",
+     "basis": "snippet"
+    },
+    {
+     "title": "韓-카타르 LNG 협력 강화…미국산 LNG 연계 장기공급 등 협의",
+     "url": "http://www.e2news.com/news/articleView.html?idxno=336902",
+     "source": "이투뉴스",
+     "lang": "ko",
+     "published": "2026-12-08T21:20:00+09:00",
+     "snippet": "한국가스공사 가 카타르에너지와 미국산 LNG를 주공급원으로 하는 연간 160만톤 규모의 단기 도입계약을 체결한 데 이어 미국산 LNG와 연계한 장기공급 방안까지 협의를 이어가며 LNG를 중심으로 형성된 전통적인 에너지...",
+     "query": "한국가스공사",
+     "via": "naver",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "韓-카타르 LNG 협력 강화…미국산 LNG 연계 장기공급 협의",
+     "summary": [
+      "한국가스공사가 카타르에너지와 미국산 LNG 중심 연 160만톤 단기 도입계약을 체결함",
+      "이어 미국산 LNG와 연계한 장기공급 방안도 협의를 이어가기로 함",
+      "도입선 다변화로 지정학 리스크를 줄이는 효과가 기대되며 가스공사에 관련 이슈임"
+     ],
+     "tg_line": "가스공사, 카타르와 미국산 LNG 장기공급 협의",
+     "tag": "LNG",
+     "basis": "snippet"
+    },
+    {
+     "title": "대미투자 1호에 10조원 더 보내라는 美…\"PPA 조건·韓기업 몫 따져야\"",
+     "url": "https://www.news1.kr/economy/trend/6380264",
+     "source": "뉴스1",
+     "lang": "ko",
+     "published": "2026-12-08T19:19:00+09:00",
+     "snippet": "정부가 제시한 15% 안팎의 예상 내부수익률(IRR)을 실현할 수 있을지는 전력 판매 가격 과 계약 기간, 최소... 액화천연가스( LNG ) 개발 등이 추진 방향에 포함돼 있다. 우리 정부는 지난 10월 1호 사업인 텍사스 가스발전사업에...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "대미투자 1호에 10조원 더 보내라는 美…PPA 조건·韓기업 몫 따져야",
+     "summary": [
+      "대미투자 1호 사업(텍사스 가스발전)에 미국이 10조원을 추가로 요구한 것으로 보도됨",
+      "정부가 제시한 15% 안팎 예상 내부수익률 달성 여부는 전력 판매가격과 계약기간 등에 좌우됨",
+      "PPA 조건과 한국 기업 몫 확인이 필요하다는 지적임"
+     ],
+     "tg_line": "대미투자 1호 10조 추가 요구, PPA 조건이 관건",
+     "tag": "대미투자",
+     "basis": "snippet"
+    },
+    {
+     "title": "국제유가 4거래일째 하락…中 원유 수입 회복에도 공급 과잉 우려",
+     "url": "https://www.g-enews.com/view.php?ud=20261208192430159a1f309431_1",
+     "source": "글로벌이코노믹",
+     "lang": "ko",
+     "published": "2026-12-09T01:00:00+09:00",
+     "snippet": "국제유가 가 호르무즈 해협의 선박 피격에도 세계 원유 공급이 수요를 웃돌 수 있다는 우려에 4거래일 연속... 알렉산드르 노바크 러시아 부총리는 지난 주말 주요 산유국 협의체인 석유수출국기구( OPEC ) 플러스가...",
+     "query": "국제유가 OPEC",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "국제유가 4거래일째 하락…中 원유 수입 회복에도 공급 과잉 우려",
+     "summary": [
+      "호르무즈 해협 선박 피격에도 세계 원유 공급이 수요를 웃돌 수 있다는 우려로 4거래일 연속 하락함",
+      "러시아 노바크 부총리가 OPEC 플러스 관련 발언을 내놓았음",
+      "중국 원유 수입 회복에도 공급과잉 우려가 이를 상쇄하는 구도임"
+     ],
+     "tg_line": "中 수입 회복에도 공급과잉 우려가 유가 압박",
+     "tag": "유가",
+     "basis": "snippet"
+    },
+    {
+     "title": "정부 부정 기류에… 삼성 평택 반도체 ‘전력난’ 우려",
+     "url": "https://www.chosun.com/economy/industry-company/2026/12/09/3KROG24EYBBSLCDKFUMBCILDH4/",
+     "source": "조선일보",
+     "lang": "ko",
+     "published": "2026-12-09T00:55:00+09:00",
+     "snippet": "LNG 발전소 자체 건설 나섰지만 사업 신청도 못하고 제자리 걸음 삼성전자가 경기 평택 반도체 캠퍼스에... 이런 상황에서 정부는 해상풍력 입찰 상한 가격 을 올해 상반기 kWh(킬로와트시)당 171.229원에서 하반기 168....",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "정부 부정 기류에 삼성 평택 반도체 전력난 우려",
+     "summary": [
+      "삼성전자가 평택 캠퍼스용 LNG 발전소 자체 건설에 나섰으나 사업 신청도 못한 채 정체 상태임",
+      "정부의 부정적 기류로 전력난 우려가 커지고 있음",
+      "정부는 해상풍력 입찰 상한가격도 조정함"
+     ],
+     "tg_line": "삼성 평택 LNG발전 정체, 전력난 우려",
+     "tag": "전력",
+     "basis": "snippet"
+    },
+    {
+     "title": "LNG 선 4척 빌리는 아람코 … '韓 건조 배' 우선 추진, 왜?",
+     "url": "https://www.mk.co.kr/article/12229052",
+     "source": "매일경제",
+     "lang": "ko",
+     "published": "2026-12-08T17:27:00+09:00",
+     "snippet": "중국 조선소도 낮은 가격 과 빠른 납기를 앞세워 중동 에너지 기업의 LNG 선 발주를 흡수하고 있다. 아랍에미리트(UAE) 아부다비국영석유공사(ADNOC)의 해운 계열사 애드녹 엘&에스는 지난 7월 17만5000㎥급 LNG 선 4척을 중국...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "아람코 LNG선 4척 용선…韓 건조 선박 우선 추진",
+     "summary": [
+      "아람코가 LNG선 4척 용선을 추진하며 한국 건조 선박을 우선 검토함",
+      "중국 조선소는 낮은 가격과 빠른 납기로 중동 LNG선 발주를 흡수 중임",
+      "ADNOC 해운 계열사는 7월 17만5000㎥급 4척을 중국에 발주함"
+     ],
+     "tg_line": "아람코 LNG선 4척, 韓 조선 우선 추진",
+     "tag": "LNG선",
+     "basis": "snippet"
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "icon": "🏢",
+   "label": "지배구조·지주회사",
+   "brief": "주가누르기방지법·자본시장위 출범에 지주사 급등, 자사주 소각은 이행 부진",
+   "picks": [
+    {
+     "title": "미국 반도체 급락에도 코스피 2% 상승…오리온홀딩스·롯데지주 '불기둥...",
+     "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512213",
+     "source": "핀포인트뉴스",
+     "lang": "ko",
+     "published": "2026-12-08T17:18:00+09:00",
+     "snippet": "정부의 기업가치 제고 정책이 배당 확대와 자사주 소각 , 지배구조 개선으로 이어질 경우 주가 재평가 가능성이 있다는 점이 투자심리를 자극했다. 상속·증여세 부담과 기업가치 평가의 연관성에 대한 시장의 관심도...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "미국 반도체 급락에도 코스피 2% 상승…오리온홀딩스·롯데지주 급등",
+     "summary": [
+      "미국 반도체 급락에도 코스피가 2% 상승한 가운데 오리온홀딩스·롯데지주가 강세를 보임",
+      "정부의 기업가치 제고 정책이 배당 확대, 자사주 소각, 지배구조 개선으로 이어질 경우 주가 재평가 가능성이 있다는 점이 투자심리를 자극함",
+      "상속·증여세 부담과 기업가치 평가의 연관성에 대한 시장 관심도 커짐"
+     ],
+     "tg_line": "밸류업 정책 기대에 오리온홀딩스·롯데지주 급등",
+     "tag": "지주사",
+     "basis": "snippet"
+    },
+    {
+     "title": "[특징주] 자본시장대전환위 활동 개시에 주주환원 기대감↑…지주사 강...",
+     "url": "https://www.yna.co.kr/view/AKR20261208058151008?input=1195m",
+     "source": "연합뉴스",
+     "lang": "ko",
+     "published": "2026-12-08T16:31:00+09:00",
+     "snippet": "계기로 지배구조 가 개선되고 주주환원을 통한 지주사 저평가 기조가 완화될 것으로 기대되면서 관련주가 오르고 있다\"고 말했다. 키움증권 안영준 연구원도 \"당국의 자본시장 규제 개편 이 다양하게 이어지고 있어...",
+     "query": "지배구조 개편",
+     "via": "naver",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "자본시장대전환위 활동 개시에 주주환원 기대감…지주사 강세",
+     "summary": [
+      "자본시장대전환위 활동 개시를 계기로 지배구조 개선과 주주환원 기대가 커지며 지주사 관련주가 상승함",
+      "지주사 저평가 기조가 완화될 것이라는 기대가 배경이며, 키움증권도 당국의 자본시장 규제 개편이 다양하게 이어지고 있다고 평가함",
+      "정책 모멘텀에 따른 지주사 재평가 흐름이 이어질지 주목할 필요가 있음"
+     ],
+     "tg_line": "지배구조 개선 기대에 지주사 강세",
+     "tag": "지주사",
+     "basis": "snippet"
+    },
+    {
+     "title": "상장사 4곳 중 3곳 자사주 소각 ‘0주’…의무화 시행 9개월",
+     "url": "http://www.kjdaily.com/article.php?aid=1796743058694793276",
+     "source": "kjdaily.com",
+     "lang": "ko",
+     "published": "2026-12-09T00:22:00+09:00",
+     "snippet": "2% 소각 실적 없어 자사주 소각을 의무화한 3차 개정 상법 이 시행된 지 9개월이 지났지만 기존 자사주 보유 상장사 4곳 중 3곳은 단 한 주도 소각하지 않은 것으로 나타났다. 8일 기업분석연구소 리더스인덱스가...",
+     "query": "상법 개정",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "상장사 4곳 중 3곳 자사주 소각 0주…의무화 시행 9개월",
+     "summary": [
+      "3차 개정 상법 시행 9개월이 지났으나 기존 자사주 보유 상장사 4곳 중 3곳은 단 한 주도 소각하지 않음",
+      "금융지주·반도체 기업은 적극 소각에 나서는 대조적 모습임"
+     ],
+     "tg_line": "3차 개정 상법 시행 9개월이 지났으나 기존 자사주 보유 상장사 4…",
+     "tag": "자사주 소각",
+     "basis": "snippet"
+    },
+    {
+     "title": "재평가 기대 속… 하루만에 주가 13% 뛴 롯데지주",
+     "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261209010003309",
+     "source": "asiatoday.co.kr",
+     "lang": "ko",
+     "published": "2026-12-08T17:54:00+09:00",
+     "snippet": "또 지난 10월에는 롯데지주는 별도 순이익의 35% 이상을 배당과 자사주 소각 으로 주주에게 돌려주는 것을 목표로 삼고, 이 정책을 2029년까지 이어가기로 했다. 다만, 관건은 수익성이다. 롯데지주는 지난 10월 공시한...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "재평가 기대 속 하루 만에 주가 13% 뛴 롯데지주",
+     "summary": [
+      "롯데지주 주가가 하루 만에 13% 상승함",
+      "지난 10월 별도 순이익의 35% 이상을 배당과 자사주 소각으로 환원하는 정책을 2029년까지 이어가기로 함",
+      "다만 관건은 수익성이라는 지적이 있음"
+     ],
+     "tg_line": "롯데지주 하루 13%↑, 환원 35% 정책 부각",
+     "tag": "지주사",
+     "basis": "snippet"
+    },
+    {
+     "title": "카카오 인적분할 두 번째 연기…내년 3월 1일로",
+     "url": "https://www.dailian.co.kr/news/view/1724749/?sc=Naver",
+     "source": "데일리안",
+     "lang": "ko",
+     "published": "2026-12-08T17:26:00+09:00",
+     "snippet": "카카오AI에 현금 2636억원을 추가 배정하고 자사주 매입· 소각 , 스톡옵션 행사에 따른 신주 발행 등을 반영한 결과다. 자회사 개편 일정도 순연됐다. 카카오인베스트먼트의 물적분할 기일은 내년 2월 13일로, 분할 후...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "카카오 인적분할 두 번째 연기…내년 3월 1일로",
+     "summary": [
+      "카카오가 정정공시로 인적분할 기일을 내년 2월 1일에서 3월 1일로 변경함",
+      "카카오AI에 현금 2636억원 추가 배정, 자사주 매입·소각, 스톡옵션 행사에 따른 신주 발행 등을 반영한 결과임",
+      "카카오인베스트먼트 물적분할 기일은 내년 2월 13일로 순연됨"
+     ],
+     "tg_line": "카카오 인적분할 3월 1일로 재연기",
+     "tag": "지배구조 개편",
+     "basis": "snippet"
+    },
+    {
+     "title": "키움증권 \"주가 누르기 방지법, 저PBR 중소 지주사 수혜 기대\"",
+     "url": "https://www.g-enews.com/view.php?ud=202612081355427352923c501012_1",
+     "source": "글로벌이코노믹",
+     "lang": "ko",
+     "published": "2026-12-08T14:02:00+09:00",
+     "snippet": "다만 업종 내 PBR이 양호하거나 밸류업 공시 ·배당 확대 등 주주환원에 적극적인 기업, 경영난을 겪고 있거나 조세회피 목적이 없음을 입증한 기업은 대상에서 제외된다. 키움증권은 이번 법안의 핵심 수혜 대상으로 'PBR 0....",
+     "query": "밸류업 공시",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "키움증권 \"주가 누르기 방지법, 저PBR 중소 지주사 수혜 기대\"",
+     "summary": [
+      "키움증권이 주가 누르기 방지법의 핵심 수혜 대상으로 저PBR 중소 지주사를 제시함",
+      "업종 내 PBR이 양호하거나 밸류업 공시·배당 확대 등 주주환원에 적극적인 기업, 경영난 기업, 조세회피 목적이 없음을 입증한 기업은 대상에서 제외됨",
+      "저PBR 지주사 중심의 종목 선별 필요성이 부각됨"
+     ],
+     "tg_line": "저PBR 중소 지주사 수혜 전망",
+     "tag": "지주사",
+     "basis": "snippet"
+    },
+    {
+     "title": "[단독] 주주가 주총 의장 바꾸고, 이사 주총 출석 의무화…주총 '판' 바...",
+     "url": "https://www.hankyung.com/article/2026120874591",
+     "source": "한국경제",
+     "lang": "ko",
+     "published": "2026-12-08T18:00:00+09:00",
+     "snippet": "자사주 소각 의무화, 주가누르기방지법 개정을 이끈 민주당 K자본시장특별위원회가 이 논의를 주도한다. 특위는 8일 비공개 회의를 거쳐 이 같은 내용의 주총 제도 선진화 방안을 새 중점과제로 설정했다. 내년 3월 주총...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 6,
+     "title_ko": "주주가 주총 의장 바꾸고 이사 주총 출석 의무화…주총 판 바뀐다",
+     "summary": [
+      "민주당 K자본시장특별위원회가 주총 제도 선진화 방안을 새 중점과제로 설정함",
+      "자사주 소각 의무화와 주가누르기방지법 개정을 이끈 특위가 논의를 주도하며 내년 3월 주총 전 개혁을 추진함",
+      "주주가 주총 의장을 바꾸고 이사의 주총 출석을 의무화하는 방안이 포함됨"
+     ],
+     "tg_line": "與 특위, 내년 3월 전 주총 제도 개편 추진",
+     "tag": "제도",
+     "basis": "snippet"
+    }
+   ]
+  }
+ ],
+ "source_note": "네이버: 성공 40회 / 실패 0회"
+}
