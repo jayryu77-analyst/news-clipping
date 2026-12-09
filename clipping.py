@@ -18,7 +18,7 @@ from src.util import (DATA_DIR, KST, OUT_DIR, kdate, load_config, load_env,
 from src.collector import collect_category, naver_summary
 from src.ranker import rank_category, usage_summary
 from src.render import write_dashboard
-from src import telegram_send, snapshot
+from src import telegram_send, snapshot, telegraph
 
 HISTORY = DATA_DIR / "sent_history.json"
 
@@ -166,10 +166,12 @@ def main():
             if not photo_ok or cfg.get("tg_text", True):
                 use_preview = cfg.get("tg_preview_top", True) and not png
                 dash = telegram_send.dashboard_link(result, cfg)
-                button = {"inline_keyboard": [[{"text": "📊 대시보드 전체 보기", "url": dash}]]} if dash else None
-                telegram_send.send(telegram_send.build_messages(result, cfg),
-                                   preview_url=telegram_send.top_preview_url(result) if use_preview else "",
-                                   last_markup=button)
+                iv = telegraph.publish(result, cfg) if cfg.get("tg_instant_view", True) else ""
+                # 미리보기 카드: Telegraph 페이지(텔레그램 '인스턴트 뷰' 버튼) 우선, 없으면 최고점 기사
+                preview = iv or (telegram_send.top_preview_url(result) if use_preview else "")
+                telegram_send.send(telegram_send.build_messages(result, cfg, iv_url=iv),
+                                   preview_url=preview,
+                                   last_markup=telegram_send.view_buttons(dash, iv))
             if cfg.get("tg_html", True):
                 share = OUT_DIR / f"share_{result['date']}.html"
                 telegram_send.send_document(

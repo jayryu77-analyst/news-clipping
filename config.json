@@ -9,6 +9,7 @@
   "tg_html": false,
   "browser_path": "",
   "tg_preview_top": true,
+  "tg_instant_view": true,
   "total_picks": 20,
   "min_per_category": 3,
   "max_per_category": 8,

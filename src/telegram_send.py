@@ -30,12 +30,12 @@ def _article_card(i: int, a: dict) -> str:
     title = a.get("title_ko") or a["title"]
     hot = " 🔥" if a.get("score", 0) >= 8 else ""
     num = NUM[i] if i < len(NUM) else f"{i+1}."
-    lines = [f"{num} <b><a href=\"{html.escape(a['url'])}\">{e(title)}</a></b>{hot}"]
+    lines = [f"{num} <b>{e(title)}</b>{hot}"]
     meta = [e(a["source"])] if a.get("source") else []
     meta.append(_stars(a.get("score", 5)))
     if a.get("tag"):
         meta.append("#" + e(a["tag"].replace(" ", "_")))
-    lines.append("<i>" + " · ".join(meta) + "</i>")
+    lines.append("<i>" + " · ".join(meta) + "</i>" + _src_link(a))
     summ = a.get("summary") or []
     if summ:
         body = [f"▪️ {e(x)}" for x in summ[:-1]] + [f"💡 <b>{e(summ[-1])}</b>"] if len(summ) > 1 \
@@ -45,6 +45,12 @@ def _article_card(i: int, a: dict) -> str:
         snip = a["snippet"][:110] + ("…" if len(a["snippet"]) > 110 else "")
         lines.append(f"<blockquote>{e(snip)}</blockquote>")
     return "\n".join(lines)
+
+
+def _src_link(a: dict) -> str:
+    """제목과 분리한 원문 링크 (텔레그램은 링크 색을 바꿀 수 없어 제목은 일반 글씨로 둠)."""
+    url = a.get("url", "")
+    return f"  <a href=\"{html.escape(url)}\">원문↗</a>" if url.startswith("http") else ""
 
 
 def _article_compact(i: int, a: dict) -> str:
@@ -63,7 +69,7 @@ def _article_brief(i: int, a: dict) -> str:
     title = a.get("title_ko") or a["title"]
     hot = " 🔥" if a.get("score", 0) >= 8 else ""
     sub = " · ".join(x for x in [a.get("tg_line", ""), a.get("source", "")] if x)
-    line = f"{i+1}. <a href=\"{html.escape(a['url'])}\">{e(title)}</a>{hot}"
+    line = f"{i+1}. <b>{e(title)}</b>{hot}{_src_link(a)}"
     if sub:
         line += f"\n<i>    └ {e(sub)}</i>"
     return line
@@ -82,15 +88,20 @@ def vlen(t: str) -> int:
     return len(html.unescape(re.sub(r"<[^>]+>", "", t)))
 
 
-def build_messages(result: dict, cfg: dict) -> list[str]:
+def build_messages(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
     """style=card(기본): 카테고리별 카드형 / compact: 한 줄 요약형. 4000자 넘으면 분할."""
     style = cfg.get("tg_style", "brief")
     total = sum(len(c["picks"]) for c in result["categories"])
     dash = dashboard_link(result, cfg)
     head = (f"<b>{e(cfg['author_header'])}</b>\n"
             f"📰 <b>{e(result['date_label'])} 아침 뉴스 클리핑</b>\n")
+    links = []
+    if iv_url:
+        links.append(f"⚡ <b><a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a></b>")
     if dash:
-        head += f"📊 <a href=\"{html.escape(dash)}\">대시보드에서 한눈에 보기</a>\n"
+        links.append(f"📊 <a href=\"{html.escape(dash)}\">대시보드(웹)로 보기</a>")
+    if links:
+        head += "\n<blockquote>" + "\n".join(links) + "</blockquote>\n"
     if style in ("card", "brief"):
         briefs = [f"{c['icon']} {e(c['brief'])}" for c in result["categories"] if c.get("brief")]
         if briefs:
@@ -182,6 +193,16 @@ def send(messages: list[str], chat_id: str | None = None, preview_url: str = "",
         time.sleep(1)
     log.info("텔레그램 %d개 메시지 전송 %s", len(messages), "완료" if ok else "일부 실패")
     return ok
+
+
+def view_buttons(dash: str, iv_url: str = "") -> dict | None:
+    """마지막 메시지 아래 버튼: [⚡ 텔레그램에서 보기] [📊 대시보드]."""
+    row = []
+    if iv_url:
+        row.append({"text": "⚡ 텔레그램에서 보기", "url": iv_url})
+    if dash:
+        row.append({"text": "📊 대시보드", "url": dash})
+    return {"inline_keyboard": [row]} if row else None
 
 
 def link_buttons(result: dict, per_row: int = 4) -> dict:

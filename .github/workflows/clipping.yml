@@ -33,6 +33,7 @@ jobs:
       ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
       NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
       NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      TELEGRAPH_TOKEN: ${{ secrets.TELEGRAPH_TOKEN }}   # 선택. 없으면 매번 익명 계정으로 발행
     steps:
       - uses: actions/checkout@v4
 
