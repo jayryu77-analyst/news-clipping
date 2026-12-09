@@ -1,8 +1,10 @@
 name: telegram-commands
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"        # 5분마다 텔레그램 명령 확인 (GitHub 사정에 따라 지연될 수 있음)
+  # 예약 확인 중지: GitHub가 하루 2번 정도만 실행해 명령이 몇 시간씩 밀림 → Cloudflare Worker(웹훅)로 대체
+  # 웹훅을 켠 상태에서 이 예약을 다시 켜면 getUpdates 충돌남. 되돌리기는 cloudflare/SETUP.md 참고
+  # schedule:
+  #   - cron: "*/5 * * * *"
   workflow_dispatch:
 
 concurrency:

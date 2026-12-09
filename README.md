@@ -56,7 +56,7 @@
 
 - 5분마다 명령을 확인함 (`.github/workflows/commands.yml`) → 실행까지 보통 5~15분
 - 20분 넘게 지난 명령은 뒤늦게 실행하지 않고 안내만 보냄
-- 즉시 반응이 필요하면 `cloudflare/worker.js` 방식으로 바꿀 수 있음 (Cloudflare 설정 필요)
+- 텔레그램 명령은 `cloudflare/worker.js`(Cloudflare Worker) 방식 사용. 설정법: `cloudflare/SETUP.md`
 
 ---
 
