@@ -11,7 +11,7 @@
 - `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
 - `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
-  - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 상단 인용박스에 ⚡텔레그램에서 바로 보기 / 📊대시보드 링크
+  - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 상단 인용박스에 ⚡텔레그램에서 바로 보기 / 📊대시보드 링크, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN
 - `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
 - 실행: GitHub Actions `.github/workflows/clipping.yml` — 매일 06:30 KST(cron 30 21 * * * UTC) + workflow_dispatch(mode=send/preview/resend)

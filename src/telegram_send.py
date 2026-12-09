@@ -131,14 +131,17 @@ def build_messages(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
         tail += f"\n📊 <a href=\"{html.escape(dash)}\">대시보드에서 전체 보기</a>"
     tail += f"\n\n{e(cfg['channel_footer'])}"
 
+    # 나뉜 메시지마다 맨 밑에 대시보드 링크 (마지막 메시지는 tail에 이미 있음)
+    foot = f"\n📊 <a href=\"{html.escape(dash)}\">대시보드에서 전체 보기</a>" if dash else ""
+    room = LIMIT - vlen(foot)
     msgs, cur = [], head + "\n"
     for b in blocks:
-        if vlen(cur) + vlen(b) > LIMIT and cur.strip():
-            msgs.append(cur.rstrip()); cur = b
+        if vlen(cur) + vlen(b) > room and cur.strip():
+            msgs.append(cur.rstrip() + "\n" + foot); cur = b
         else:
             cur += b
     if vlen(cur) + vlen(tail) > LIMIT:
-        msgs.append(cur.rstrip()); cur = ""
+        msgs.append(cur.rstrip() + "\n" + foot); cur = ""
     msgs.append((cur + tail).strip())
     return msgs
 
