@@ -4,6 +4,7 @@
   "dashboard_url": "https://jayryu77-analyst.github.io/news-clipping/",
   "tg_style": "teaser",
   "tg_teaser_per_category": 3,
+  "tg_teaser_layout": "list",
   "tg_image": false,
   "tg_image_buttons": true,
   "tg_text": true,

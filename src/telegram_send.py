@@ -18,6 +18,7 @@ def e(s: str) -> str:
 
 
 LINE = "━━━━━━━━━━"
+SHORT_LINE = "────────"
 
 
 def _stars(score: int) -> str:
@@ -75,19 +76,27 @@ def _article_brief(i: int, a: dict) -> str:
     return line
 
 
-def _article_teaser(a: dict) -> str:
-    """요약형: '• 제목 🔥 원문↗' + 회색 한 줄 요약."""
+def _article_teaser(i: int, a: dict, layout: str = "list") -> str:
+    """요약형 기사 한 건.
+    list : '1. 제목 🔥' / 회색 요약 · 원문↗   (기사 사이 빈 줄)
+    quote: 같은 내용을 인용 박스로 감싸 카드처럼 보이게
+    """
     title = a.get("title_ko") or a["title"]
     hot = " 🔥" if a.get("score", 0) >= 8 else ""
-    line = f"• <b>{e(title)}</b>{hot}{_src_link(a)}"
-    if a.get("tg_line"):
-        line += f"\n<i>   └ {e(a['tg_line'])}</i>"
-    return line
+    url = a.get("url", "")
+    link = f"<a href=\"{html.escape(url)}\">원문↗</a>" if url.startswith("http") else ""
+    sub = f"<i>{e(a['tg_line'])}</i>" if a.get("tg_line") else ""
+    second = "  ".join(x for x in [sub, link] if x)
+    if layout == "quote":
+        body = f"<b>{e(title)}</b>{hot}" + (f"\n{second}" if second else "")
+        return f"<blockquote>{body}</blockquote>"
+    return f"<b>{i + 1}. {e(title)}</b>{hot}" + (f"\n{second}" if second else "")
 
 
 def build_teaser(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
     """짧은 요약형: 분야별 상위 N건 + '더 보기'로 대시보드 유도. 보통 메시지 1개."""
     n = cfg.get("tg_teaser_per_category", 3)
+    layout = cfg.get("tg_teaser_layout", "list")
     dash = dashboard_link(result, cfg)
     total = sum(len(c["picks"]) for c in result["categories"])
     shown = sum(min(n, len(c["picks"])) for c in result["categories"])
@@ -95,27 +104,28 @@ def build_teaser(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
            f"📰 <b>{e(result['date_label'])} 아침 뉴스 클리핑</b>"]
     briefs = [f"{c['icon']} {e(c['brief'])}" for c in result["categories"] if c.get("brief")]
     if briefs:
-        out += ["", "<b>오늘의 핵심</b>", "<blockquote>" + "\n".join(briefs) + "</blockquote>"]
+        out += ["", "📌 <b>오늘의 핵심</b>", "<blockquote>" + "\n".join(briefs) + "</blockquote>"]
+    gap = "" if layout == "quote" else "\n"            # list: 기사 사이 빈 줄 / quote: 박스가 간격 역할
     for c in result["categories"]:
         if not c["picks"]:
             continue
-        out += ["", f"{c['icon']} <b>{e(c['label'])}</b>"]
-        out += [_article_teaser(a) for a in c["picks"][:n]]
+        out += ["", f"{c['icon']} <b>{e(c['label'])}</b>", SHORT_LINE]
+        items = [_article_teaser(i, a, layout) for i, a in enumerate(c["picks"][:n])]
+        out.append(("\n" + gap).join(items) if layout == "quote" else ("\n\n").join(items))
         more = len(c["picks"]) - n
         if dash:
             label = f"➕ {more}건 더 · 3줄 요약 보기 ›" if more > 0 else "📝 3줄 요약 보기 ›"
-            out.append(f"<a href=\"{html.escape(dash)}#col-{c['id']}\">{label}</a>")
+            out += ["", f"<a href=\"{html.escape(dash)}#col-{c['id']}\">{label}</a>"]
     out += ["", LINE]
-    lure = [f"👉 <b>전체 {total}건과 기사별 3줄 요약(사실·배경·시사점)은 대시보드에서</b>"]
-    if total > shown:
-        lure[0] = f"👉 <b>나머지 {total - shown}건과 기사별 3줄 요약(사실·배경·시사점)은 대시보드에서</b>"
+    lead = f"나머지 {total - shown}건과" if total > shown else f"전체 {total}건과"
+    lure = [f"👉 <b>{lead} 기사별 3줄 요약(사실·배경·시사점)은 대시보드에서</b>"]
     links = []
     if iv_url:
         links.append(f"⚡ <a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a>")
     if dash:
         links.append(f"📊 <a href=\"{html.escape(dash)}\">대시보드(웹)</a>")
     if links:
-        lure.append("  |  ".join(links))
+        lure.append("\n".join(links))
     out += lure + ["", e(cfg["channel_footer"])]
     msg = "\n".join(out)
     if vlen(msg) <= LIMIT:
