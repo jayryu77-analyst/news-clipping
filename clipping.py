@@ -19,6 +19,7 @@ from src.collector import collect_category, naver_summary
 from src.ranker import rank_category, usage_summary
 from src.render import write_dashboard
 from src import telegram_send, snapshot, telegraph
+from src.dedupe import merge_duplicates
 
 HISTORY = DATA_DIR / "sent_history.json"
 
@@ -78,6 +79,7 @@ def run(args, log) -> dict:
         cats.append({"id": cat["id"], "icon": cat["icon"], "label": cat["label"],
                      "brief": brief, "picks": picks})
 
+    merge_duplicates(cats, cfg)                      # 같은 사건은 분야를 넘어 1건만
     allocate(cats, cfg.get("total_picks", 20), cfg.get("min_per_category", 3), cfg.get("max_per_category", 8))
     all_picks = [a for c in cats for a in c["picks"]]
     log.info("배분 결과: " + ", ".join(f"{c['label']} {len(c['picks'])}건" for c in cats))

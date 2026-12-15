@@ -2,7 +2,7 @@
 
 ## 목적
 매일 06:30 KST(GitHub Actions), 3개 섹터(물류·항공·해운 / 에너지 / 지배구조·지주회사) 뉴스를 수집해
-중요도순 총 20건(분야별 3~8건) 선정 → 날짜별 HTML 대시보드(GitHub Pages) → 텔레그램(카드형 텍스트 + 그날 대시보드 링크/버튼, HTML 첨부는 기본 끔).
+중요도순 총 20건(분야별 3~8건) 선정 → 날짜별 HTML 대시보드(GitHub Pages) → 텔레그램(요약형 teaser, A안 번호 목록 `tg_teaser_layout: list`: 분야별 상위 3건 + 기사 사이 빈 줄 + '더 보기'로 대시보드 유도, 메시지 1개).
 사용자: 셀사이드 애널리스트(운송·에너지·지주). 코딩 입문자이므로 쉬운 설명·깔끔한 파일 정리 우선.
 
 ## 구조 / 흐름
@@ -13,6 +13,7 @@
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
   - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 상단 인용박스에 ⚡텔레그램에서 바로 보기 / 📊대시보드 링크, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN
+- `src/dedupe.py` : 분야별 선정 후 분야를 넘어 같은 기사·같은 이슈 1건만 (Claude 묶기 1콜, 실패 시 드문 단어 가중 겹침). ranker는 picks_per_category(10)건 뽑고 allocate가 분야별 최대 8건
 - `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
 - 실행: GitHub Actions `.github/workflows/clipping.yml` — 매일 06:30 KST(cron 30 21 * * * UTC) + workflow_dispatch(mode=send/preview/resend)
 - 결과 data/·output/ 은 워크플로가 저장소에 커밋, output/ 은 GitHub Pages로 게시 (dashboard_url)

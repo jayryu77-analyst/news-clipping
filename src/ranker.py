@@ -30,7 +30,7 @@ PROMPT = """당신은 한국 증권사 셀사이드 애널리스트(운송·에�
 
 [선정 기준]
 - 주식시장·업종 투자 판단에 미치는 영향이 큰 순서 (시장 파급력, 정책·규제 변화, 실적·M&A·지배구조 이벤트, 글로벌 이슈 연계)
-- 같은 사건을 다룬 기사는 1건만 고를 것 (가장 정보가 많은 기사)
+- 같은 사건을 다룬 기사는 1건만 고를 것 (가장 정보가 많은 기사). 예: '조원태 한진칼 최대주주 탈환' 기사가 여러 개면 1건만
 - 분야와 무관한 기사, 광고성·단순 인사·행사 기사는 제외
 - 한국 기업·한국 시장 관련성이 높으면 가점, 글로벌 핵심 이슈도 포함
 
@@ -110,13 +110,14 @@ def _repair_json(text: str) -> dict:
     raise RuntimeError("JSON 해석 실패: " + raw[:200])
 
 
-def _call_claude(prompt: str, model: str, api_key: str) -> dict:
+def _call_claude(prompt: str, model: str, api_key: str, tool: dict | None = None) -> dict:
+    tool = tool or PICK_TOOL
     r = requests.post(
         API_URL,
         headers={"x-api-key": api_key, "anthropic-version": "2023-06-01",
                  "content-type": "application/json"},
         json={"model": model, "max_tokens": 4000,
-              "tools": [PICK_TOOL], "tool_choice": {"type": "auto"},
+              "tools": [tool], "tool_choice": {"type": "auto"},
               "messages": [{"role": "user", "content": prompt}]},
         timeout=180,
     )
@@ -227,7 +228,7 @@ def _prescore(cat: dict, a: dict, kws: list[str]) -> float:
 
 def rank_category(cat: dict, cands: list[dict], cfg: dict, hours: int):
     """(brief, picks, mode) 반환. mode = 'claude' | 'keyword'"""
-    n = cfg.get("max_per_category", 8)
+    n = cfg.get("picks_per_category", cfg.get("max_per_category", 8))   # 중복 제거 여유분 포함
     kws = [k.lower() for k in cat.get("priority_keywords", [])]
     total = len(cands)
     cands = sorted(cands, key=lambda a: -_prescore(cat, a, kws))[: cfg.get("max_candidates_per_category", 60)]
