@@ -37,6 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 최신 상태 받기 (늦게 시작한 예약 실행도 방금 전송 기록을 보게)
+        run: git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -60,7 +63,7 @@ jobs:
           git config user.email "clipping-bot@users.noreply.github.com"
           mkdir -p data output
           git add data output
-          git diff --cached --quiet || (git commit -m "clipping $(date +%F_%H%M)" && git push)
+          git diff --cached --quiet || (git commit -m "clipping $(date +%F_%H%M)" && (git push || (git pull -q --rebase origin main && git push)))
 
       - name: 대시보드 업로드
         if: always()

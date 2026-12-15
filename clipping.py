@@ -139,6 +139,14 @@ def main():
             path = DATA_DIR / f"{now_kst():%Y-%m-%d}.json"
             result = json.loads(path.read_text(encoding="utf-8"))
         else:
+            today_file = DATA_DIR / f"{now_kst():%Y-%m-%d}.json"
+            if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and today_file.exists():
+                try:
+                    if json.loads(today_file.read_text(encoding="utf-8")).get("sent_to") == "group":
+                        log.info("오늘 클리핑은 이미 그룹으로 전송됨 → 예약 실행 건너뜀 (중복 방지)")
+                        return
+                except Exception:
+                    pass
             wait_for_network(log)
             result = run(args, log)
         page = write_dashboard(result, cfg)
@@ -171,9 +179,13 @@ def main():
                 iv = telegraph.publish(result, cfg) if cfg.get("tg_instant_view", True) else ""
                 # 미리보기 카드: Telegraph 페이지(텔레그램 '인스턴트 뷰' 버튼) 우선, 없으면 최고점 기사
                 preview = iv or (telegram_send.top_preview_url(result) if use_preview else "")
-                telegram_send.send(telegram_send.build_messages(result, cfg, iv_url=iv),
-                                   preview_url=preview,
-                                   last_markup=telegram_send.view_buttons(dash, iv))
+                sent_ok = telegram_send.send(telegram_send.build_messages(result, cfg, iv_url=iv),
+                                             preview_url=preview,
+                                             last_markup=telegram_send.view_buttons(dash, iv))
+                if sent_ok and not args.to_admin:      # 그룹 전송 기록 → 늦게 도는 예약 실행이 중복 전송 안 하게
+                    result["sent_to"] = "group"
+                    (DATA_DIR / f"{result['date']}.json").write_text(
+                        json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
             if cfg.get("tg_html", True):
                 share = OUT_DIR / f"share_{result['date']}.html"
                 telegram_send.send_document(
