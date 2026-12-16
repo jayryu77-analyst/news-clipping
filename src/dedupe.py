@@ -101,8 +101,25 @@ def _heuristic_groups(pool: list[dict], threshold: float = 0.45) -> list[list[in
     return [g for g in groups if len(g) >= 2]
 
 
-def merge_duplicates(cats: list[dict], cfg: dict) -> int:
-    """cats[*]['picks'] 를 제자리에서 정리. 지운 건수 반환."""
+def _drop(a: dict, reason: str, rep: str = "") -> dict:
+    d = {"category": a.get("_cat") or a.get("category", ""), "title": a.get("title_ko") or a["title"],
+         "url": a.get("url", ""), "source": a.get("source", ""), "score": a.get("score"), "reason": reason}
+    if rep:
+        d["대표"] = rep
+    return d
+
+
+def similar_to_any(a: dict, others: list[dict], threshold: float = 0.45) -> bool:
+    """a가 others 중 하나와 같은 기사·같은 이슈로 보이면 True (보충 기사 고를 때 사용)."""
+    pool = others + [a]
+    if any(a.get("url") and a["url"] == o.get("url") or norm_title(a["title"]) == norm_title(o["title"]) for o in others):
+        return True
+    return any(len(pool) - 1 in g for g in _heuristic_groups(pool, threshold))
+
+
+def merge_duplicates(cats: list[dict], cfg: dict, dropped: list | None = None) -> int:
+    """cats[*]['picks'] 를 제자리에서 정리. 지운 건수 반환. dropped 목록을 주면 빠진 기사를 기록."""
+    dropped = dropped if dropped is not None else []
     order = {c["id"]: k for k, c in enumerate(cats)}
     pool = []
     for c in cats:
@@ -117,6 +134,7 @@ def merge_duplicates(cats: list[dict], cfg: dict) -> int:
     for a in sorted(pool, key=lambda x: (-x.get("score", 0), order[x["_cat"]])):
         keys = {a["url"], norm_title(a["title"])} - {""}
         if keys & seen:
+            dropped.append(_drop(a, "같은 기사(다른 분야에 이미 있음)"))
             continue
         seen |= keys
         kept.append(a)
@@ -139,6 +157,7 @@ def merge_duplicates(cats: list[dict], cfg: dict) -> int:
         for i in g:
             if pool[i] is not best:
                 drop.add(id(pool[i]))
+                dropped.append(_drop(pool[i], "같은 이슈", best.get("title_ko") or best["title"]))
                 log.info("  같은 이슈 제외: %s (대표: %s)", (pool[i].get("title_ko") or pool[i]["title"])[:30],
                          (best.get("title_ko") or best["title"])[:30])
     pool = [a for a in pool if id(a) not in drop]

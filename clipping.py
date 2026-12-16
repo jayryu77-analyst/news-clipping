@@ -19,7 +19,7 @@ from src.collector import collect_category, naver_summary
 from src.ranker import rank_category, usage_summary
 from src.render import write_dashboard
 from src import telegram_send, snapshot, telegraph
-from src.dedupe import merge_duplicates
+from src.dedupe import merge_duplicates, similar_to_any
 
 HISTORY = DATA_DIR / "sent_history.json"
 
@@ -55,7 +55,34 @@ def allocate(cats: list, total: int, mn: int, mx: int) -> None:
         if len(chosen[cid]) < mx:
             chosen[cid].append(a); used += 1
     for c in cats:
+        cut = [a for a in c["picks"] if all(a is not b for b in chosen[c["id"]])]
+        c["_cut"] = cut                                   # 한도 초과로 빠진 기사 (기록용)
         c["picks"] = sorted(chosen[c["id"]], key=lambda a: -a["score"])
+
+
+def backfill(cats: list, extras: dict, mn: int, log) -> None:
+    """분야가 mn건보다 적으면 예비 기사로 채움. 다른 분야 기사와 같은 이슈면 건너뜀.
+    순서: Claude 예비(4점 미만, 요약 있음) → Claude가 안 고른 상위 후보(제목만)"""
+    for c in cats:
+        need = mn - len(c["picks"])
+        if need <= 0:
+            continue
+        all_picks = [a for x in cats for a in x["picks"]]
+        ex = extras.get(c["id"], {})
+        pool = list(ex.get("reserves", []))
+        for a in ex.get("unpicked", []):
+            pool.append(dict(a, score=a.get("score", 3), title_ko=a["title"], summary=[], tg_line="", tag="",
+                             basis="snippet" if a.get("snippet") else "title"))
+        for a in pool:
+            if need <= 0:
+                break
+            if similar_to_any(a, all_picks):
+                continue
+            a = dict(a, backfill=True)
+            c["picks"].append(a); all_picks.append(a); need -= 1
+            log.info("  [%s] 최소 %d건 보충: %s", c["id"], mn, (a.get("title_ko") or a["title"])[:30])
+        if need > 0:
+            log.warning("  [%s] 보충할 기사가 모자람 (%d건)", c["id"], len(c["picks"]))
 
 
 def run(args, log) -> dict:
@@ -69,18 +96,41 @@ def run(args, log) -> dict:
     recent = {k for k, v in hist.items() if v >= cutoff and v < now.strftime("%Y-%m-%d")}
 
     cats, collected, modes, all_picks = [], 0, set(), []
+    extras, dropped = {}, []                         # 예비 기사 / 빠진 기사 기록
     for cat in cfg["categories"]:
         cands = collect_category(cat, hours)
         collected += len(cands)
+        for a in cands:
+            if norm_title(a["title"]) in recent:
+                dropped.append({"category": cat["id"], "title": a["title"], "url": a.get("url", ""),
+                                "source": a.get("source", ""), "score": None, "reason": "최근 며칠 내 이미 보냄"})
         cands = [a for a in cands if norm_title(a["title"]) not in recent]
-        brief, picks, mode = rank_category(cat, cands, cfg, hours)
+        brief, picks, mode, extra = rank_category(cat, cands, cfg, hours)
+        extras[cat["id"]] = extra
         modes.add(mode)
         all_picks += picks
         cats.append({"id": cat["id"], "icon": cat["icon"], "label": cat["label"],
                      "brief": brief, "picks": picks})
 
-    merge_duplicates(cats, cfg)                      # 같은 사건은 분야를 넘어 1건만
-    allocate(cats, cfg.get("total_picks", 20), cfg.get("min_per_category", 3), cfg.get("max_per_category", 8))
+    merge_duplicates(cats, cfg, dropped)             # 같은 사건은 분야를 넘어 1건만
+    mn = cfg.get("min_per_category", 3)
+    allocate(cats, cfg.get("total_picks", 20), mn, cfg.get("max_per_category", 8))
+    backfill(cats, extras, mn, log)                  # 분야별 최소 건수 보장
+    for c in cats:
+        for a in c.pop("_cut", []):
+            dropped.append({"category": c["id"], "title": a.get("title_ko") or a["title"], "url": a.get("url", ""),
+                            "source": a.get("source", ""), "score": a.get("score"), "reason": "배분 한도 초과"})
+        used = {a.get("url") for a in c["picks"]}
+        ex = extras.get(c["id"], {})
+        for a in ex.get("reserves", []):
+            if a.get("url") not in used:
+                dropped.append({"category": c["id"], "title": a.get("title_ko") or a["title"], "url": a.get("url", ""),
+                                "source": a.get("source", ""), "score": a.get("score"), "reason": "점수 미달(4점 미만)",
+                                "tg_line": a.get("tg_line", "")})
+        for a in ex.get("unpicked", [])[:15]:
+            if a.get("url") not in used:
+                dropped.append({"category": c["id"], "title": a["title"], "url": a.get("url", ""),
+                                "source": a.get("source", ""), "score": None, "reason": "Claude 미선정(관련도 상위 후보)"})
     all_picks = [a for c in cats for a in c["picks"]]
     log.info("배분 결과: " + ", ".join(f"{c['label']} {len(c['picks'])}건" for c in cats))
     mode = "claude" if modes == {"claude"} else ("keyword" if "keyword" in modes else "none")
@@ -93,6 +143,10 @@ def run(args, log) -> dict:
     DATA_DIR.mkdir(exist_ok=True)
     (DATA_DIR / f"{result['date']}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DATA_DIR / f"{result['date']}_dropped.json").write_text(
+        json.dumps({"date": result["date"], "count": len(dropped), "dropped": dropped}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    log.info("빠진 기사 %d건 기록 → data/%s_dropped.json", len(dropped), result["date"])
     save_history(hist, all_picks, cfg.get("skip_repeat_days", 3))
     log.info(naver_summary())
     model = os.environ.get("CLAUDE_MODEL", "").strip() or cfg.get("claude_model", "")

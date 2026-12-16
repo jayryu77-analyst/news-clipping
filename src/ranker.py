@@ -54,6 +54,7 @@ PROMPT = """당신은 한국 증권사 셀사이드 애널리스트(운송·에�
 {items}
 
 중요도 4점 이상인 기사를 최대 {n}개까지 중요도 순으로 골라 반드시 submit_picks 도구로 제출할 것.
+4점 이상이 {m}개보다 적으면, 분야와 관련 있는 기사를 4점 미만이라도 더해 최소 {m}개는 채울 것 (점수는 기준대로 정직하게, 예비 후보로만 쓰임).
 도구를 쓸 수 없으면 같은 구조의 JSON만 출력하고, 문자열 안의 큰따옴표는 「」로 바꿀 것.
 """
 
@@ -146,8 +147,9 @@ def _grounded(line: str, source_text: str) -> bool:
     return all(n in src for n in _nums(line))
 
 
-def rank_with_claude(cat: dict, cands: list[dict], n: int, hours: int, model: str, key: str):
-    prompt = PROMPT.format(hours=hours, label=cat["label"], items=_fmt_candidates(cands), n=n)
+def rank_with_claude(cat: dict, cands: list[dict], n: int, hours: int, model: str, key: str, m: int = 5):
+    """(brief, picks(4점 이상), reserves(4점 미만 예비)) 반환."""
+    prompt = PROMPT.format(hours=hours, label=cat["label"], items=_fmt_candidates(cands), n=n, m=m)
     res = _call_claude(prompt, model, key)
     picks, used = [], set()
     for p in res.get("picks", []):
@@ -179,9 +181,10 @@ def rank_with_claude(cat: dict, cands: list[dict], n: int, hours: int, model: st
             "basis": "snippet" if a.get("snippet") else "title",
         })
         picks.append(a)
+    reserves = sorted([a for a in picks if a["score"] < 4], key=lambda x: -x["score"])
     picks = [a for a in picks if a["score"] >= 4]
     picks.sort(key=lambda x: -x["score"])
-    return (res.get("brief") or "").strip(), picks[:n]
+    return (res.get("brief") or "").strip(), picks[:n], reserves + picks[n:]
 
 
 def rank_with_keywords(cat: dict, cands: list[dict], n: int):
@@ -227,24 +230,29 @@ def _prescore(cat: dict, a: dict, kws: list[str]) -> float:
 
 
 def rank_category(cat: dict, cands: list[dict], cfg: dict, hours: int):
-    """(brief, picks, mode) 반환. mode = 'claude' | 'keyword'"""
+    """(brief, picks, mode, extra) 반환. mode = 'claude' | 'keyword'
+    extra = {"reserves": 4점 미만 예비 기사(요약 있음), "unpicked": Claude가 안 고른 상위 후보}"""
     n = cfg.get("picks_per_category", cfg.get("max_per_category", 8))   # 중복 제거 여유분 포함
     kws = [k.lower() for k in cat.get("priority_keywords", [])]
     total = len(cands)
     cands = sorted(cands, key=lambda a: -_prescore(cat, a, kws))[: cfg.get("max_candidates_per_category", 60)]
     log.info("[%s] 후보 %d건 중 관련도 상위 %d건을 선정 대상으로", cat["id"], total, len(cands))
     if not cands:
-        return "", [], "none"
+        return "", [], "none", {"reserves": [], "unpicked": []}
+    m = cfg.get("min_per_category", 3) + 2
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("CLAUDE_MODEL", "").strip() or cfg.get("claude_model", "claude-sonnet-5-5")
     if key:
         try:
-            brief, picks = rank_with_claude(cat, cands, n, hours, model, key)
-            if picks:
-                log.info("[%s] Claude 선정 %d건", cat["id"], len(picks))
-                return brief, picks, "claude"
+            brief, picks, reserves = rank_with_claude(cat, cands, n, hours, model, key, m)
+            if picks or reserves:
+                log.info("[%s] Claude 선정 %d건 (예비 %d건)", cat["id"], len(picks), len(reserves))
+                chosen = {a["url"] for a in picks + reserves}
+                unpicked = [a for a in cands if a["url"] not in chosen]
+                return brief, picks, "claude", {"reserves": reserves, "unpicked": unpicked}
         except Exception as e:
             log.error("[%s] Claude 실패 → 키워드 방식으로 대체: %s", cat["id"], e)
     brief, picks = rank_with_keywords(cat, cands, n)
     log.info("[%s] 키워드 선정 %d건", cat["id"], len(picks))
-    return brief, picks, "keyword"
+    chosen = {a["url"] for a in picks}
+    return brief, picks, "keyword", {"reserves": [], "unpicked": [a for a in cands if a["url"] not in chosen]}

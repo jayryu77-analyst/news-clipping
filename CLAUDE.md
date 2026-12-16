@@ -13,7 +13,8 @@
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
   - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 상단 인용박스에 ⚡텔레그램에서 바로 보기 / 📊대시보드 링크, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN
-- `src/dedupe.py` : 분야별 선정 후 분야를 넘어 같은 기사·같은 이슈 1건만 (Claude 묶기 1콜, 실패 시 드문 단어 가중 겹침). ranker는 picks_per_category(10)건 뽑고 allocate가 분야별 최대 8건
+- `src/dedupe.py` : 분야별 선정 후 분야를 넘어 같은 기사·같은 이슈 1건만 (Claude 묶기 1콜, 실패 시 드문 단어 가중 겹침). ranker는 picks_per_category(10)건 뽑고(4점 미만도 최소 5건까지 '예비'로 받음) allocate가 분야별 최대 8건. 3건 미만 분야는 backfill이 예비→미선정 후보 순으로, 다른 기사와 겹치지 않는 것만 채움
+- `data/YYYY-MM-DD_dropped.json` : 그날 빠진 기사와 사유(최근 전송/점수 미달/같은 이슈/배분 한도/Claude 미선정)
 - `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
 - 실행: GitHub Actions `.github/workflows/clipping.yml` — 매일 06:30 KST(cron 30 21 * * * UTC) + workflow_dispatch(mode=send/preview/resend)
 - 결과 data/·output/ 은 워크플로가 저장소에 커밋, output/ 은 GitHub Pages로 게시 (dashboard_url)
