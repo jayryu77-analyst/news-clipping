@@ -120,10 +120,10 @@ def build_teaser(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
     lead = f"나머지 {total - shown}건과" if total > shown else f"전체 {total}건과"
     lure = [f"👉 <b>{lead} 기사별 3줄 요약(사실·배경·시사점)은 대시보드에서</b>"]
     links = []
-    if iv_url:
-        links.append(f"⚡ <a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a>")
     if dash:
         links.append(f"📊 <a href=\"{html.escape(dash)}\">대시보드(웹)</a>")
+    if iv_url:
+        links.append(f"⚡ <a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a>")
     if links:
         lure.append("\n".join(links))
     out += lure + ["", e(cfg["channel_footer"])]
@@ -156,10 +156,10 @@ def build_messages(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
     head = (f"<b>{e(cfg['author_header'])}</b>\n"
             f"📰 <b>{e(result['date_label'])} 아침 뉴스 클리핑</b>\n")
     links = []
-    if iv_url:
-        links.append(f"⚡ <b><a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a></b>")
     if dash:
-        links.append(f"📊 <a href=\"{html.escape(dash)}\">대시보드(웹)로 보기</a>")
+        links.append(f"📊 <b><a href=\"{html.escape(dash)}\">대시보드(웹)로 보기</a></b>")
+    if iv_url:
+        links.append(f"⚡ <a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a>")
     if links:
         head += "\n<blockquote>" + "\n".join(links) + "</blockquote>\n"
     if style in ("card", "brief"):
@@ -259,12 +259,12 @@ def send(messages: list[str], chat_id: str | None = None, preview_url: str = "",
 
 
 def view_buttons(dash: str, iv_url: str = "") -> dict | None:
-    """마지막 메시지 아래 버튼: [⚡ 텔레그램에서 보기] [📊 대시보드]."""
+    """마지막 메시지 아래 버튼: [📊 대시보드] [⚡ 텔레그램에서 보기] (대시보드가 먼저)."""
     row = []
-    if iv_url:
-        row.append({"text": "⚡ 텔레그램에서 보기", "url": iv_url})
     if dash:
         row.append({"text": "📊 대시보드", "url": dash})
+    if iv_url:
+        row.append({"text": "⚡ 텔레그램에서 보기", "url": iv_url})
     return {"inline_keyboard": [row]} if row else None
 
 

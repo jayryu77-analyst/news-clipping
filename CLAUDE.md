@@ -2,7 +2,7 @@
 
 ## 목적
 매일 06:30 KST(GitHub Actions), 3개 섹터(물류·항공·해운 / 에너지 / 지배구조·지주회사) 뉴스를 수집해
-중요도순 총 20건(분야별 3~8건) 선정 → 날짜별 HTML 대시보드(GitHub Pages) → 텔레그램(⚡Telegraph 인스턴트 뷰는 끔 → 링크·버튼은 모두 대시보드로. 요약형 teaser, A안 번호 목록 `tg_teaser_layout: list`: 분야별 상위 3건 + 기사 사이 빈 줄 + '더 보기'로 대시보드 유도, 메시지 1개).
+중요도순 총 20건(분야별 3~8건) 선정 → 날짜별 HTML 대시보드(GitHub Pages) → 텔레그램(링크·버튼 순서는 📊대시보드 먼저, ⚡텔레그램에서 보기는 그 뒤. 요약형 teaser, A안 번호 목록 `tg_teaser_layout: list`: 분야별 상위 3건 + 기사 사이 빈 줄 + '더 보기'로 대시보드 유도, 메시지 1개).
 사용자: 셀사이드 애널리스트(운송·에너지·지주). 코딩 입문자이므로 쉬운 설명·깔끔한 파일 정리 우선.
 
 ## 구조 / 흐름
@@ -11,7 +11,7 @@
 - `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
 - `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
-  - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 상단 인용박스에 ⚡텔레그램에서 바로 보기 / 📊대시보드 링크, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
+  - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 링크는 📊대시보드 → ⚡텔레그램에서 바로 보기 순서, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN
 - `src/dedupe.py` : 분야별 선정 후 분야를 넘어 같은 기사·같은 이슈 1건만 (Claude 묶기 1콜, 실패 시 드문 단어 가중 겹침). ranker는 picks_per_category(10)건 뽑고(4점 미만도 최소 5건까지 '예비'로 받음) allocate가 분야별 최대 8건. 3건 미만 분야는 backfill이 예비→미선정 후보 순으로, 다른 기사와 겹치지 않는 것만 채움
 - `data/YYYY-MM-DD_dropped.json` : 그날 빠진 기사와 사유(최근 전송/점수 미달/같은 이슈/배분 한도/Claude 미선정)
