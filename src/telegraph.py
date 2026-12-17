@@ -71,7 +71,7 @@ def _nodes(result: dict, cfg: dict) -> list:
                                                "children": [ch]}]})
     d = (cfg.get("disclaimer") or "").strip()
     if d:
-        out.append({"tag": "p", "children": [{"tag": "i", "children": [d]}]})
+        out.append({"tag": "p", "children": [{"tag": "i", "children": ["※ " + d]}]})
     return out
 
 

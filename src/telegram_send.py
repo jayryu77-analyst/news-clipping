@@ -79,7 +79,7 @@ def _article_brief(i: int, a: dict) -> str:
 def disclaimer_lines(cfg: dict) -> list[str]:
     """게시물 맨 아래 안내문구(공시·뉴스 기반). config 'disclaimer'가 비면 생략."""
     d = (cfg.get("disclaimer") or "").strip()
-    return ["", f"<i>{e(d)}</i>"] if d else []
+    return [f"<i>※ {e(d)}</i>"] if d else []          # 빈 줄 없이 채널 주소 바로 아래(덜 눈에 띄게)
 
 
 def _article_teaser(i: int, a: dict, layout: str = "list") -> str:
