@@ -224,7 +224,7 @@ def main():
                        f"📰 {telegram_send.e(result['date_label'])} 아침 뉴스 클리핑")
                 if buttons:
                     cap += "\n👇 번호 버튼을 누르면 기사 원문이 열림"
-                cap += f"\n\n{telegram_send.e(cfg['channel_footer'])}"
+                cap += f"\n\n{telegram_send.e(cfg['channel_footer'])}" + "".join("\n" + x for x in telegram_send.disclaimer_lines(cfg))
                 photo_ok = telegram_send.send_photo(png, caption=cap, reply_markup=buttons)
             # 이미지가 실패했거나 tg_text=true 이면 텍스트 메시지도 전송
             if not photo_ok or cfg.get("tg_text", True):

@@ -69,6 +69,9 @@ def _nodes(result: dict, cfg: dict) -> list:
     if ch:
         out.append({"tag": "p", "children": [{"tag": "a", "attrs": {"href": "https://" + ch.replace("https://", "")},
                                                "children": [ch]}]})
+    d = (cfg.get("disclaimer") or "").strip()
+    if d:
+        out.append({"tag": "p", "children": [{"tag": "i", "children": [d]}]})
     return out
 
 

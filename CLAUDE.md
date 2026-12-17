@@ -23,7 +23,7 @@
 - PC(윈도우) 실행 파일(*.bat, install_schedule.ps1)은 보조용. 클라우드와 동시에 예약 실행하지 말 것(중복 전송)
 
 ## 규칙
-- 텔레그램 문체: 음슴체, 첫 줄 "미래에셋 류제현", 끝 "t.me/RYU_THE"
+- 텔레그램 문체: 음슴체, 첫 줄 "미래에셋 류제현", 끝 "t.me/RYU_THE" + 그 아래 회사 SNS 안내문구(공시·뉴스 기반, config `disclaimer`). Telegraph 페이지에도 동일 문구
 - 비밀키는 `.env`에만. config.json·코드에 키 넣지 말 것
 - 외부 패키지는 requests만 (설치 부담 최소화)
 - .bat/.ps1은 ASCII 전용 + CRLF (윈도우 인코딩 문제 방지)

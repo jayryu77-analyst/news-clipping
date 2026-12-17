@@ -76,6 +76,12 @@ def _article_brief(i: int, a: dict) -> str:
     return line
 
 
+def disclaimer_lines(cfg: dict) -> list[str]:
+    """게시물 맨 아래 안내문구(공시·뉴스 기반). config 'disclaimer'가 비면 생략."""
+    d = (cfg.get("disclaimer") or "").strip()
+    return ["", f"<i>{e(d)}</i>"] if d else []
+
+
 def _article_teaser(i: int, a: dict, layout: str = "list") -> str:
     """요약형 기사 한 건.
     list : '1. 제목 🔥' / 회색 요약 · 원문↗   (기사 사이 빈 줄)
@@ -126,7 +132,7 @@ def build_teaser(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
         links.append(f"⚡ <a href=\"{html.escape(iv_url)}\">텔레그램에서 바로 보기</a>")
     if links:
         lure.append("\n".join(links))
-    out += lure + ["", e(cfg["channel_footer"])]
+    out += lure + ["", e(cfg["channel_footer"])] + disclaimer_lines(cfg)
     msg = "\n".join(out)
     if vlen(msg) <= LIMIT:
         return [msg]
@@ -189,7 +195,7 @@ def build_messages(result: dict, cfg: dict, iv_url: str = "") -> list[str]:
     tail += f"<i>수집 {result.get('collected', 0)}건 → {total}건 선정</i>"
     if dash:
         tail += f"\n📊 <a href=\"{html.escape(dash)}\">대시보드에서 전체 보기</a>"
-    tail += f"\n\n{e(cfg['channel_footer'])}"
+    tail += f"\n\n{e(cfg['channel_footer'])}" + "".join("\n" + x for x in disclaimer_lines(cfg))
 
     # 나뉜 메시지마다 맨 밑에 대시보드 링크 (마지막 메시지는 tail에 이미 있음)
     foot = f"\n📊 <a href=\"{html.escape(dash)}\">대시보드에서 전체 보기</a>" if dash else ""
