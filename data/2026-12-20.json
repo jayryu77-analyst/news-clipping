@@ -1,0 +1,443 @@
+{
+ "date": "2026-12-20",
+ "date_label": "12/20(일)",
+ "generated_at": "2026-12-20T08:58:06.081329+09:00",
+ "lookback_hours": 24,
+ "collected": 875,
+ "mode": "claude",
+ "categories": [
+  {
+   "id": "logistics",
+   "icon": "🚢",
+   "label": "물류·항공·해운",
+   "brief": "통합 대한항공 출범, 후속 과제·LCC 재편·한진가 지배구조 부각",
+   "picks": [
+    {
+     "title": "38년 양대 국적기 시대 마감…'글로벌 톱10' 메가캐리어 새출발[ 통합 대...",
+     "url": "https://www.newsis.com/view/NISX20261217_0003913743",
+     "source": "뉴시스",
+     "lang": "ko",
+     "published": "2026-12-19T14:00:00+09:00",
+     "snippet": "대한항공과 아시아나 항공이 합쳐진 ' 통합 대한항공'이 공식 출범하면서 38년간 이어진 국내 대형항공사(FSC) 양강 체제가 막을 내렸다. 연 매출 약 23조원, 항공기 230여대 규모의 통합 대한항공은 이제 세계 10위권...",
+     "query": "아시아나 통합",
+     "via": "naver",
+     "category": "logistics",
+     "score": 8,
+     "title_ko": "38년 양대 국적기 시대 마감…글로벌 톱10 메가캐리어 새 출발",
+     "summary": [
+      "대한항공과 아시아나항공이 합쳐진 통합 대한항공이 공식 출범해 38년간 이어진 국내 FSC 양강 체제가 막을 내림",
+      "연 매출 약 23조원, 항공기 230여대 규모로 세계 10위권 항공사로 올라섬",
+      "국내 대형항공사 시장이 사실상 단일 체제로 재편되는 구조적 변화로, 항공업종 전반의 경쟁구도 재평가 요인임"
+     ],
+     "tg_line": "통합 대한항공 출범, 매출 23조·230대 톱10",
+     "tag": "항공",
+     "basis": "snippet"
+    },
+    {
+     "title": "370억 빌려 한진칼 최대주주 되찾은 조원태 : '3%룰'에 호반 이사회 진입...",
+     "url": "https://www.huffingtonpost.kr/article/263060",
+     "source": "huffingtonpost.kr",
+     "lang": "ko",
+     "published": "2026-12-20T07:00:00+09:00",
+     "snippet": "조원태 회장으로서는 통합 대한항공 출범을 앞두고 그룹 총수로서 최대주주 지위를 회복하는 데는 성공했지만, 호반의 경영 참여 가능성을 차단해야 하는 새로운 과제를 안게 됐다. ◆ 대출받아 최대주주 되찾은...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "370억 빌려 한진칼 최대주주 되찾은 조원태…호반 이사회 진입 변수",
+     "summary": [
+      "조원태 회장이 대출을 받아 한진칼 최대주주 지위를 회복함",
+      "통합 대한항공 출범을 앞두고 총수로서 지위를 회복했으나 호반의 경영 참여 가능성 차단이라는 새 과제를 안음",
+      "3%룰 관련 이사회 진입 이슈가 한진칼 지배구조 변수로 부각될 전망"
+     ],
+     "tg_line": "조원태 한진칼 최대주주 회복, 호반이 변수",
+     "tag": "지배구조",
+     "basis": "snippet"
+    },
+    {
+     "title": "수에즈 복귀에 새 배까지…대형 컨테이너선이 더 불리한 이유",
+     "url": "https://www.g-enews.com/view.php?ud=2026122000212366489a1f309431_1",
+     "source": "글로벌이코노믹",
+     "lang": "ko",
+     "published": "2026-12-20T04:02:00+09:00",
+     "snippet": "해운 전문매체 인디아시트레이드뉴스는 발트국제 해운 협의회(BIMCO)의 시장 전망을 인용해 2027~2028년... BIMCO는 정기선사들이 시장점유율을 높이기보다 물동량에 맞춰 투입 선박을 줄이면 운임 하락 폭을 줄일 수...",
+     "query": "해운 운임",
+     "via": "naver",
+     "category": "logistics",
+     "score": 6,
+     "title_ko": "수에즈 복귀에 새 배까지…대형 컨테이너선이 더 불리한 이유",
+     "summary": [
+      "BIMCO 시장 전망을 인용해 2027~2028년 컨테이너 시장 공급 부담을 다룸",
+      "정기선사들이 점유율 확대보다 물동량에 맞춰 투입 선박을 줄이면 운임 하락 폭을 줄일 수 있다는 분석임",
+      "수에즈 복귀와 신조선 인도가 운임에 부담 요인으로 HMM 등 선사 업황에 시사점"
+     ],
+     "tg_line": "BIMCO, 수에즈 복귀·신조선에 운임 압박 전망",
+     "tag": "해운",
+     "basis": "snippet"
+    },
+    {
+     "title": "UPS Orders 20 Boeing Freighters In Major Global Cargo Fleet Expansion",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNakdaQ3lQb0NzZ2pKUDJHTnNseU9MMHdRUC1EcjVucnctMnZwUTQzQTZrc3FlWk5GNUg5SUFnM0FfdFpCQ2FmalhSSGFiRFpNRnBfVkNYWFlsTWthX0E0RGEwbVU4eUJuQ2JtcDJsRXlQNHQydm5QSlBBc0NwRmFfYjBwZU1yWURTcUIxd0RCOHh4dVR3Ymc?oc=5",
+     "source": "Arise News",
+     "lang": "en",
+     "published": "2026-12-19T22:21:14+09:00",
+     "snippet": "",
+     "query": "air cargo demand",
+     "category": "logistics",
+     "score": 4,
+     "title_ko": "UPS, 보잉 화물기 20대 주문…글로벌 화물 기단 확대",
+     "summary": [
+      "UPS가 보잉 화물기 20대를 주문해 글로벌 화물 기단을 확대함"
+     ],
+     "tg_line": "UPS 보잉 화물기 20대 주문",
+     "tag": "물류",
+     "basis": "title"
+    },
+    {
+     "title": "해운 주 전반 약세…KSS 해운 1%대 하락, HMM 0.6%대 내림",
+     "url": "https://www.cbci.co.kr/news/articleView.html?idxno=637708",
+     "source": "cbci.co.kr",
+     "lang": "ko",
+     "published": "2026-12-19T13:10:00+09:00",
+     "snippet": "71%) 내렸으나 애프터마켓에서 10,450원으로 낙폭을 0.95%로 줄였다. 해운 주는 이날 전반적으로 약세를 기록했다. 운임 지표와 글로벌 물동량 흐름이 업종 심리에 어떤 방향으로 작용할지 지켜봐야 한다.",
+     "query": "해운 운임",
+     "via": "naver",
+     "category": "logistics",
+     "score": 4,
+     "title_ko": "해운주 전반 약세…KSS해운 1%대 하락, HMM 0.6%대 내림",
+     "summary": [
+      "해운주가 이날 전반적으로 약세를 기록함",
+      "운임 지표와 글로벌 물동량 흐름이 업종 심리에 미칠 영향을 지켜봐야 함"
+     ],
+     "tg_line": "해운주 약세, HMM 0.6%대 하락",
+     "tag": "해운",
+     "basis": "snippet"
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "icon": "⚡",
+   "label": "에너지",
+   "brief": "호르무즈發 지정학 리스크로 브렌트 90달러 돌파, 국내 정유·LNG 이슈 부각",
+   "picks": [
+    {
+     "title": "후티 \"사우디 항구서 당장 떠나라\"…홍해 항만 타격 예고",
+     "url": "https://www.edaily.co.kr/News/Read?newsId=01164406645680488&mediaCodeNo=257",
+     "source": "이데일리",
+     "lang": "ko",
+     "published": "2026-12-20T08:26:00+09:00",
+     "snippet": "바브엘만데브 해협은 아라비아반도 반대편의 호르무즈 해협과 함께 걸프 산유국 원유가 빠져나가는 핵심... 얀부항은 사우디가 동서 송유관을 통해 호르무즈 해협을 거치지 않고 원유를 내보내는 우회 수출로다. 후티의...",
+     "query": "호르무즈",
+     "via": "naver",
+     "category": "energy",
+     "score": 8,
+     "title_ko": "후티 \"사우디 항구서 떠나라\"…홍해 항만 타격 예고",
+     "summary": [
+      "후티 반군이 사우디 항구에서 떠나라고 경고하며 홍해 항만 타격을 예고함",
+      "바브엘만데브 해협은 호르무즈 해협과 함께 걸프 산유국 원유의 핵심 수송로임",
+      "얀부항은 사우디가 동서 송유관으로 호르무즈를 거치지 않고 원유를 내보내는 우회 수출로라, 타격 시 공급 차질 우려가 커질 수 있음"
+     ],
+     "tg_line": "후티, 사우디 우회 수출로 얀부항 타격 예고",
+     "tag": "지정학",
+     "basis": "snippet"
+    },
+    {
+     "title": "[국제유가] 브렌트 90달러 돌파…지정학 위기 vs 공급과잉 우려 '줄다리...",
+     "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=307760",
+     "source": "파이낸셜포스트",
+     "lang": "ko",
+     "published": "2026-12-20T05:00:00+09:00",
+     "snippet": "이번 발표는 지난 16일(현지시간) 공개된 호르무즈 해협의 새로운 관리 방침에 이은 후속 조치로 중동... 먼저 이란 혁명수비대 해군의 무허가 원유 해상환적(STS) 감시 강화 발표와 호르무즈 해협 관리 강화에...",
+     "query": "호르무즈",
+     "via": "naver",
+     "category": "energy",
+     "score": 8,
+     "title_ko": "브렌트유 90달러 돌파…지정학 위기 vs 공급과잉 우려",
+     "summary": [
+      "이란 혁명수비대 해군이 무허가 원유 해상환적(STS) 감시 강화를 발표했고, 16일 공개된 호르무즈 해협 새 관리 방침의 후속 조치임",
+      "지정학 리스크와 공급과잉 우려가 맞서는 구도라 유가 변동성 확대 가능성이 있음. 정유·항공·해운 업종 모니터링이 필요함"
+     ],
+     "tg_line": "브렌트 90달러 돌파, 호르무즈 리스크 vs 과잉공급",
+     "tag": "유가",
+     "basis": "snippet"
+    },
+    {
+     "title": "4년째 '5원' 전기요금 연료비 조정단가 현실화 논의",
+     "url": "https://www.yna.co.kr/view/AKR20261219033100003?input=1195m",
+     "source": "연합뉴스",
+     "lang": "ko",
+     "published": "2026-12-20T06:13:00+09:00",
+     "snippet": "LNG 가격 상승 등 여파로 전기 생산 원가가 치솟는 상황을 제때 전기요금에 반영할 수 있도록 개선하자는 논리다. 연료비 조정단가 인상 등으로 전기요금이 1원 높아지면 한전의 연간 수익이 약 5천억원 늘어나는 효과가...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "4년째 '5원' 전기요금 연료비 조정단가 현실화 논의",
+     "summary": [
+      "LNG 가격 상승 등으로 전기 생산 원가가 치솟는 상황을 요금에 제때 반영하자는 논의가 진행 중임",
+      "연료비 조정단가 인상 등으로 전기요금이 1원 오르면 한전 연간 수익이 약 5천억원 늘어나는 효과가 있음",
+      "조정단가가 4년째 5원에 묶여 있어, 현실화 시 한전 실적 개선 요인이 될 전망임"
+     ],
+     "tg_line": "요금 1원↑ 한전 연 5천억 수익, 조정단가 논의",
+     "tag": "전기요금",
+     "basis": "snippet"
+    },
+    {
+     "title": "중동産 공급 막혀 수입 늘렸는데… 가격 치솟는 미국産 LNG",
+     "url": "https://biz.chosun.com/industry/company/2026/12/20/4LXX4HKZCREMNF3FMYG6NTDIAE/",
+     "source": "조선일보",
+     "lang": "ko",
+     "published": "2026-12-20T06:01:00+09:00",
+     "snippet": "국제 LNG 가격 상승으로 국내 에너지 업계의 전반적인 조달 비용도 늘었다. 지난달 국내 전체 LNG 수입량은 322만t으로 전년 동월 대비 3.7% 감소했지만, 수입액은 76.9% 증가했다. t당 평균 수입 단가가 917달러로 83.7...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "중동産 공급 막혀 수입 늘렸는데…가격 치솟는 미국産 LNG",
+     "summary": [
+      "지난달 국내 LNG 수입량은 322만t으로 전년 동월 대비 3.7% 감소했으나 수입액은 76.9% 증가함",
+      "t당 평균 수입 단가는 917달러로 급등해, 국내 에너지 업계의 전반적인 조달 비용이 늘었음",
+      "중동 공급 차질로 미국산 수입을 늘렸으나 가격이 올라 가스공사 등 도입 비용 부담이 커지는 구도임"
+     ],
+     "tg_line": "LNG 수입액 76.9%↑, 단가 917달러로 급등",
+     "tag": "LNG",
+     "basis": "snippet"
+    },
+    {
+     "title": "SK는 정유공장 지분 팔고 비톨은 사들인다…엇갈린 에너지업계 셈법",
+     "url": "https://www.greened.kr/news/articleView.html?idxno=357996",
+     "source": "녹색경제신문",
+     "lang": "ko",
+     "published": "2026-12-19T13:16:34+09:00",
+     "snippet": "정제마진 상승으로 실적이 개선되면서 자산을 현금화하기에 유리한 환경이 조성된 것으로 풀이된다. 업계 관계자는 \" 정유 사업은 실적 변동성이 큰 만큼 수익성이 개선된 시점에 자산을 현금화하는 것이 재무적으로...",
+     "query": "정제마진 정유",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "SK는 정유공장 지분 팔고 비톨은 사들인다…엇갈린 에너지업계 셈법",
+     "summary": [
+      "정제마진 상승으로 실적이 개선되며 자산을 현금화하기 유리한 환경이 조성된 것으로 풀이됨",
+      "업계 관계자는 실적 변동성이 큰 정유 사업은 수익성이 좋은 시점에 현금화하는 것이 재무적으로 합리적이라고 설명함",
+      "SK의 지분 매각과 비톨의 인수가 엇갈리는 구도임"
+     ],
+     "tg_line": "SK 정유 지분 매각, 비톨은 인수…셈법 엇갈려",
+     "tag": "정유",
+     "basis": "snippet"
+    },
+    {
+     "title": "대우건설, 4년 공들인 파푸아뉴기니 LNG 사업 결실",
+     "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734847",
+     "source": "EBN",
+     "lang": "ko",
+     "published": "2026-12-19T10:30:00+09:00",
+     "snippet": "대우건설이 4년간 참여해 온 파푸아뉴기니 LNG 프로젝트의 본공사 계약을 따냈다. 기본설계 단계에서... 기자재 가격 과 조달 일정, 현지 공사 여건 등에 따라 수익성이 달라질 수 있기 때문이다. 기본설계 단계부터...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "대우건설, 4년 공들인 파푸아뉴기니 LNG 사업 본공사 계약",
+     "summary": [
+      "대우건설이 4년간 참여한 파푸아뉴기니 LNG 프로젝트의 본공사 계약을 따냄",
+      "기자재 가격, 조달 일정, 현지 공사 여건에 따라 수익성이 달라질 수 있음",
+      "기본설계 단계부터 참여한 사업이 본공사 수주로 이어짐"
+     ],
+     "tg_line": "대우건설 파푸아뉴기니 LNG 본공사 수주",
+     "tag": "수주",
+     "basis": "snippet"
+    },
+    {
+     "title": "세계도 한국도 ‘도로 석탄’… LNG 흔들리자 탈석탄 역주행 [기에사]",
+     "url": "https://www.segye.com/newsView/20261218505592?OutUrl=naver",
+     "source": "세계일보",
+     "lang": "ko",
+     "published": "2026-12-19T10:22:00+09:00",
+     "snippet": "기후부 제공 ◆ LNG 가격 따라 석탄 감축 ‘오락가락’ LNG 가격 이 오르거나 수급이 불안해지면 석탄 감축도 물러선다. 이달 시작된 제8차 미세먼지 계절관리제에서 정부는 공공 석탄발전소 52기 가운데 최대 15...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 5,
+     "title_ko": "세계도 한국도 '도로 석탄'…LNG 흔들리자 탈석탄 역주행",
+     "summary": [
+      "LNG 가격이 오르거나 수급이 불안하면 석탄 감축도 물러서는 흐름임",
+      "이번 달 시작된 제8차 미세먼지 계절관리제에서 정부는 공공 석탄발전소 52기 중 최대 15기 가동 정지를 추진함"
+     ],
+     "tg_line": "LNG 불안에 탈석탄 후퇴 흐름",
+     "tag": "발전",
+     "basis": "snippet"
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "icon": "🏢",
+   "label": "지배구조·지주회사",
+   "brief": "현대모비스 램프 분할 강행·현대지에프 합병, 자사주 소각 흐름 지속",
+   "picks": [
+    {
+     "title": "현대모비스, 1.6조 매수청구에도 램프 분할 유지…자사주 대부분 소각",
+     "url": "https://www.news2day.co.kr/article/20261218500230",
+     "source": "news2day.co.kr",
+     "lang": "ko",
+     "published": "2026-12-19T14:50:08+09:00",
+     "snippet": "중 소각 할 계획이다. 현대모비스는 지난 18일 오전 임시이사회를 열고 램프사업 물적분할 결정을 철회하지... 현대모비스는 취득한 자기주식을 주주환원 계획의 일환으로 활용해 대부분을 2027년 내 소각 할 예정이다....",
+     "query": "자사주 소각",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "현대모비스, 1.6조 매수청구에도 램프 분할 유지…자사주 대부분 소각",
+     "summary": [
+      "현대모비스가 18일 임시이사회에서 램프사업 물적분할 결정을 철회하지 않기로 했으며, 반대 주주 매수청구 규모는 1.6조원임",
+      "취득 자기주식은 주주환원 계획의 일환으로 대부분 2027년 내 소각할 예정임"
+     ],
+     "tg_line": "모비스 1.6조 자사주 취득, 대부분 소각 예정",
+     "tag": "지배구조",
+     "basis": "snippet"
+    },
+    {
+     "title": "현대지에프홀딩스, 현대홈쇼핑 지주 흡수합병",
+     "url": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2422803",
+     "source": "webeconomy.co.kr",
+     "lang": "ko",
+     "published": "2026-12-19T13:14:00+09:00",
+     "snippet": "현대백화점그룹의 지주회사 인 현대지에프홀딩스가 현대홈쇼핑지주를 흡수합병해 지배구조 개편을 마무리한다. 한섬·현대퓨처넷·현대L&C를 직접 자회사로 편입하면서 2027년 연간 배당수익이 1000억원에 육박할...",
+     "query": "지주회사",
+     "via": "naver",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "현대지에프홀딩스, 현대홈쇼핑 지주 흡수합병",
+     "summary": [
+      "현대지에프홀딩스가 현대홈쇼핑지주를 흡수합병해 지배구조 개편을 마무리함",
+      "한섬·현대퓨처넷·현대L&C를 직접 자회사로 편입해 단일 지주사 체제를 완성함",
+      "2027년 연간 배당수익이 1000억원에 육박할 것으로 전망됨"
+     ],
+     "tg_line": "현대백 단일 지주체제 완성, 배당수익 1000억 육박",
+     "tag": "지주사",
+     "basis": "snippet"
+    },
+    {
+     "title": "삼전·SK하닉이 바꾼 수급 지형…기타법인 순매수 90조 돌파 눈앞",
+     "url": "https://www.etoday.co.kr/news/view/2663018",
+     "source": "이투데이",
+     "lang": "ko",
+     "published": "2026-12-20T08:44:00+09:00",
+     "snippet": "자사주 소각 규모도 크게 늘었다. 올해 상장사의 자사주 소각 공시액은 96조6000억원으로 지난해(21조3000억원)의 4.5배에 달했다. 이 가운데 삼성전자와 SK하이닉스가 차지하는 비중은 약 60%다. 다만 SK하이닉스의...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "삼전·SK하닉이 바꾼 수급 지형…기타법인 순매수 90조 눈앞",
+     "summary": [
+      "올해 상장사 자사주 소각 공시액은 96조6000억원으로 지난해(21조3000억원)의 4.5배임",
+      "이 가운데 삼성전자와 SK하이닉스 비중이 약 60%임",
+      "기타법인 순매수가 90조원 돌파를 앞둠"
+     ],
+     "tg_line": "올해 상장사 자사주 소각 공시액은 96조6000억원으로 지난해(21…",
+     "tag": "주주환원",
+     "basis": "snippet"
+    },
+    {
+     "title": "삼성전자, ‘주주환원 100조’ 시대 여나…1월 이사회에 쏠린 눈",
+     "url": "https://www.sentv.co.kr/article/view/sentv202612180131",
+     "source": "sentv.co.kr",
+     "lang": "ko",
+     "published": "2026-12-20T08:02:00+09:00",
+     "snippet": "◇증권가 “ 자사주 소각 에 무게”…목표주가 40만원 유지 증권가는 잔여 재원의 절반 이상이 자사주 매입·소각에 투입될 가능성에 무게를 둔다. KB증권은 최근 보고서에서 75조원을 모두 쓸 경우를 가정했다. 자사주...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "삼성전자, '주주환원 100조' 시대 여나…1월 이사회 주목",
+     "summary": [
+      "증권가는 잔여 재원의 절반 이상이 자사주 매입·소각에 투입될 가능성에 무게를 둠",
+      "KB증권은 잔여 75조원을 모두 쓸 경우를 가정한 보고서를 냄",
+      "목표주가 40만원이 유지되며 1월 이사회가 주요 이벤트로 부각됨"
+     ],
+     "tg_line": "삼성전자 1월 이사회서 잔여 주주환원 집행 주목",
+     "tag": "주주환원",
+     "basis": "snippet"
+    },
+    {
+     "title": "내년에도 자사주 가 떠받치고 외국인은 계속 팔까",
+     "url": "https://www.chosun.com/economy/stock-finance/2026/12/20/KUC2MOSFS5DRRGJ2MRVQRE3IYE/",
+     "source": "조선일보",
+     "lang": "ko",
+     "published": "2026-12-20T08:44:00+09:00",
+     "snippet": "지난 2일 고배당 기업의 배당소득을 따로 떼어 낮은 세율로 매기는 제도에 자사주 소각 실적을 반영한 주주환원형 요건을 넣은 개정안이 국회를 통과했다. 삼성증권은 “내년 고배당 기업 요건을 채우려는 일부...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 6,
+     "title_ko": "내년에도 자사주가 떠받치고 외국인은 계속 팔까",
+     "summary": [
+      "지난 2일 고배당 기업 배당소득 분리과세에 자사주 소각 실적을 반영한 주주환원형 요건을 넣은 개정안이 국회를 통과함"
+     ],
+     "tg_line": "분리과세 개정, 자사주 소각 유인 강화",
+     "tag": "배당세제",
+     "basis": "snippet"
+    },
+    {
+     "title": "與, 자사주 빼는 일감 몰아주기 규제법 두 번째 발의",
+     "url": "https://www.etoday.co.kr/news/view/2662962",
+     "source": "이투데이",
+     "lang": "ko",
+     "published": "2026-12-19T14:50:00+09:00",
+     "snippet": "이 의원안은 '유통주식수'라는 기준을 새로 두고 계산 방법을 시행령에 맡겼고 박 의원안은 상법 상 자기주식을 뺀다고 명시했다. 공정위는 지난해부터 법 개정 을 추진해 왔다고 밝혔다. 유동수 정무위원장은 국감에서...",
+     "query": "상법 개정",
+     "via": "naver",
+     "category": "governance",
+     "score": 6,
+     "title_ko": "與, 자사주 빼는 일감 몰아주기 규제법 두 번째 발의",
+     "summary": [
+      "일감 몰아주기 규제 대상 산정에서 자사주를 제외하는 법안이 두 번째로 발의됨",
+      "이 의원안은 '유통주식수' 기준을 두고 계산 방법을 시행령에 위임함",
+      "박 의원안은 상법상 자기주식을 뺀다고 명시함"
+     ],
+     "tg_line": "일감 몰아주기 규제 대상 산정에서 자사주를 제외하는 법안이 두 번째…",
+     "tag": "규제",
+     "basis": "snippet"
+    },
+    {
+     "title": "[ET특징주] 한진, 200억원 규모 자사주 소각 결정… 주가 11%",
+     "url": "https://news.google.com/rss/articles/CBMihwZBVV95cUxNa2tfWTlKblBqdkFZNnpmRVFoOGZObDJlbFVzdGR3akg5dkVPZzhqcVlEcHZObmNCY2JzeDFxU29FQmZMcGYzeGZhNExwS0t3b0M2bUJrTHhYYkRxRlZCbk9XSTJPSDdNTHoxMEc2NFdZODdaeko4S1V6dVFodndJb3R4QlkxUkxfbGV4aVBNRDNwWXZqcUJqTk8yZWJvU245ak1qYUZ5WjRTTjRyc1FUdVhvWFZ4M2hLMWh5ZUlzOHZObTZoTldIbU9XcVNLUGdHcmlTUzdnX1NMMWdxeGtXTDFYZnBFQjd3RDE2WDZDcGFIdVdTaXUwNnp0MGpEYkh6bVZHVWlfTlVHcTkxSE9oNWY0cGU3emFkRXc1M1BPcE5vNGJaVnZmSWdJb1BCZV9xSVNxdmxBQm1MRTljVWppeENmWVg4RjlLZjVBR0ZjOXp3M2NkalhQU0d6NXZQZnhJdVZ4d1J6ZVR0bHdHekF5Sy1EUC1lUENQbU5rdjBmdWQ0WkoyZGlBTWFkOGdaTkJRU0l6Sk0ySk12YUQxajhwWFozcG53blpCNVhOMUc0aTBzZndjazViMWllMlNjNkhpQXVfZUFDM3FCSWR1WGhHZi1TSHNZaUNsTWtFM21tWXUwTWdOMG0tMy1YY1pkMlltWm9sb3JWNVpfb0xMSDFFNF9JekpuZl9XTjg1NEIxTmlQTU45NjFwV1NkOEVGcDBteE9UbHpNdjc1Qjc2T3o5TXEwYjduZmlrUW00SFNTRVN0TG9Wc1N6Yl96ZS1uVjFSYlF6aVh3bVc4MmZGNC05alowaElmOEpzMU1JZGRnWEJKOFZIcWgzMmotbHM1em5XWWxheEVvR3Y2RHhYVExHNGV2bDF4dHFLX21CLXF1ajlxT2djMnlmX0xyTjRTRDN0MkEtMTJIRnotQ3RmSTQ2SGFvM1Fla0h3VW1KWXV6c3JiR1Q1ZWRDUEF6aWxrUVcyc1E1bWZEV3FwNDZQVjZ1YndFZGNaUWpVb3Y3bHJnYS16aFNCVUk4?oc=5",
+     "source": "전자신문",
+     "lang": "ko",
+     "published": "2026-12-19T20:13:06+09:00",
+     "snippet": "",
+     "query": "자사주 소각",
+     "category": "governance",
+     "score": 4,
+     "title_ko": "한진, 200억원 규모 자사주 소각 결정…주가 11% 상승",
+     "summary": [
+      "한진이 200억원 규모 자사주 소각을 결정함",
+      "소식에 주가가 11% 상승함"
+     ],
+     "tg_line": "한진 200억 자사주 소각 결정, 주가 11%↑",
+     "tag": "자사주",
+     "basis": "title"
+    },
+    {
+     "title": "삼성E&A·DL이앤씨·IPARK현산, 3개년 주주환원 정책 종료…내년엔?",
+     "url": "https://bizhankook.com/articles/samsung-dl-hdc-shareholder-policy-end.html",
+     "source": "비즈한국",
+     "lang": "ko",
+     "published": "2026-12-19T17:32:00+09:00",
+     "snippet": "순이익 10%는 현금으로 배당하고 15%는 소각 을 전제로 자사주 를 매입하는 방식이다. 지난해 보통주 주당 배당금은 890원으로 전년(540원)보다 64.8% 늘었다. 올해 7월에는 삼성증권과 555억 원 규모 자사주 취득...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 4,
+     "title_ko": "삼성E&A·DL이앤씨·IPARK현산, 3개년 주주환원 정책 종료…내년엔?",
+     "summary": [
+      "순이익 10%는 현금 배당, 15%는 소각 전제 자사주 매입하는 방식의 정책이 운영됨",
+      "지난해 보통주 주당 배당금은 890원으로 전년(540원)보다 64.8% 늘었음",
+      "3개년 주주환원 정책이 종료되어 내년 후속 정책이 관심사임"
+     ],
+     "tg_line": "건설사 3개년 주주환원 종료, 후속책 관심",
+     "tag": "주주환원",
+     "basis": "snippet"
+    }
+   ]
+  }
+ ],
+ "source_note": "네이버: 성공 40회 / 실패 0회",
+ "sent_to": "group"
+}
