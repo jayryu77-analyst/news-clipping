@@ -160,6 +160,33 @@ def fetch_naver(query: str, display: int = 30) -> list[dict]:
     return out
 
 
+# ── 타 증권사 리서치(애널리스트 리포트 인용) 기사 제외 ──────────────────
+# 미래에셋은 제외 대상 아님. 증권사 이름이 '회사 뉴스'로 나오는 기사(합병·인사 등)는 남기고,
+# 이름 뒤에 바로 인용("…")이 붙거나 리포트 표현이 같이 있을 때만 뺌
+BROKERS = ["iM증권", "아이엠증권", "하이투자증권", "KB증권", "NH투자증권", "삼성증권", "한국투자증권", "한투증권",
+           "키움증권", "신한투자증권", "신한금융투자", "하나증권", "대신증권", "메리츠증권", "유안타증권", "교보증권",
+           "현대차증권", "한화투자증권", "SK증권", "LS증권", "이베스트투자증권", "DB금융투자", "DB증권", "유진투자증권",
+           "IBK투자증권", "BNK투자증권", "다올투자증권", "신영증권", "부국증권", "상상인증권", "한양증권", "케이프투자증권",
+           "리딩투자증권", "흥국증권", "카카오페이증권", "토스증권", "한국IR협의회", "한국기업평가", "나이스신용평가",
+           "골드만삭스", "모건스탠리", "JP모건", "씨티증권", "맥쿼리", "노무라", "UBS", "CLSA", "HSBC", "BofA",
+           "Goldman Sachs", "Morgan Stanley", "J.P. Morgan", "JPMorgan", "Jefferies", "Bernstein", "Citi"]
+RESEARCH_CUE = re.compile(r"목표주가|목표가|투자의견|리포트|보고서|연구원|애널리스트|커버리지|매수\s*(유지|제시)|"
+                          r"price target|analyst|downgrade|upgrade|overweight|underweight|initiat", re.I)
+_BROKER_RE = re.compile("|".join(re.escape(b) for b in sorted(BROKERS, key=len, reverse=True)), re.I)
+
+
+def is_broker_research(a: dict) -> bool:
+    """타 증권사 리서치를 옮긴 기사면 True. 예: 'iM증권 "SK, 중복상장 우려 해소"', 'KB증권, 대한항공 목표가 상향'"""
+    t = a.get("title", "")
+    m = _BROKER_RE.search(t)
+    if not m:
+        return False
+    after = t[m.end():m.end() + 3]
+    if re.match(r"\s*[,·]?\s*[\"'“‘「]", after) or t.lstrip().startswith(("[" + m.group(0), m.group(0) + " \"")):
+        return True
+    return bool(RESEARCH_CUE.search(t) or RESEARCH_CUE.search(a.get("snippet", "")[:120]))
+
+
 def collect_category(cat: dict, lookback_hours: int) -> list[dict]:
     days = max(1, round(lookback_hours / 24))
     since = datetime.now(KST) - timedelta(hours=lookback_hours)
@@ -191,6 +218,10 @@ def collect_category(cat: dict, lookback_hours: int) -> list[dict]:
         by_key[key] = a
         seen_url[a["url"]] = key
     out = list(by_key.values())
+    broker = [a for a in out if is_broker_research(a)]
+    if broker:
+        out = [a for a in out if not is_broker_research(a)]
+        log.info("[%s] 타 증권사 리서치 기사 %d건 제외", cat["id"], len(broker))
     with_snip = sum(1 for a in out if a.get("snippet"))
     log.info("[%s] 수집 %d건 → 중복제거 %d건 (요약문 있음 %d건)", cat["id"], len(raw), len(out), with_snip)
     return out
