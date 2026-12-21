@@ -1,0 +1,489 @@
+{
+ "date": "2026-12-22",
+ "count": 59,
+ "dropped": [
+  {
+   "category": "logistics",
+   "title": "해운주 전반 약세…KSS해운 1%대 하락, HMM 0.6%대 내림",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TZjlaRUwxYk1nWDNodm03OWVVYkhhM25WRTZzVDNnSFdtT2ZPcEVlM3Vzb0x4RGkwZVlXQ1BLUjVYSi05UjBiRGxKeTVLVVRFcWdtSnl2dXRsRnpVY2w1YWZyWm5Gczda?oc=5",
+   "source": "CBC뉴스",
+   "score": null,
+   "reason": "최근 며칠 내 이미 보냄"
+  },
+  {
+   "category": "logistics",
+   "title": "4조에서 18조로 빚 껑충, 통합 대한항공은 세계 10위 꿈 이룰 수 있을까",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZFprR25EcUlEbC1hb1pqdEhmWVNoUzBqcTlrOHRsSk1jbGhlRHoydUJlbWNSQlp4S0NDZXh5NGdObUVrbnRFUkxWMlNwSE90T0dUTTRjS00tckRHdGdaTmNLWkVxR3pFSEQ0VFlYZ1dZd0Y4NUxXejJPRnJnLTQyM25oaF9xT2xS0gGcAUFVX3lxTE5YVlRrY3l5blF5QjlMT21CWFAyVmcwRzNDV3c4djc0RUpBZm5MR1B5SFZxUGszbEVqSVdNX2pxN2V0SXdJRDc0MG1Jc2ZlQ1ZHZFBVdXlsRGdkOGhxYlVwdThsVDJhUW1qUGNHUVJpLXlualRYMDdpRU1pZmhCeS1haEhUX2RLZVBMcXExajdkVWg4LU1fRURENG5Xeg?oc=5",
+   "source": "Chosunbiz",
+   "score": null,
+   "reason": "최근 며칠 내 이미 보냄"
+  },
+  {
+   "category": "governance",
+   "title": "4조에서 18조로 빚 껑충, 통합 대한항공은 세계 10위 꿈 이룰 수 있을까",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZFprR25EcUlEbC1hb1pqdEhmWVNoUzBqcTlrOHRsSk1jbGhlRHoydUJlbWNSQlp4S0NDZXh5NGdObUVrbnRFUkxWMlNwSE90T0dUTTRjS00tckRHdGdaTmNLWkVxR3pFSEQ0VFlYZ1dZd0Y4NUxXejJPRnJnLTQyM25oaF9xT2xS0gGcAUFVX3lxTE5YVlRrY3l5blF5QjlMT21CWFAyVmcwRzNDV3c4djc0RUpBZm5MR1B5SFZxUGszbEVqSVdNX2pxN2V0SXdJRDc0MG1Jc2ZlQ1ZHZFBVdXlsRGdkOGhxYlVwdThsVDJhUW1qUGNHUVJpLXlualRYMDdpRU1pZmhCeS1haEhUX2RLZVBMcXExajdkVWg4LU1fRURENG5Xeg?oc=5",
+   "source": "Chosunbiz",
+   "score": null,
+   "reason": "최근 며칠 내 이미 보냄"
+  },
+  {
+   "category": "energy",
+   "title": "내년 1분기 전기료 동결…한전 재무 부담 더 커져",
+   "url": "https://www.mk.co.kr/article/12239543",
+   "source": "매일경제",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "연료비 12.9원 반영 필요하나 5원만…전기요금 인상 압박 커져"
+  },
+  {
+   "category": "energy",
+   "title": "발전 연료비 50% 뛰었는데 전기료는 또 동결",
+   "url": "https://www.chosun.com/economy/industry-company/2026/12/22/XHQEF7X5RVCGTHSDH43B6SHISE/",
+   "source": "조선일보",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "연료비 12.9원 반영 필요하나 5원만…전기요금 인상 압박 커져"
+  },
+  {
+   "category": "energy",
+   "title": "'210조 빚더미' 한전, 숨만 쉬어도 하루 115억 손실",
+   "url": "https://www.hankyung.com/article/2026122136561",
+   "source": "한국경제",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "연료비 12.9원 반영 필요하나 5원만…전기요금 인상 압박 커져"
+  },
+  {
+   "category": "energy",
+   "title": "한전, 내년 1분기 전기요금 동결…재무 부담 지속",
+   "url": "http://www.biztribune.co.kr/news/articleView.html?idxno=364806",
+   "source": "biztribune.co.kr",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "연료비 12.9원 반영 필요하나 5원만…전기요금 인상 압박 커져"
+  },
+  {
+   "category": "governance",
+   "title": "SK, 중복상장 우려 해소에도 목표가 하향",
+   "url": "https://www.mk.co.kr/article/12239217",
+   "source": "매일경제",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "iM증권 \"SK, 에코플랜트 완전자회사 편입으로 중복상장 우려 해소\""
+  },
+  {
+   "category": "logistics",
+   "title": "최원혁號 HMM, 벌크로 존재감 키운다…영업익 5000억 눈앞",
+   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261221010008689",
+   "source": "asiatoday.co.kr",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "내년 운임 하락 대비하는 HMM…대형선 투자 늦추고 벌크 키운다"
+  },
+  {
+   "category": "logistics",
+   "title": "컨테이너 운임 전주대비 5.9% 상승…지중해 13.5% 올라",
+   "url": "https://www.dailian.co.kr/news/view/1730117/?sc=Naver",
+   "source": "데일리안",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "해상운임 4년여 만에 3800선 돌파…HMM 4분기도 조 단위 영업익 기대"
+  },
+  {
+   "category": "logistics",
+   "title": "외형만 통합한 대한항공…기내식·조종사 체계는 둘",
+   "url": "https://news.dealsitetv.com/articles/180319",
+   "source": "news.dealsitetv.com",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "통합 대한항공 첫 주말 절반 지연…지연율 여름 성수기 상회"
+  },
+  {
+   "category": "governance",
+   "title": "이재용·정기선에 모인 지분…달라진 재계 승계 지형도",
+   "url": "https://www.dailian.co.kr/news/view/1729956/?sc=Naver",
+   "source": "데일리안",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "배당주 변수된 '해킹·주가누르기 방지법'"
+  },
+  {
+   "category": "governance",
+   "title": "자사주 소각에 오너 지분 껑충…부국·신영證 소각의 이면",
+   "url": "https://www.sentv.co.kr/article/view/sentv202612210089",
+   "source": "sentv.co.kr",
+   "score": 5,
+   "reason": "같은 이슈",
+   "대표": "배당주 변수된 '해킹·주가누르기 방지법'"
+  },
+  {
+   "category": "logistics",
+   "title": "한진그룹 독주에 돌파구 찾는 LCC…장거리 진출에도 수익성은 숙제",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=332472",
+   "source": "thepublic.kr",
+   "score": 5,
+   "reason": "점수 미달(4점 미만)",
+   "tg_line": "LCC 장거리 확대, 수익성이 관건"
+  },
+  {
+   "category": "logistics",
+   "title": "한가인, 데뷔 함께한 아시아나에게 작별 인사… \"그간 감사했습니다\"",
+   "url": "https://www.ggilbo.com/news/articleView.html?idxno=1200253",
+   "source": "ggilbo.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "(2027산업전망)차 생산 400만대 ‘턱걸이’…배터리는 반등 모색",
+   "url": "http://www.newstomato.com/ReadNews.aspx?no=1324916&inflow=N",
+   "source": "newstomato.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "사라진 ‘OZ’의 흔적 찾는다… 32년 전 아시아나 탑승권까지 매물로",
+   "url": "https://biz.chosun.com/topics/topics_social/2026/12/22/SKXPVAXYRNB2DF3RIS6XLVKTXU/",
+   "source": "조선일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공, 아시아나 통합 앞두고 미주노선 운임 인상…한인 부담 커진다",
+   "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQXzhLbWJPc2NYM29wdVNxYTFLTDh2azN4Q0dodFVxekVoTXlKVTlzQWNfUm1uWEVlS2hKRFRFNGNfdEJPTk5BS1BmV0VmMkg2UEtFOGFhZXNKS0FkaE5iTXVvLTZpdUFBZXJQM3BpY2FHWnlaSVV3QjRQX18xU1BUeFk4RE95LXFqV0NhTWhHMzhkTjdLRHVoYk55UTExX1lzTXBscjV5NkNrdnZDNlliTmNwbDN1bUROS2psWjVIdy1EdUdBUlJhTW9lbUw3YlJNMWh6aDROTjRXcTFDT2NRVGYyMy1Zd0ZWWjUwT29Wb2NtQ2lMQmhXZTg3SW5wYk1JS0t4TU1Ca2Z5OENxZVNEbVd0VGVNcHpHOGt1Q3ZDeUkxcE9zX25nNkxVbjJWc0M4aFhtUnpkUHlvaWFxUnc?oc=5",
+   "source": "애틀랜타 K 뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공 , 첫 주말 인천발 여객기 '지연율 45.1%'",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734959",
+   "source": "EBN",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[통합 대한항공 청구서②] '색동날개' 사라진 지역경제, 활력 위축 우려",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734944",
+   "source": "EBN",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "한진그룹 CI ‘K-콘텐츠 부문 대상’",
+   "url": "https://www.koreatimes.com/article/11636214",
+   "source": "koreatimes.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "탑승률 100% 육박 ‘김해~하네다’ 노선 경제성 확인",
+   "url": "https://www.busan.com/view/busan/view.php?code=2026122118191516174",
+   "source": "부산일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "'망시' 비하에 아시아나 사무장급 직원 \"감정은 상했지만…\" [신성철의...",
+   "url": "https://www.news1.kr/society/general-society/6394097",
+   "source": "뉴스1",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "제2공항 도민결정권부터 이상기후까지, 제주 10대 환경뉴스",
+   "url": "https://www.newsjeju.net/news/articleView.html?idxno=430143",
+   "source": "newsjeju.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[아침광장] 제주 원도심의 저력과 미래",
+   "url": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4095147",
+   "source": "kyongbuk.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "인천공항, 연간 여객 8000만 눈앞…세계2위 공항 도약",
+   "url": "https://www.dongponews.net/news/articleView.html?idxno=62425",
+   "source": "dongponews.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "AI가 20분 동안 못 찾은 대한항공 비즈니스, 1초 만에 마일리지 좌석 줍...",
+   "url": "https://www.insight.co.kr/news/586963",
+   "source": "insight.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "인천공항 국제선 여객 역대 최다 7856만 명…내년 첫 8000만 명 돌파 전...",
+   "url": "https://www.etoday.co.kr/news/view/2663595",
+   "source": "이투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "인천공항 국제선 여객 올해 7856만명... 첫 세계 2위",
+   "url": "https://www.chosun.com/national/transport-environment/2026/12/21/6JCAOQEGIFDNNDZ5PEA6OP6K4E/",
+   "source": "조선일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "전기요금 내년 1분기 동결…한숨 돌린 도내 가계·소상공인",
+   "url": "https://www.kado.net/news/articleView.html?idxno=2093019",
+   "source": "kado.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "전기요금 현실화 또 멈췄다…한전 부채 210조·전력망 투자 '비상'",
+   "url": "https://www.electimes.com/news/articleView.html?idxno=376335",
+   "source": "전기신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[더벨][2027 HD현대 프리뷰] 미국 바다 열었지만…캐시카우 정유 는 변곡...",
+   "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612171434282640107888",
+   "source": "더벨",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "내년 1분기 전기요금 동결… ‘부채 209조’ 한전 부담",
+   "url": "https://www.donga.com/news/Economy/article/all/20261221/135241885/2",
+   "source": "동아일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "내년 1분기 전기요금 동결…19분기 연속 연료비 조정단가 '+5원'",
+   "url": "https://www.gokorea.kr/news/articleView.html?idxno=890038",
+   "source": "gokorea.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "내년 1분기 전기요금 동결…연료비 조정단가 5원 유지",
+   "url": "https://www.kbsm.net/news/view.php?idx=546790",
+   "source": "kbsm.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "한전 부채 210조원 육박하는데…내년 1분기 전기요금 또 동결",
+   "url": "https://www.seoul.co.kr/news/society/2026/12/21/20261221500297?wlog_tag3=naver",
+   "source": "서울신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "전기요금 내년 1분기도 동결…한전 부채 209조원 ‘빨간불’",
+   "url": "https://www.donga.com/news/Economy/article/all/20261221/135241105/1",
+   "source": "동아일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "한전, 내년 1분기 전기요금 동결…연료비 상승 부담 지속",
+   "url": "https://www.ntoday.co.kr/news/articleView.html?idxno=131849",
+   "source": "ntoday.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "겨울철 전기요금 묶였다",
+   "url": "https://www.fnnews.com/news/202612211811147260",
+   "source": "파이낸셜뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "내년 1분기 전기요금 동결…한전, 연료비 조정단가 5원 유지",
+   "url": "https://www.ppss.kr/news/articleView.html?idxno=327712",
+   "source": "ppss.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "중동 원유 할인 경쟁 본격화…S-Oil·금호석유화학 주목 받는 이유",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=516412",
+   "source": "핀포인트뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "국제유가, 중동 공급 차질 우려에 소폭 상승…브렌트유 90달러대",
+   "url": "https://biz.heraldcorp.com/article/10976569?ref=naver",
+   "source": "헤럴드경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[사설] 15분기 연속 전기료 동결…빚더미 한전에 소송리스크까지",
+   "url": "https://www.hankyung.com/article/2026122135801",
+   "source": "한국경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "어기구 의원, 제13회 한국경제문화대상 정치부문 대상 수상",
+   "url": "https://www.newstnt.com/news/articleView.html?idxno=735290",
+   "source": "newstnt.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[2026 수첩을 덮으며] 역대급 실적에도 고개 숙인 금융권...AI 해킹·지배...",
+   "url": "https://www.techm.kr/news/articleView.html?idxno=158497",
+   "source": "techm.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "198억 배당수익원 지주사로…현대홈쇼핑, 홀로서기 본격화",
+   "url": "https://www.newsway.co.kr/news/view?ud=2026122115592111597",
+   "source": "뉴스웨이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "\"자사주 소각·3%룰·집중투표제 잇단 시행…SK, 에코플랜트 편입 넘자 ...",
+   "url": "https://www.newsquest.co.kr/news/articleView.html?idxno=307541",
+   "source": "newsquest.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "반도체 장비까지 밸류업 꼬리표 붙었다…저PBR 장세 넘어 수급 블랙홀로",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=516343",
+   "source": "핀포인트뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "\"코스피 내년 4200까지 밀릴 수도…주식 늘릴 시점은 '이때'\" [2027 증시를...",
+   "url": "https://www.hankyung.com/article/2026120995596",
+   "source": "한국경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[기고]'주가 누르기 방지법' 시장은 2만원·세법은 4만8천원… '누른 주...",
+   "url": "https://www.mt.co.kr/society/2026/12/22/2026122008092737951",
+   "source": "머니투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "자사주 18% 소각 없이 처분한 금비, 우천개발 ‘3대주주’ 부상",
+   "url": "https://www.etoday.co.kr/news/view/2663562",
+   "source": "이투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "결손금 해소 눈앞 카카오모빌리티…TPG, 배당으로 출구 찾나",
+   "url": "https://www.etoday.co.kr/news/view/2663185",
+   "source": "이투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "반도체만 사던 개미들 눈길 돌렸다…30만원 넘은 현대차에 무슨 일이",
+   "url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612210208&t=NN",
+   "source": "한국경제TV",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "이찬진 \"금융지주 승계 절차 검증\"…농협금융 인선 관여설엔 \"끝나고 말...",
+   "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7199955",
+   "source": "weekly.hankooki.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "장기투자 배당소득 분리과세 확대하나",
+   "url": "https://www.hankyung.com/article/2026122136571",
+   "source": "한국경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "지난주 BNK금융만 웃더니…은행주 상승률 1~3위 휩쓴 지방금융",
+   "url": "http://www.newslock.co.kr/news/articleView.html?idxno=143116",
+   "source": "newslock.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "김현정 의원, 평택지원특별법 연장·국비 확보 성과 공유",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003296185&CMPT_CD=P0010",
+   "source": "ohmynews.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "상법 개정에도 M&A 소액주주 보호 제자리",
+   "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2506788",
+   "source": "이뉴스투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "지투지바이오 ‘적대적 M&A’에 맞불…메타바이오메드, 자사주 공개매수...",
+   "url": "https://www.sedaily.com/article/20129364?ref=naver",
+   "source": "서울경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  }
+ ]
+}
