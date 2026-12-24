@@ -16,7 +16,7 @@
 - `src/dedupe.py` : 분야별 선정 후 분야를 넘어 같은 기사·같은 이슈 1건만 (Claude 묶기 1콜, 실패 시 드문 단어 가중 겹침). ranker는 picks_per_category(10)건 뽑고(4점 미만도 최소 5건까지 '예비'로 받음) allocate가 분야별 최대 8건. 3건 미만 분야는 backfill이 예비→미선정 후보 순으로, 다른 기사와 겹치지 않는 것만 채움
 - `data/YYYY-MM-DD_dropped.json` : 그날 빠진 기사와 사유(최근 전송/점수 미달/같은 이슈/배분 한도/Claude 미선정)
 - `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
-- 실행: GitHub Actions `.github/workflows/clipping.yml` — 매일 06:30 KST(cron 30 21 * * * UTC) + workflow_dispatch(mode=send/preview/resend)
+- 실행: Cloudflare Worker Cron Trigger(30 21 * * * UTC = 06:30 KST) → `.github/workflows/clipping.yml` workflow_dispatch(mode=auto). GitHub 자체 schedule은 몇 시간씩 늦어 예비용. auto·schedule은 오늘 이미 그룹으로 보냈으면 건너뜀(중복 방지). 수동은 mode=send/preview/resend
 - 결과 data/·output/ 은 워크플로가 저장소에 커밋, output/ 은 GitHub Pages로 게시 (dashboard_url)
 - 텔레그램 명령: Cloudflare Worker(`cloudflare/worker.js`, 웹훅 → workflow_dispatch) 사용. 설정법 `cloudflare/SETUP.md`. 예전 폴링 방식(`commands.yml`+`commands.py`)은 GitHub cron이 하루 2회 수준으로 밀려 schedule 주석 처리(수동 실행만 남김). 웹훅과 getUpdates는 동시 사용 불가
 - 비밀값: GitHub Secrets 6개 (ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ADMIN_CHAT_ID, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET)

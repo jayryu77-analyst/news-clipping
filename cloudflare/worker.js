@@ -4,6 +4,9 @@
  * 텔레그램 → (웹훅) → 이 Worker → GitHub Actions 실행 → 3~4분 뒤 결과 전송
  * 본인 개인 대화방(ADMIN_CHAT_ID)에서 보낸 명령만 받음.
  *
+ * 매일 아침 자동 실행도 맡음: Cron Trigger(30 21 * * * = 06:30 KST) → GitHub Actions auto 모드
+ * 오늘 이미 그룹으로 보냈으면 GitHub 쪽에서 건너뜀.
+ *
  * Worker 설정(Settings → Variables and Secrets)에 넣을 값:
  *   TELEGRAM_BOT_TOKEN  (Secret)  텔레그램 봇 토큰
  *   ADMIN_CHAT_ID       (Secret)  본인 개인 대화방 ID
@@ -27,6 +30,16 @@ const HELP =
   "/help — 이 안내";
 
 export default {
+  // 매일 06:30 KST 자동 실행 (시각은 Worker 설정의 Cron Triggers에서 정함)
+  async scheduled(event, env) {
+    try {
+      await dispatch(env, "auto");
+    } catch (e) {
+      await reply(env, env.ADMIN_CHAT_ID, "⚠️ 아침 자동 실행 요청 실패: " + escapeHtml(String(e.message || e)).slice(0, 300) +
+                                          "\n/clip 을 보내면 바로 실행됨");
+    }
+  },
+
   async fetch(request, env) {
     if (request.method !== "POST") return new Response("ok");
     if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
@@ -82,9 +95,9 @@ async function status(env) {
   const when = (t) =>
     new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric",
                                           hour: "2-digit", minute: "2-digit" });
-  const how = (e) => (e === "schedule" ? "자동" : "수동");
+  const how = (x) => (x.event === "schedule" || /\(auto\)$/.test(x.display_title || "") ? "자동" : "수동");
   return "📋 <b>최근 실행</b>\n" +
-    runs.map((x) => `${icon(x)} · ${when(x.created_at)} · ${how(x.event)} · <a href="${x.html_url}">기록</a>`).join("\n");
+    runs.map((x) => `${icon(x)} · ${when(x.created_at)} · ${how(x)} · <a href="${x.html_url}">기록</a>`).join("\n");
 }
 
 function gh(env) {

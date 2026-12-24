@@ -6,7 +6,7 @@
 
 - 대시보드: https://jayryu77-analyst.github.io/news-clipping/
 - 실행 장소: GitHub Actions (PC가 꺼져 있어도 동작)
-- 자동 실행: 매일 **06:30 KST** (GitHub 서버가 붐비면 몇 분 늦어질 수 있음)
+- 자동 실행: 매일 **06:30 KST** (Cloudflare Worker가 실행 신호를 보냄. 설정: `cloudflare/SETUP.md` 7단계)
 
 ---
 
@@ -40,6 +40,7 @@
 | `send` | 지금 수집해서 그룹으로 전송 |
 | `preview` | 지금 수집해서 나에게만 전송 (그룹 X) |
 | `resend` | 오늘 결과를 다시 수집하지 않고 그룹으로 재전송 |
+| `auto` | 아침 자동 실행용. 오늘 이미 그룹으로 보냈으면 건너뜀 |
 
 실행 기록·오류도 같은 화면에서 확인할 수 있습니다.
 
@@ -73,7 +74,7 @@
 | `send_on_fallback` | `false`면 Claude 실패한 날 그룹 전송 보류 (개인 대화방으로 알림) |
 | `lookback_hours` | 수집 기간 (기본 24시간, 월요일 72시간) |
 
-실행 시각 변경: `.github/workflows/clipping.yml`의 `cron` (UTC 기준, 한국시간 −9시간)
+실행 시각 변경: Cloudflare Worker의 Cron Triggers (UTC 기준, 한국시간 −9시간)
 
 ---
 
