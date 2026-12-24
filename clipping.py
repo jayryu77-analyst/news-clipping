@@ -5,6 +5,7 @@
   python clipping.py --no-send    텔레그램 전송 없이 대시보드만 (미리보기)
   python clipping.py --open       끝나고 대시보드 자동으로 열기
   python clipping.py --resend     오늘 만든 결과를 텔레그램으로 다시 전송
+  python clipping.py --auto       예약 실행용: 오늘 이미 그룹으로 보냈으면 건너뜀
 """
 import argparse
 import json
@@ -174,6 +175,7 @@ def main():
     ap.add_argument("--no-send", action="store_true")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--resend", action="store_true")
+    ap.add_argument("--auto", action="store_true", help="예약 실행용: 오늘 이미 그룹으로 보냈으면 건너뜀")
     ap.add_argument("--to-admin", action="store_true", help="그룹 대신 ADMIN_CHAT_ID(개인 대화방)로만 전송")
     args = ap.parse_args()
 
@@ -194,7 +196,8 @@ def main():
             result = json.loads(path.read_text(encoding="utf-8"))
         else:
             today_file = DATA_DIR / f"{now_kst():%Y-%m-%d}.json"
-            if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and today_file.exists():
+            is_auto = args.auto or os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            if is_auto and today_file.exists():
                 try:
                     if json.loads(today_file.read_text(encoding="utf-8")).get("sent_to") == "group":
                         log.info("오늘 클리핑은 이미 그룹으로 전송됨 → 예약 실행 건너뜀 (중복 방지)")

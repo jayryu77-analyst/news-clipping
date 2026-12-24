@@ -112,6 +112,21 @@ https://api.telegram.org/bot<봇토큰>/getWebhookInfo
 
 ---
 
+## 7단계. 매일 06:30 자동 실행 켜기
+
+GitHub 예약은 몇 시간씩 늦게 도는 날이 많아, 정시 실행은 Worker가 맡음.
+
+1. Worker 화면 → **Edit code** → 저장소의 `cloudflare/worker.js` 내용으로 전부 바꾸고 **Deploy**
+2. Worker 화면 → **Settings** → **Triggers**(또는 Trigger Events) → **Add** → **Cron Triggers**
+3. Cron 식에 `30 21 * * *` 입력 후 저장 (UTC 기준이라 한국 시간 06:30)
+
+- 비밀값은 4단계에서 넣은 것을 그대로 씀. 새로 넣을 것 없음
+- GitHub 예약은 예비로 남겨 둠. 늦게 돌아도 오늘 이미 보냈으면 건너뜀
+- 직접 `/clip` 을 먼저 보낸 날도 자동 실행은 건너뜀
+- 처음 저장한 뒤 실제로 적용되기까지 시간이 걸릴 수 있음
+
+---
+
 ## 문제 해결
 
 | 증상 | 원인 / 조치 |
@@ -119,6 +134,7 @@ https://api.telegram.org/bot<봇토큰>/getWebhookInfo
 | 명령 보내도 아무 답 없음 | `getWebhookInfo`의 `last_error_message` 확인. `403`이면 웹훅 암호가 4단계·5단계에서 서로 다름 → 5단계 다시 |
 | "⚠️ 실행 요청 실패: GitHub 401" | GH_TOKEN 오타 또는 만료 → 1단계 다시 만들고 4단계 값 교체 |
 | "⚠️ 실행 요청 실패: GitHub 403/404" | 토큰 권한에 news-clipping 저장소·Actions Read and write 빠짐 |
+| "⚠️ 아침 자동 실행 요청 실패: GitHub 422" | 저장소의 `clipping.yml`에 `auto` 모드가 없음 → 최신 코드가 main에 합쳐졌는지 확인 |
 | 답은 오는데 클리핑이 안 옴 | GitHub → Actions → news-clipping 실행 기록에서 빨간 ❌ 눌러 오류 확인 |
 
 ## 되돌리기 (예전 방식으로)

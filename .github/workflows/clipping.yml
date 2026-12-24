@@ -1,14 +1,15 @@
 name: news-clipping
+run-name: "news-clipping (${{ github.event.inputs.mode || 'schedule' }})"   # 실행 목록·/status 에서 자동·수동 구분
 
 on:
   schedule:
-    - cron: "30 21 * * *"        # 매일 06:30 KST (UTC 21:30). 서버 혼잡 시 몇 분 지연될 수 있음
+    - cron: "30 21 * * *"        # 예비용(06:30 KST). GitHub가 몇 시간씩 늦게 돌려서, 정시 실행은 Cloudflare Worker가 맡음
   workflow_dispatch:              # GitHub 앱 'Run workflow' 버튼 / 텔레그램 명령(Worker)에서 실행
     inputs:
       mode:
-        description: "send = 그룹 전송 / preview = 나에게만 / resend = 오늘 결과 재전송"
+        description: "send = 그룹 전송 / preview = 나에게만 / resend = 오늘 결과 재전송 / auto = 예약용(오늘 이미 보냈으면 건너뜀)"
         type: choice
-        options: [send, preview, resend]
+        options: [send, preview, resend, auto]
         default: send
 
 concurrency:
@@ -53,6 +54,7 @@ jobs:
           case "$MODE" in
             preview) python clipping.py --to-admin ;;
             resend)  python clipping.py --resend ;;
+            auto)    python clipping.py --auto ;;
             *)       python clipping.py ;;
           esac
 
