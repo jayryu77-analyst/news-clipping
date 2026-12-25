@@ -1,0 +1,445 @@
+{
+ "date": "2026-12-25",
+ "date_label": "12/25(금)",
+ "generated_at": "2026-12-25T10:39:22.379762+09:00",
+ "lookback_hours": 24,
+ "collected": 1546,
+ "mode": "claude",
+ "categories": [
+  {
+   "id": "logistics",
+   "icon": "🚢",
+   "label": "물류·항공·해운",
+   "brief": "대한항공·아시아나 통합 후속과 컨테이너 운임 강세 vs 내년 공급과잉 우려 공존",
+   "picks": [
+    {
+     "title": "'하늘길 독점' 대한항공 , 아시아나 합병에 4.5만원까지?[종목e슈]",
+     "url": "https://www.edaily.co.kr/News/Read?newsId=01315286645682128&mediaCodeNo=257",
+     "source": "이데일리",
+     "lang": "ko",
+     "published": "2026-12-25T06:02:00+09:00",
+     "snippet": "아시아나항공과의 합병 절차가 마무리되면서 대한항공 (003490)의 시장 지배력과 실적 반등 기대감이 증권가에서 빠르게 확산하고 있다. 4분기에는 통합 초기 비용과 적자 반영으로 숨 고르기에 들어가겠지만...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "대한항공, 아시아나 합병 마무리에 시장지배력·실적 반등 기대 확산",
+     "summary": [
+      "아시아나항공과의 합병 절차가 마무리되며 대한항공의 시장 지배력과 실적 반등 기대감이 증권가에서 빠르게 확산 중임",
+      "4분기에는 통합 초기 비용과 적자 반영으로 숨 고르기 국면에 들어갈 전망임",
+      "통합 효과 가시화 여부가 향후 주가 방향의 변수로 판단됨"
+     ],
+     "tg_line": "합병 마무리, 4Q 통합비용 반영 후 반등 기대",
+     "tag": "항공",
+     "basis": "snippet"
+    },
+    {
+     "title": "해운협회장 “내년 선박 공급 과잉으로 운임 하락 압력 클것”",
+     "url": "https://www.sedaily.com/article/20130825?ref=naver",
+     "source": "서울경제",
+     "lang": "ko",
+     "published": "2026-12-24T16:12:06+09:00",
+     "snippet": "박정석 한국 해운 협회 회장은 선박 공급 과잉으로 내년 운임 하락 압력이 한층 거세질 것으로 내다봤다. 지정학적 리스크와 미국의 관세 정책, 친환경 규제 불확실성까지 겹치며 업황 반등 동력이 부족할 수 있다고도...",
+     "query": "해운 운임",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "해운협회장 \"내년 선박 공급 과잉으로 운임 하락 압력 클 것\"",
+     "summary": [
+      "박정석 한국해운협회 회장은 선박 공급 과잉으로 내년 운임 하락 압력이 한층 거세질 것으로 내다봄",
+      "지정학적 리스크, 미국 관세 정책, 친환경 규제 불확실성까지 겹쳐 업황 반등 동력이 부족할 수 있다고 언급함",
+      "해운주 업황 판단 시 내년 운임 약세 가능성을 반영할 필요가 있음"
+     ],
+     "tg_line": "내년 선복 과잉에 운임 하락 압력 경고",
+     "tag": "해운",
+     "basis": "snippet"
+    },
+    {
+     "title": "‘기간항로 호조’ 컨 운임 지수 4년 5개월만에 3800선 회복",
+     "url": "https://www.ksg.co.kr/news/main_newsView.jsp?pNum=148789",
+     "source": "코리아쉬핑가제트",
+     "lang": "ko",
+     "published": "2026-12-24T13:00:00+09:00",
+     "snippet": "상하이 해운 거래소에 따르면 12월18일자 상하이컨테이너 운임 지수(SCFI)는 3812.91을 기록, 전주 3715.63 대비 3% 올랐다. 구간별 운임 은 상하이발 북미 서안행은 40피트 컨테이너(FEU)당 6255달러, 동안행은...",
+     "query": "해운 운임",
+     "via": "naver",
+     "category": "logistics",
+     "score": 7,
+     "title_ko": "SCFI 4년 5개월 만에 3800선 회복",
+     "summary": [
+      "12월 18일자 SCFI는 3812.91로 전주 3715.63 대비 3% 상승함",
+      "상하이발 북미 서안행은 FEU당 6255달러를 기록함",
+      "기간항로 호조로 컨테이너 운임이 강세를 보이며 해운사 단기 실적에 우호적임"
+     ],
+     "tg_line": "SCFI 3812.91, 전주比 3% 상승",
+     "tag": "해운",
+     "basis": "snippet"
+    },
+    {
+     "title": "달러 7.9% 급등했는데 원화는 7.8% 강세… 대한항공 ·진에어에 '쏠리는 눈...",
+     "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517902",
+     "source": "핀포인트뉴스",
+     "lang": "ko",
+     "published": "2026-12-25T10:14:00+09:00",
+     "snippet": "대표 종목으로는 대한항공 과 진에어, 제주항공이 꼽힌다. 대한항공 은 항공유와 외화 부채 부담을 낮출 수 있고, 진에어와 제주항공 등 저비용항공사(LCC)는 원화로 발생하는 여객 매출과 달러로 결제하는 비용 사이의 환율...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 5,
+     "title_ko": "원화 강세에 대한항공·진에어 주목",
+     "summary": [
+      "달러가 7.9% 급등했는데 원화는 7.8% 강세라는 환율 관련 내용이 언급됨",
+      "대한항공은 항공유와 외화 부채 부담을 낮출 수 있음",
+      "LCC는 원화 여객 매출과 달러 결제 비용 간 환율 영향이 큰 구조임"
+     ],
+     "tg_line": "환율 변동, 항공주 비용구조 영향",
+     "tag": "항공",
+     "basis": "snippet"
+    },
+    {
+     "title": "마운자로 맞으러 간다더니…日 여객 3000만 시대 열렸다 [biz-플러스]",
+     "url": "https://www.sedaily.com/article/20130905?ref=naver",
+     "source": "서울경제",
+     "lang": "ko",
+     "published": "2026-12-25T08:00:00+09:00",
+     "snippet": "엔화 약세와 낮은 유류할증료 부담으로 수요가 급증하자 대한항공 (003490)과 저비용항공사(LCC)는 히로시마를 비롯한 일본 지방 소도시까지 노선 선점에 열을 올리고 있다. 25일 국토교통부 항공정보포털시스템에...",
+     "query": "대한항공",
+     "via": "naver",
+     "category": "logistics",
+     "score": 5,
+     "title_ko": "일본 여객 3000만 시대…대한항공·LCC 지방 노선 경쟁",
+     "summary": [
+      "엔화 약세와 낮은 유류할증료 부담으로 일본 수요가 급증함",
+      "대한항공과 LCC가 히로시마 등 일본 소도시 노선 선점에 나서고 있음"
+     ],
+     "tg_line": "일본 수요 급증, 지방 노선 선점 경쟁",
+     "tag": "항공",
+     "basis": "snippet"
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "icon": "⚡",
+   "label": "에너지",
+   "brief": "석유 최고가격 2주 동결, 정유사 손실보전 1조원 확정, 한전 요금체계 개편 주목",
+   "picks": [
+    {
+     "title": "[단독] 한전 이사회, 산업용 할인 의결하며 ' 요금 정상화' 명시… 연료비...",
+     "url": "https://www.hankookilbo.com/news/article/A2026122415010005739?did=NA",
+     "source": "한국일보",
+     "lang": "ko",
+     "published": "2026-12-24T19:31:00+09:00",
+     "snippet": "한국전력 공사 이사회가 산업용 지역 요금 제 도입을 의결하며 전기요금 정상화 방안을 정부와 협의하기로 명시한 것으로 확인됐다. 연료비조정단가 상하한을 두 배로 높이고 원가보다 싸게 파는 요금 을 단계적으로...",
+     "query": "한국전력 전기요금",
+     "via": "naver",
+     "category": "energy",
+     "score": 8,
+     "title_ko": "[단독] 한전 이사회, 산업용 지역요금제 의결하며 '요금 정상화' 명시",
+     "summary": [
+      "한국전력 이사회가 산업용 지역요금제 도입을 의결하면서 전기요금 정상화 방안을 정부와 협의하기로 명시한 것으로 확인됨.",
+      "연료비조정단가 상하한을 두 배로 높이고, 원가보다 싸게 파는 요금을 단계적으로 조정하는 방안이 포함됨.",
+      "한전 재무구조와 전기요금 체계 변화가 전력주 전반의 투자 판단에 영향을 줄 사안임."
+     ],
+     "tg_line": "한전 이사회, 요금 정상화 협의 명시",
+     "tag": "전력",
+     "basis": "snippet"
+    },
+    {
+     "title": "14차 석유 최고가격 2주간 '동결'…정유사 3분기 손실보전 1조78억원",
+     "url": "https://www.news1.kr/economy/trend/6398303",
+     "source": "뉴스1",
+     "lang": "ko",
+     "published": "2026-12-24T18:00:00+09:00",
+     "snippet": "대상 기업은 SK에너지와 GS칼텍스, S-OIL (010950), HD현대오일뱅크(004050), 한화토탈에너지스다. 이번 보전금액은 2분기 1조 674억 원보다 596억 원 줄었다. 국제유가 하락으로 원가 부담이 낮아졌지만 최고가격 인하에...",
+     "query": "S-Oil",
+     "via": "naver",
+     "category": "energy",
+     "score": 8,
+     "title_ko": "14차 석유 최고가격 2주 동결…정유사 3분기 손실보전금 1조78억원",
+     "summary": [
+      "정부는 최고가격제 단계적 정상화를 검토하겠다는 입장이라 정유사 실적과 제도 종료 시점이 변수가 될 전망임."
+     ],
+     "tg_line": "정부는 최고가격제 단계적 정상화를 검토하겠다는 입장이라 정유사 실적…",
+     "tag": "정유",
+     "basis": "snippet"
+    },
+    {
+     "title": "국제유가 엇갈렸다…호르무즈 해협 긴장에 정유 ·해운주 '촉각'",
+     "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517879",
+     "source": "핀포인트뉴스",
+     "lang": "ko",
+     "published": "2026-12-25T07:14:00+09:00",
+     "snippet": "우선 유가 상승 기대가 약해지면 정유 업체에는 단기적으로 재고평가이익 축소 우려가 작용할 수 있다. 반면 원유 도입 비용 부담이 낮아지면 정제마진 과 제품 가격 여건에 따라 수익성 개선을 기대할 여지도 있다....",
+     "query": "정제마진 정유",
+     "via": "naver",
+     "category": "energy",
+     "score": 7,
+     "title_ko": "국제유가 엇갈렸다…호르무즈 해협 긴장에 정유·해운주 촉각",
+     "summary": [
+      "호르무즈 해협 긴장 속 국제유가가 엇갈리면서 정유·해운주가 주목받음.",
+      "유가 상승 기대가 약해지면 정유사는 단기적으로 재고평가이익 축소 우려가 있음.",
+      "반면 원유 도입 부담이 낮아지면 정제마진과 제품 가격 여건에 따라 수익성 개선 여지도 있음."
+     ],
+     "tg_line": "유가 혼조, 정유 재고평가이익 vs 마진",
+     "tag": "유가",
+     "basis": "snippet"
+    },
+    {
+     "title": "해외 플랜트 비중 70%대 질주 속…현대건설, 2.1조 파푸아 LNG 수주",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1oZzljbXlCTElpeWtsWUVhUFhwXzhvQkUxRjFXRnNzR3JsQTQxS25aSG1Fc0ZMaklzZE5QQXBGc2h3blNZWmphclNncXpROTNPYWY2SXZZSUFXazZZZjBuWWdoc3Y3cjJqd0oteg?oc=5",
+     "source": "센머니",
+     "lang": "ko",
+     "published": "2026-12-25T07:36:00+09:00",
+     "snippet": "",
+     "query": "LNG 가격",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "현대건설, 2.1조 파푸아 LNG 수주",
+     "summary": [
+      "현대건설이 2.1조원 규모 파푸아 LNG 프로젝트를 수주함.",
+      "해외 플랜트 비중이 70%대로 올라선 가운데 나온 수주임."
+     ],
+     "tg_line": "현대건설 2.1조 파푸아 LNG 수주",
+     "tag": "플랜트",
+     "basis": "title"
+    },
+    {
+     "title": "SK이노베이션, 1.7조 번 알짜 SK인천석유화학 헐값 매각…남은 건 '회계...",
+     "url": "https://www.newsquest.co.kr/news/articleView.html?idxno=307771",
+     "source": "newsquest.co.kr",
+     "lang": "ko",
+     "published": "2026-12-24T16:22:00+09:00",
+     "snippet": "SK이노베이션이 정유 호황기에 알짜 자회사 SK인천석유화학 지분 절반을 매각하기로 하면서 헐값 매각... 올해 호실적이 중동 전쟁에 따른 이례적 정제마진 확대 덕분이라는 점을 감안하더라도, 재무제표상...",
+     "query": "정제마진 정유",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "SK이노베이션, SK인천석유화학 지분 절반 매각 두고 헐값 논란",
+     "summary": [
+      "SK이노베이션이 정유 호황기에 SK인천석유화학 지분 절반을 매각하기로 해 헐값 매각 논란이 나옴.",
+      "올해 호실적이 중동 전쟁에 따른 이례적 정제마진 확대 덕분이라는 점을 감안해도 재무제표상 우려가 있다는 지적임."
+     ],
+     "tg_line": "SK인천석화 지분 매각 헐값 논란",
+     "tag": "정유",
+     "basis": "snippet"
+    },
+    {
+     "title": "[초점] 카타르 수출 차질에 LNG 공급과잉 전망 후퇴…한국도 2027년 조달...",
+     "url": "https://www.energydaily.co.kr/news/articleView.html?idxno=206519",
+     "source": "energydaily.co.kr",
+     "lang": "ko",
+     "published": "2026-12-24T14:44:00+09:00",
+     "snippet": "가격 급등 시 수요 조정과 효율 개선을 병행하면 추가 현물 구매 부담을 줄이는 데도 도움이 될 전망이다. 이번 전망은 장기적인 LNG 증설 흐름 속에서도 단기 공급 불안이 지속될 수 있음을 보여준다. 한국의 조달 판단...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 6,
+     "title_ko": "카타르 수출 차질에 LNG 공급과잉 전망 후퇴…한국도 2027년 조달 부담",
+     "summary": [
+      "카타르 수출 차질로 LNG 공급과잉 전망이 후퇴함.",
+      "장기적인 LNG 증설 흐름에도 단기 공급 불안이 지속될 수 있다는 전망임.",
+      "한국도 2027년 조달 부담이 예상되며, 조달 판단이 중요해질 전망임."
+     ],
+     "tg_line": "LNG 공급과잉 후퇴, 한국 2027 조달 부담",
+     "tag": "LNG",
+     "basis": "snippet"
+    },
+    {
+     "title": "美, 러시아 LNG 빠진 유럽시장 노린다…\"13년간 60조원 기대\"",
+     "url": "https://www.newsis.com/view/NISX20261224_0003923213",
+     "source": "뉴시스",
+     "lang": "ko",
+     "published": "2026-12-24T17:08:00+09:00",
+     "snippet": "미국이 유럽연합(EU)의 러시아산 액화천연가스( LNG ) 수입 금지를 계기로 향후 13년간 450억 달러(약 60조원)... 이어 미국이 전략적·상업적 기회를 모색하는 것은 이해하지만 벨기에는 에너지 안보와 가격 부담 등 자국의...",
+     "query": "LNG 가격",
+     "via": "naver",
+     "category": "energy",
+     "score": 5,
+     "title_ko": "美, 러시아 LNG 빠진 유럽시장 노린다…13년간 60조원 기대",
+     "summary": [
+      "미국은 향후 13년간 450억달러(약 60조원) 수출 기회를 기대함.",
+      "벨기에는 에너지 안보와 가격 부담 등 자국 이익을 고려해야 한다는 입장임."
+     ],
+     "tg_line": "美, 러시아 LNG 공백에 60조 수출 기대",
+     "tag": "LNG",
+     "basis": "snippet"
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "icon": "🏢",
+   "label": "지배구조·지주회사",
+   "brief": "자사주 소각·배당 세제 개편과 최태원 재산분할 확정이 SK 지배구조 핵심 이슈",
+   "picks": [
+    {
+     "title": "최태원·노소영 재산분할 마침표…SK(주) 165만 주 매각이 지배구조에 미...",
+     "url": "https://ilyo.co.kr/?ac=article_view&entry_id=514243",
+     "source": "ilyo.co.kr",
+     "lang": "ko",
+     "published": "2026-12-24T16:14:00+09:00",
+     "snippet": "개정 상법 에 따라 감사위원 선임 시 최대주주와 특수관계인 등의 의결권을 합산해 의결권 있는 발행주식의 3%로 제한하는 이른바 ‘합산 3%룰’이 적용된다. 최태원 회장이 재산분할을 위해 매각한 주식이 오히려...",
+     "query": "상법 개정",
+     "via": "naver",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "최태원·노소영 재산분할 마침표…SK(주) 165만 주 매각의 지배구조 영향",
+     "summary": [
+      "개정 상법상 감사위원 선임 때 최대주주·특수관계인 의결권을 합산 3%로 제한하는 '합산 3%룰'이 적용됨. 재산분할을 위해 매각한 주식이 오히려 우호 지분 확보에 작용했다는 분석이 나옴."
+     ],
+     "tg_line": "SK 165만주 매각, 지배력 영향 제한적 전망",
+     "tag": "SK·지배구조",
+     "basis": "snippet"
+    },
+    {
+     "title": "내년부터 자사주 소각도 배당소득 분리과세 실적 반영...‘삼전닉스’ 재평가 기대",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVzFIc3BRSzA5MmVvdDZOS3lKRnJQVmxjSFNxa29yOXFRQjBQMk1PMU94d3NwREpwUGIzSE5GZWF3cllEWGVwUUFTNFdOMkg3RjRlVmpjRmc0Zm1hbnk0STRNZ2I4OVhKRHdtbTVKQTV6OTk2RGtxLURvbEYxQVdYdnBnemZxbjFs0gGcAUFVX3lxTE0yU2ZiLVNfNjRjLXF2RzVWOGoySy1USDBhTnlfYk85ZFpSd1NaTWdkRG5neHRsSzhiQVhxdDkxd1J3bFFnQTN6WVZickxrak44Smt3QzFuYnBBenkzOVRHSkxJYmRMTDlwMjZsenZCd1Z1Nl8zbnF5QzQ2U0ZGa1JWYURsY1dUamszcEsxX0tfLUZrbnBzTXJfdGhvYQ?oc=5",
+     "source": "Chosunbiz",
+     "lang": "ko",
+     "published": "2026-12-24T14:14:00+09:00",
+     "snippet": "",
+     "query": "자사주 소각",
+     "category": "governance",
+     "score": 8,
+     "title_ko": "내년부터 자사주 소각도 배당소득 분리과세 요건 반영…'삼전닉스' 재평가 기대",
+     "summary": [
+      "내년부터 배당소득 분리과세 대상 기업 선정 기준에 자사주 소각이 포함됨.",
+      "삼성전자와 SK하이닉스의 기업가치 재평가 기대가 커지는 중임.",
+      "반도체 업황 호조로 잉여현금흐름이 늘어나는 가운데 세제 개편이 주주환원 확대 유인으로 작용할 전망임."
+     ],
+     "tg_line": "자사주 소각, 분리과세 요건 포함",
+     "tag": "세제·주주환원",
+     "basis": "title"
+    },
+    {
+     "title": "[ SK 의 에코플랜트 셈법] 우선주에 889억 배당…3년 기다린 소액주주 퇴장...",
+     "url": "https://dealsite.co.kr/articles/175315",
+     "source": "딜사이트",
+     "lang": "ko",
+     "published": "2026-12-25T09:02:00+09:00",
+     "snippet": "SK㈜ 가 SK 에코플랜트 지분 100%를 확보하면서 이후 기준일이 도래하는 중간·결산배당은 전액 지주 사에 귀속된다. SK㈜ 로서는 완전자회사화에 투입한 자금을 향후 배당을 통해 회수할 길도 열리는 셈이다. 내년 2월5일...",
+     "query": "SK㈜ 지주",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "SK에코플랜트 우선주 889억 배당…SK㈜ 완전자회사화",
+     "summary": [
+      "SK㈜가 SK에코플랜트 지분 100%를 확보함.",
+      "이후 기준일이 도래하는 중간·결산배당은 전액 지주사에 귀속됨.",
+      "SK㈜는 완전자회사화 투입 자금을 향후 배당으로 회수할 길이 열림."
+     ],
+     "tg_line": "SK에코 배당, 전액 SK㈜ 귀속",
+     "tag": "SK㈜",
+     "basis": "snippet"
+    },
+    {
+     "title": "[핀포인트] [현대모비스] 기아 지분 늘린 램프 매각…정의선 순환출자 ...",
+     "url": "https://news.dealsitetv.com/articles/180454",
+     "source": "news.dealsitetv.com",
+     "lang": "ko",
+     "published": "2026-12-25T08:02:00+09:00",
+     "snippet": "이는 현대차그룹의 지배구조 개편 과제와도 맞물린다. 현대차그룹은 현대모비스→현대차→기아→현대모비스로 이어지는 순환출자 고리를 해소해야 한다는 과제를 안고 있다. 이번 소각으로 고리의 한 축인 기아의...",
+     "query": "지배구조 개편",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "현대모비스, 기아 지분 늘린 램프 매각…정의선 순환출자 해소 과제",
+     "summary": [
+      "현대차그룹은 현대모비스→현대차→기아→현대모비스 순환출자 고리 해소 과제를 안고 있음.",
+      "이번 소각으로 고리의 한 축인 기아의 지분 관련 구조가 변화함.",
+      "그룹 지배구조 개편과 맞물린 사안임."
+     ],
+     "tg_line": "현대차 순환출자 해소 한 걸음",
+     "tag": "현대차그룹",
+     "basis": "snippet"
+    },
+    {
+     "title": "\"지분 팔아도 세금 못 낼 판\"…주가 부양 나설 저PBR주 '주목'",
+     "url": "https://www.news1.kr/finance/general-stock/6398381",
+     "source": "뉴스1",
+     "lang": "ko",
+     "published": "2026-12-25T06:00:00+09:00",
+     "snippet": "주가가 낮을수록 세금 부담이 줄어드는 구조여서, 승계를 앞두고 배당과 자사주 소각 을 미루거나 유상증자·분할합병 등으로 의도적으로 주가를 누르는 일이 잦았다. 개정안이 시행되면 주가순자산비율(PBR) 0.8배...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "지분 팔아도 세금 못 낼 판…주가 부양 나설 저PBR주 주목",
+     "summary": [
+      "주가가 낮을수록 상속·증여세 부담이 줄어드는 구조여서, 승계를 앞두고 배당·자사주 소각을 미루거나 유상증자·분할합병 등으로 주가를 누르는 일이 잦았음.",
+      "개정안이 시행되면 PBR 0.8배 기준 등으로 저PBR 기업의 주가 부양 유인이 커질 것으로 보임.",
+      "승계를 앞둔 저PBR 지주·오너 기업이 주목받을 전망임."
+     ],
+     "tg_line": "상속세 개편, 저PBR 오너사 부양 유인↑",
+     "tag": "세제·승계",
+     "basis": "snippet"
+    },
+    {
+     "title": "한 달 새 47% 뛴 현대모비스…사업 재편·로봇 기대감에 몸값 재평가",
+     "url": "https://www.etoday.co.kr/news/view/2665265",
+     "source": "이투데이",
+     "lang": "ko",
+     "published": "2026-12-24T16:40:00+09:00",
+     "snippet": "대규모 자사주 소각 기대감도 커지고 있다. 주식매수청구권 행사에 따라 현대모비스가 취득할 자기주식은 약 390만주로 전체 발행주식의 4.4%에 달한다. 이 가운데 임직원 보상용 물량 등을 제외한 대부분이 내년 중...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 7,
+     "title_ko": "한 달 새 47% 뛴 현대모비스…사업 재편·로봇 기대감에 재평가",
+     "summary": [
+      "주식매수청구권 행사로 현대모비스가 취득할 자기주식은 약 390만주로 발행주식의 4.4%에 달함.",
+      "임직원 보상용 등을 제외한 대부분이 내년 중 소각될 것이라는 기대가 커지고 있음.",
+      "사업 재편과 로봇 기대감이 더해져 몸값이 재평가되는 중임."
+     ],
+     "tg_line": "모비스 자사주 4.4% 소각 기대",
+     "tag": "현대모비스",
+     "basis": "snippet"
+    },
+    {
+     "title": "[더벨]주요 공시(16:00~19:00)",
+     "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612221846381280103775",
+     "source": "더벨",
+     "lang": "ko",
+     "published": "2026-12-24T19:08:00+09:00",
+     "snippet": "DB손해보험, 8150억 규모 자사주 소각 결정 DB손해보험은 보통주 485만6880주를 소각하기로 결정했다고 공시. 소각예정금액은 21일 종가 기준 8149억8446만원이며 발행주식총수의 약 7.4%에 해당. 소각 예정일은 28일....",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 6,
+     "title_ko": "DB손해보험, 8150억 규모 자사주 소각 결정",
+     "summary": [
+      "DB손보가 보통주 485만6880주를 소각하기로 결정함.",
+      "소각예정금액은 약 8150억원으로 발행주식총수의 약 7.4%에 해당함.",
+      "소각 예정일은 28일임."
+     ],
+     "tg_line": "DB손보 발행주식 7.4% 소각",
+     "tag": "자사주 소각",
+     "basis": "snippet"
+    },
+    {
+     "title": "CJ대한통운, 청사진은 '장밋빛' 현실은 'PBR 0.3배'…이익은 줄고 투자 ...",
+     "url": "https://www.newsquest.co.kr/news/articleView.html?idxno=307776",
+     "source": "newsquest.co.kr",
+     "lang": "ko",
+     "published": "2026-12-24T16:58:00+09:00",
+     "snippet": "발행주식의 5.0%(약 114만주)는 주주 20주당 1주 비율로 현물배당 공시를 마쳤지만, 남은 자사주 7.56%의 소각 여부 등 구체적 활용 방안은 2027년 상반기 중 결정될 예정이어서 불확실성이 남아 있다. 이재혁...",
+     "query": "자사주 소각",
+     "via": "naver",
+     "category": "governance",
+     "score": 6,
+     "title_ko": "CJ대한통운, PBR 0.3배…자사주 활용 불확실성",
+     "summary": [
+      "발행주식 5.0%(약 114만주)는 주주 20주당 1주 비율로 현물배당 공시를 마침.",
+      "남은 자사주 7.56%의 소각 여부 등 활용 방안은 2027년 상반기 중 결정될 예정이라 불확실성이 남음.",
+      "이익은 줄고 투자는 늘어 PBR 0.3배 저평가가 이어지는 상황임."
+     ],
+     "tg_line": "대한통운 잔여 자사주 7.56% 미정",
+     "tag": "CJ대한통운",
+     "basis": "snippet"
+    }
+   ]
+  }
+ ],
+ "source_note": "네이버: 성공 40회 / 실패 0회",
+ "sent_to": "group"
+}
