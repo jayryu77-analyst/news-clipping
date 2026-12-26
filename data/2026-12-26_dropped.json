@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-26",
+ "count": 56,
+ "dropped": [
+  {
+   "category": "energy",
+   "title": "석유 최고가격제 2주 더 연장…단계적 종료 수순",
+   "url": "https://www.kfenews.co.kr/news/articleView.html?idxno=670731",
+   "source": "kfenews.co.kr",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "석유 최고가격 동결…정유사 3분기 손실보전액 1조78억원"
+  },
+  {
+   "category": "energy",
+   "title": "정유사, 손실 3분의 2 떠안고 해 넘긴다",
+   "url": "https://news.mtn.co.kr/article/2026122523490053337",
+   "source": "MTN",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "석유 최고가격 동결…정유사 3분기 손실보전액 1조78억원"
+  },
+  {
+   "category": "logistics",
+   "title": "최저가 내리고 일부 등급은 올리고…통합 대한항공 운임 어떻게 달라졌나",
+   "url": "https://biz.heraldcorp.com/article/10980468?ref=naver",
+   "source": "헤럴드경제",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "대한항공, 평균 29% 낮춘 운임등급 신설…중복 스케줄 줄이고 주요 노선 늘려"
+  },
+  {
+   "category": "governance",
+   "title": "전자주총부터 토큰증권까지…2027 달라지는 자본시장",
+   "url": "https://www.sidae.com/article/2026122414085782813",
+   "source": "sidae.com",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "내년 증시 판 바뀐다…코스닥 승강제 도입·사이드카 손질"
+  },
+  {
+   "category": "governance",
+   "title": "17조 벌고도 주가 10%대…4대 지주, 힘 빠진 밸류업",
+   "url": "https://www.ziksir.com/news/articleView.html?idxno=158180",
+   "source": "ziksir.com",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "내년 증시 판 바뀐다…코스닥 승강제 도입·사이드카 손질"
+  },
+  {
+   "category": "governance",
+   "title": "한화證 \"자사주 매입 한도 풀어도 신규공시 제자리…내년초 소각 주목\"",
+   "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451337",
+   "source": "연합인포맥스",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "내년 증시 판 바뀐다…코스닥 승강제 도입·사이드카 손질"
+  },
+  {
+   "category": "logistics",
+   "title": "컨테이너 운임 내년 25% 하락 전망",
+   "url": "http://www.smedaily.co.kr/news/articleView.html?idxno=368029",
+   "source": "smedaily.co.kr",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "박정석 해운협회장 \"AI·친환경 전환으로 해운산업 경쟁력 강화\""
+  },
+  {
+   "category": "logistics",
+   "title": "중·일 노선으로 고유가 넘은 LCC…'공룡 진에어' 가세로 판 바뀌나",
+   "url": "https://biz.chosun.com/industry/company/2026/12/26/OF4LAXQN5ZG3ZH7GPLPNZ7EFTU/",
+   "source": "조선일보",
+   "score": 5,
+   "reason": "같은 이슈",
+   "대표": "[2026 항공 업계 총결산] 통합·다변화 분주했던 하늘길, 과제는 수익성"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공 영토 확장, 설 자리 좁아지는 LCC",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735155",
+   "source": "EBN",
+   "score": 4,
+   "reason": "같은 이슈",
+   "대표": "[2026 항공 업계 총결산] 통합·다변화 분주했던 하늘길, 과제는 수익성"
+  },
+  {
+   "category": "logistics",
+   "title": "세 항공사가 날아도…멀기만 한 '제2의 아시아나'",
+   "url": "https://economist.co.kr/article/view/ecn202612220052",
+   "source": "economist.co.kr",
+   "score": 4,
+   "reason": "같은 이슈",
+   "대표": "[2026 항공 업계 총결산] 통합·다변화 분주했던 하늘길, 과제는 수익성"
+  },
+  {
+   "category": "energy",
+   "title": "정승일號 SK이노베이션, 정유·배터리 재편…성장축은 AI 전력",
+   "url": "https://www.newsis.com/view/NISX20261224_0003923472",
+   "source": "뉴시스",
+   "score": 5,
+   "reason": "같은 이슈",
+   "대표": "SK 사업 재편 속도…SK이노베이션 합병 신주 상장 내년 2월 19일"
+  },
+  {
+   "category": "logistics",
+   "title": "운임 올리고 저가 항공권 신설한 대한항공…소비자 실제 부담은",
+   "url": "https://www.greened.kr/news/articleView.html?idxno=358677",
+   "source": "녹색경제신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "\"미국 왕복 항공권 최대 60만원 싸진다\"… 대한항공 무슨 일",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=01220166645682456&mediaCodeNo=257",
+   "source": "이데일리",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공 , 미주 7개 노선 최저 운임 29% 낮춰",
+   "url": "https://www.sentv.co.kr/article/view/sentv202612260007",
+   "source": "sentv.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "아시아나 없는 하늘 대한항공만 난다면?",
+   "url": "https://economist.co.kr/article/view/ecn202612220007",
+   "source": "economist.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "“망시 이름표 달아라” 동료도 급 나눴다…대기업 내 新계급사회",
+   "url": "https://www.joongang.co.kr/article/25490931",
+   "source": "중앙일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "싼 항공권 늘리고 출발시간 나누고…통합 대한항공 , 운임·노선 재편",
+   "url": "http://www.joseilbo.com/news/news_read.php?uid=582624&class=17&grp=",
+   "source": "joseilbo.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "대한 민국 하늘길 57년 (KBS1 다큐On)",
+   "url": "https://kstar.kbs.co.kr/list_view.html?idx=417611",
+   "source": "KBS",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[길따라] \"마일리지 표가 이렇게 많아?\"…아시아나의 마지막 성탄 선물",
+   "url": "https://www.yna.co.kr/view/AKR20261225056000805?input=1195m",
+   "source": "연합뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공 , 운임 29% 인하 'Q등급' 신설…중복 스케줄↓·주요노선↑",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=792638",
+   "source": "slist.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "다큐온, 대한항공· 아시아나 항공 통합 으로 새로운 비상 준비 '대한민국...",
+   "url": "https://www.lecturernews.com/news/articleView.html?idxno=215933",
+   "source": "lecturernews.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[박태일의 여행] 승무원 이윤혜",
+   "url": "https://www.mk.co.kr/article/12242967",
+   "source": "매일경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[CEO풍향계] ' 통합 날개' 조원태…'AI 강조 신년사' 구광모",
+   "url": "http://www.yonhapnewstv.co.kr/news/MYH20261224192830cm2",
+   "source": "yonhapnewstv.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공·아시아나 통합 완료…마일리지 혜택은 계속된다",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ZZFNpdDNldVgwci1sS2lIR1J1RmVqYnJCLWd1VHVucF94Q3Z0NVZUWlFTY2NwQVMyR1B1R1FNWC1OZUlZdHJzZ3Bwbw?oc=5",
+   "source": "재경일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "최저가 내리고 일부 등급은 올리고…‘통합 대한항공’ 운임 어떻게 달라졌나",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5QVUVoR0xsX1dFS0tkMUJlbmZkQ2ZueE5QcDdJWjd4RE00WTdqWGFKYm9sMnZnZVNERDY5M3ZhV29HOTg5bTNBTFZWQVFsNEg2cmJCS2lB?oc=5",
+   "source": "헤럴드경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "양대 항공사 공식 통합 …여행소비도 달라졌다",
+   "url": "https://www.koreadaily.com/article/20261224202315345",
+   "source": "koreadaily.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "기름값 통제 9개월째…정유사 1조 정산엔 이의신청 없어",
+   "url": "https://news.mtn.co.kr/article/2026122414420990045",
+   "source": "MTN",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[2026 키워드- 원전 ] 본계약 문턱 못 넘은 '르네상스', LNG·복합화력이 ...",
+   "url": "https://www.fetv.co.kr/news/articleView.html?idxno=315918",
+   "source": "fetv.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "中·日 갈등 내년에도 계속된다…시험대 오른 이재명 정부 실용외교",
+   "url": "https://www.news1.kr/diplomacy/defense-diplomacy/6398763",
+   "source": "뉴스1",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "에너지 수입국들, 올해 연료비로 911조원 더 썼다",
+   "url": "https://www.fnnews.com/news/202612260257215295",
+   "source": "파이낸셜뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "국제유가, 트럼프 '이란 즉각 공격 없다' 발언에 혼조…브렌트유 상승·...",
+   "url": "https://www.ziksir.com/news/articleView.html?idxno=158509",
+   "source": "ziksir.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "미·중 관세 휴전 6개월 연장…반도체 수출통제법이 새 변수",
+   "url": "https://www.sedaily.com/article/20131041?ref=naver",
+   "source": "서울경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "새해부터 러 가스 완전 차단 선언한 유럽…강추위 견딜까[시사쇼]",
+   "url": "https://view.asiae.co.kr/article/2026122609165006430",
+   "source": "아시아경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[AI 선정 2026 해외 10대 뉴스] '미중 패권 경쟁' 부터 '앤트로픽 역대급...",
+   "url": "https://www.etnews.com/20261225000158",
+   "source": "전자신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[아듀 2026] 정유 업계, 호황에도 쓴웃음… 석화는 구조조정에도 불안",
+   "url": "https://it.chosun.com/news/articleView.html?idxno=3000000004190",
+   "source": "조선일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "중국 조선업 수주 급증 이면의 인도 병목…2030년 LNG 선 추가 건조 여력...",
+   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261226010010360",
+   "source": "asiatoday.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[임재섭의 파워게임] 부활한 삼성重 한화오션…서로의 안방 넘본다",
+   "url": "https://www.dt.co.kr/article/12102390?ref=naver",
+   "source": "디지털타임스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "월스트리트 투자은행들 \"금, 내년 20% 넘게 뛴다\"",
+   "url": "https://www.fnnews.com/news/202612260225460787",
+   "source": "파이낸셜뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[최준영의 세상만사 <59> 새 에너지 공급원 남미] 브라질 등 산유량 급증...",
+   "url": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800050.html",
+   "source": "economychosun.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "국제유가, 트럼프 ‘이란 즉각 공격 없다’ 발언에 혼조…브렌트유 상승·WTI 하락",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5PU2xEb1I3ZjlPVkZadGhydFlRczNzUkJrVjdpTDR4ZDI5SHJxQWZSbjFXUTU4S0lIME9IaFN0aEhDdTVrQTNzRVBfRW9yWEV0VTE2OXNOOGJKUTRYTHRzUk9sdlVsSmY20gFsQVVfeXFMTk9XWnhiUzdZbGhkOExDbzVvN1pwS1FwaFdTRDcxV2FjOVJGcmU0QWlWVjhDNklWd2lFQVlveDVIakVhdzIzbFRPenJJX0Jwc2toV0M1QkVnZW5xRWxjeC1mazFfNzVHX2dYUkRf?oc=5",
+   "source": "직썰",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "내년 호르무즈 수송 풀리며 유가 내린다…월가, 70달러대 전망",
+   "url": "https://www.sidae.com/article/2026122518131225310",
+   "source": "sidae.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[경제톡톡] 새해 코스피 9000시대 다시 열릴까?...AI·반도체 증시 관심...",
+   "url": "http://www.sisacast.kr/news/articleView.html?idxno=103659",
+   "source": "sisacast.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[리더십] 김동춘 LG화학 사장, '전사 사령탑' 본격화…스페셜티 속도전",
+   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308670",
+   "source": "파이낸셜포스트",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "불장 끝난 삼성증권, 이젠 성장보다 배당주로 주목[종목e슈]",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=01095526645682456&mediaCodeNo=257",
+   "source": "이데일리",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[김대호 진단] 공짜 점심의 경제학 \"삼성전자 12월28일\"",
+   "url": "https://www.g-enews.com/view.php?ud=202612251420142912906806b77b_1",
+   "source": "글로벌이코노믹",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[더페어 돋보기] 잉여현금흐름(FCF)으로 본 삼성전자 주주환원 여력…자...",
+   "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98705",
+   "source": "thefairnews.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "\"삼성전자, 주주환원 재원 60조원…기말 배당 5800원 전망\"",
+   "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=898452",
+   "source": "hansbiz.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "내년 삼전닉스 260조 주주환원 전망…코스피 수급 판이 바뀐다 [김태홍...",
+   "url": "https://www.mk.co.kr/article/12243051",
+   "source": "매일경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "“새해에는 제발 돌아와라”…코스피 외국인 비중 8개월 만에 최저",
+   "url": "https://www.mk.co.kr/article/12243136",
+   "source": "매일경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "코스피 외국인 비중 8개월 만에 최저…새해, 반도체가 수급 회복 이끌까",
+   "url": "https://www.mediapen.com/news/view/1147244",
+   "source": "mediapen.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "코스피 외국인 비중 8개월 만에 최저…\"반도체 투자 심리 위축 영향\"",
+   "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00003&news_seq_no=5238336",
+   "source": "매일경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "코스피 외국인 보유 비중 8개월 만에 최저…반도체株 매도 집중",
+   "url": "https://www.g-enews.com/view.php?ud=202612260956381942112616b072_1",
+   "source": "글로벌이코노믹",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "외인 '팔자' 지속…코스피 보유 비중 8개월 만에 최저",
+   "url": "https://www.etnews.com/20261226000013",
+   "source": "전자신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "외국인 '셀 코리아'에 코스피 보유 비중 8개월 만에 최저",
+   "url": "http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005992184",
+   "source": "mbnmoney.mbn.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "코스피 외국인 비중 8개월 만에 최저…연말에도 '팔자'",
+   "url": "https://biz.sbs.co.kr/article_hub/20000355061?division=NAVER",
+   "source": "SBS",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "외국인 ‘팔자’에 코스피 보유 비중 8개월 만에 최저",
+   "url": "https://biz.heraldcorp.com/article/10980492?ref=naver",
+   "source": "헤럴드경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  }
+ ]
+}
