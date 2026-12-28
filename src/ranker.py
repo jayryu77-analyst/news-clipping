@@ -243,6 +243,9 @@ def rank_category(cat: dict, cands: list[dict], cfg: dict, hours: int):
     m = cfg.get("min_per_category", 3) + 2
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("CLAUDE_MODEL", "").strip() or cfg.get("claude_model", "claude-sonnet-5-5")
+    if key and cfg.get("naver_ai_safe", True):
+        from .pagemeta import make_ai_safe          # 네이버 제목·요약문은 Claude에 넣지 않음
+        cands = make_ai_safe(cands)
     if key:
         try:
             brief, picks, reserves = rank_with_claude(cat, cands, n, hours, model, key, m)

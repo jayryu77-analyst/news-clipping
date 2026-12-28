@@ -236,13 +236,18 @@ def collect_category(cat: dict, lookback_hours: int) -> list[dict]:
             continue
         key = norm_title(a["title"]) or a["url"]
         key = seen_url.get(a["url"], key)
+        src = "naver" if a.get("via") == "naver" else "google"
         if key in by_key:
             old = by_key[key]
             if a.get("snippet") and not old.get("snippet"):
-                old["snippet"] = a["snippet"]
-                if a.get("via") == "naver":          # 네이버 쪽은 원문 직링크
-                    old["url"], old["source"] = a["url"], a["source"] or old["source"]
+                old["snippet"], old["snip_src"] = a["snippet"], src
+            if src == "naver":                       # 네이버 쪽은 원문 직링크
+                old["url"], old["source"] = a["url"], a["source"] or old["source"]
+            elif old.get("title_src") == "naver":    # 구글 제목이 있으면 그쪽 제목을 씀
+                old["title"], old["title_src"] = a["title"], "google"
             continue
+        a["title_src"] = src                         # 제목·요약문 출처 (네이버 데이터 AI 미입력용)
+        a["snip_src"] = src if a.get("snippet") else ""
         a["category"] = cat["id"]
         by_key[key] = a
         seen_url[a["url"]] = key

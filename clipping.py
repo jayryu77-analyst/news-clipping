@@ -61,6 +61,11 @@ def allocate(cats: list, total: int, mn: int, mx: int) -> None:
         c["picks"] = sorted(chosen[c["id"]], key=lambda a: -a["score"])
 
 
+def _pm_stats() -> dict:
+    from src.pagemeta import STATS
+    return dict(STATS)
+
+
 def backfill(cats: list, extras: dict, mn: int, log) -> None:
     """분야가 mn건보다 적으면 예비 기사로 채움. 다른 분야 기사와 같은 이슈면 건너뜀.
     순서: Claude 예비(4점 미만, 요약 있음) → Claude가 안 고른 상위 후보(제목만)"""
@@ -145,7 +150,8 @@ def run(args, log) -> dict:
     (DATA_DIR / f"{result['date']}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA_DIR / f"{result['date']}_dropped.json").write_text(
-        json.dumps({"date": result["date"], "count": len(dropped), "dropped": dropped}, ensure_ascii=False, indent=1),
+        json.dumps({"date": result["date"], "count": len(dropped), "naver_ai_safe": _pm_stats(),
+                    "dropped": dropped}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     log.info("빠진 기사 %d건 기록 → data/%s_dropped.json", len(dropped), result["date"])
     save_history(hist, all_picks, cfg.get("skip_repeat_days", 3))
