@@ -8,6 +8,7 @@
 ## 구조 / 흐름
 - `clipping.py` : 진입점. collect → rank → write_dashboard → telegram send
 - `src/collector.py` : 네이버 뉴스 API(description=요약문, originallink) + Google News RSS(ko/en). 중복 시 요약문 있는 쪽 정보로 병합. 타 증권사 리서치 인용 기사(제목에 증권사명+인용부호/목표가·리포트 등, 미래에셋 제외)는 `is_broker_research`로 제외 + Claude 프롬프트에도 제외 규칙
+- 네이버 정책 변경(2027-01-25~): display 20·start≤181·sort=date 폐지 → `fetch_naver`가 시행일부터 자동으로 관련도순 20건×3쪽 방식 전환 (시험: 환경변수 NAVER_POLICY=new/old). 약관상 검색 API 데이터의 AI 입력 제한(2026-09) 이슈는 미해결 검토 사항
 - `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
 - `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송

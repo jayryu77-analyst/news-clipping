@@ -125,13 +125,42 @@ def clean_url(url: str) -> str:
         return url
 
 
+# ── 네이버 검색 API 정책 변경 (2027-01-25 시행) ─────────────────────────
+# display 최대 100→20, start 최대 1000→181, sort=date(최신순) 폐지, 뉴스 복합 불린 중단, 하루 5,000회.
+# 시행일부터 자동으로 새 방식: 20건씩 NAVER_PAGES 쪽을 관련도순으로 받아 24시간 필터는 그대로 적용
+NAVER_POLICY_DATE = datetime(2027, 1, 25, tzinfo=KST)
+NAVER_PAGES = 3          # 새 방식에서 검색어당 쪽 수 (20건×3=60건, 하루 약 40검색어×3=120회)
+
+
+def _naver_new_policy() -> bool:
+    forced = os.environ.get("NAVER_POLICY", "").strip()     # 시험용: NAVER_POLICY=new / old
+    if forced in ("new", "old"):
+        return forced == "new"
+    return datetime.now(KST) >= NAVER_POLICY_DATE
+
+
 def fetch_naver(query: str, display: int = 30) -> list[dict]:
+    """정책 변경 전: 최신순 30건 1회. 변경 후: 관련도순 20건 × NAVER_PAGES쪽."""
+    if not _naver_new_policy():
+        return _fetch_naver_page(query, {"display": display, "sort": "date"})
+    out, seen = [], set()
+    for page in range(NAVER_PAGES):
+        items = _fetch_naver_page(query, {"display": 20, "start": 1 + 20 * page})
+        for a in items:
+            if a["url"] not in seen:
+                seen.add(a["url"]); out.append(a)
+        if len(items) < 20:
+            break
+    return out
+
+
+def _fetch_naver_page(query: str, params: dict) -> list[dict]:
     cid = os.environ.get("NAVER_CLIENT_ID", "").strip()
     sec = os.environ.get("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not sec:
         return []
     try:
-        r = requests.get(NAVER_URL, params={"query": query, "display": display, "sort": "date"},
+        r = requests.get(NAVER_URL, params={"query": query, **params},
                          headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": sec}, timeout=10)
     except requests.RequestException as e:
         _naver_status["fail"] += 1
