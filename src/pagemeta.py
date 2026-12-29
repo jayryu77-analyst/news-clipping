@@ -23,12 +23,14 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 
 def _meta(doc: str, *names: str) -> str:
+    # 여는 따옴표와 같은 따옴표가 나올 때까지 읽음 (제목 속 '작은따옴표'에서 끊기지 않게)
+    val = r'content=(["\'])((?:(?!\1).)+)\1'
     for n in names:
-        for pat in (rf'<meta[^>]+(?:property|name)=["\']{re.escape(n)}["\'][^>]*content=["\']([^"\']+)',
-                    rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']{re.escape(n)}["\']'):
-            m = re.search(pat, doc, re.I)
+        key = rf'(?:property|name)=["\']{re.escape(n)}["\']'
+        for pat in (rf'<meta[^>]+{key}[^>]*{val}', rf'<meta[^>]+{val}[^>]*{key}'):
+            m = re.search(pat, doc, re.I | re.S)
             if m:
-                return html.unescape(m.group(1)).strip()
+                return html.unescape(m.group(2)).strip()
     return ""
 
 
