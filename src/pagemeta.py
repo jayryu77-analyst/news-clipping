@@ -34,6 +34,28 @@ def _meta(doc: str, *names: str) -> str:
     return ""
 
 
+_TAIL = re.compile(r"^(.*\S)\s+([|│:\-–—])\s+([^|│]{1,30})$")
+_PRESS_LIKE = re.compile(r"^\S*(신문|뉴스|일보|경제|타임즈|타임스|저널|투데이|미디어|방송|TV|news)$", re.I)
+
+
+def _strip_press(title: str, url: str, site_name: str = "") -> str:
+    """'… | 한국경제', '… - 서울신문' 같은 꼬리만 뗌. 언론사 이름이 아니면 제목의 일부로 보고 남김."""
+    from .collector import PRESS, _press_name
+    flat = lambda t: re.sub(r"\s+", "", t).lower()
+    names = {flat(n) for n in (*PRESS.values(), _press_name(url), *re.split(r"[|│(]", site_name)) if n.strip()}
+    for _ in range(3):                                       # '… - 산업 | 한국경제'처럼 겹친 꼬리 대비
+        m = _TAIL.match(title)
+        if not m:
+            break
+        head, sep, tail = m.groups()
+        is_press = flat(tail) in names or bool(_PRESS_LIKE.match(tail))
+        is_menu = sep in "|│" and len(tail) <= 20 and len(head) >= 10   # '|' 뒤 짧은 말은 사이트·메뉴 이름
+        if not (is_press or is_menu):
+            break
+        title = head
+    return title.strip()
+
+
 def _decode(r: requests.Response) -> str:
     raw = r.content[:400_000]
     enc = None
@@ -64,7 +86,7 @@ def fetch_meta(url: str) -> tuple[str, str]:
         title = html.unescape(m.group(1)).strip() if m else ""
     desc = _meta(doc, "og:description", "twitter:description", "description")
     title = re.sub(r"\s+", " ", title)
-    title = re.split(r"\s+[|│:\-–]\s+[^|│]{1,20}$", title)[0].strip()   # '… | 한국경제' 같은 꼬리 제거
+    title = _strip_press(title, url, _meta(doc, "og:site_name"))
     return title[:200], re.sub(r"\s+", " ", desc)[:300]
 
 
