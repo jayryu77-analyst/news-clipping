@@ -236,7 +236,9 @@ def rank_category(cat: dict, cands: list[dict], cfg: dict, hours: int):
     n = cfg.get("picks_per_category", cfg.get("max_per_category", 8))   # 중복 제거 여유분 포함
     kws = [k.lower() for k in cat.get("priority_keywords", [])]
     total = len(cands)
-    cands = sorted(cands, key=lambda a: -_prescore(cat, a, kws))[: cfg.get("max_candidates_per_category", 60)]
+    limit = cfg.get("max_candidates_per_category", 60)
+    ranked = sorted(cands, key=lambda a: -_prescore(cat, a, kws))
+    cands, rest = ranked[:limit], ranked[limit:]
     log.info("[%s] 후보 %d건 중 관련도 상위 %d건을 선정 대상으로", cat["id"], total, len(cands))
     if not cands:
         return "", [], "none", {"reserves": [], "unpicked": []}
@@ -244,8 +246,14 @@ def rank_category(cat: dict, cands: list[dict], cfg: dict, hours: int):
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("CLAUDE_MODEL", "").strip() or cfg.get("claude_model", "claude-sonnet-5-5")
     if key and cfg.get("naver_ai_safe", True):
-        from .pagemeta import make_ai_safe          # 네이버 제목·요약문은 Claude에 넣지 않음
+        from .pagemeta import google_only, make_ai_safe     # 네이버 제목·요약문은 Claude에 넣지 않음
+        before = len(cands)
         cands = make_ai_safe(cands)
+        if len(cands) < before / 2:                 # 언론사 페이지를 많이 못 연 날 → 구글 제목 기사로 채움
+            cands += google_only(rest)[: limit - len(cands)]
+        if not cands:
+            log.error("[%s] 언론사·구글 제목을 하나도 못 얻음", cat["id"])
+            return "", [], "none", {"reserves": [], "unpicked": []}
     if key:
         try:
             brief, picks, reserves = rank_with_claude(cat, cands, n, hours, model, key, m)
