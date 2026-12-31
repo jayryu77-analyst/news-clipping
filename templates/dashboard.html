@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+__BASE_CSS__
+header .w{display:flex;align-items:center;gap:12px;height:58px;color:var(--onband);font-size:14px}h1{font-size:18px;color:#fff}header .tools{margin-left:auto;color:#fff}
+.f{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:52px;padding:26px 0 24px}
+.lead h2{font-size:32px;line-height:1.25;letter-spacing:-.04em;color:var(--navy);margin:5px 0 8px;text-wrap:balance}.lead .s p{font-size:16px}.lead .go{display:inline-block;margin-top:10px}
+.flow{align-self:start}.flow a{display:block;padding:11px 0;border-top:1px solid var(--line)}.flow a:first-child{border:0;padding-top:0}.flow a:hover{text-decoration:none}.flow a:hover b{text-decoration:underline}.flow span{font-size:14px;font-weight:650;color:var(--navy)}.flow b{display:block;font-size:17px;font-weight:600;line-height:1.42;letter-spacing:-.02em}
+.c{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;align-items:start;border-top:2px solid var(--navy)}
+.c h2{font-size:18px;color:var(--navy);padding:13px 0 5px;display:flex;justify-content:space-between;align-items:baseline}.c h2 span{font-weight:400;font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line)}h2+details{border:0}summary{display:flex;gap:10px;padding:10px 0}summary div{flex:1}summary h3{font-size:16px;line-height:1.42;letter-spacing:-.02em;font-weight:650}summary:hover h3{color:var(--navy)}
+.x{padding:0 22px 14px 0}.x .s p{font-size:15px}.x .go{display:inline-block;margin-top:8px}.p{color:var(--sub);font-size:14.5px;margin-top:2px}details[open] .p{display:none}
+@media(max-width:1000px) and (min-width:761px){.c{grid-template-columns:1fr 1fr}.f{gap:32px}}
+@media(max-width:760px){header .w{height:auto;flex-wrap:wrap;padding-block:14px}.f{display:block;padding:20px 0 14px}.lead h2{font-size:27px}.flow{margin-top:20px;background:var(--wash);margin-inline:-18px;padding:14px 18px}.c{display:block;border:0}.c section{padding-top:12px}.c h2{font-size:20px}summary{padding:12px 0}summary h3{font-size:17px}.p,.x .s p{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="w"><h1>Morning Clipping</h1><span class="by">__AUTHOR__, <span id="at"></span></span>
+<nav class="sw" id="sw" aria-label="보기"><a href="index.html" aria-current="page">날짜별</a><a href="issues.html">이슈별</a></nav><div class="tools"></div></div></header>
+<main id="app" class="w"></main>
+<script>
+__BASE_JS__
+</script>
+<script>
+const D = __DATA__, ARCHIVE = __ARCHIVE__;
+const SHORT = { logistics: '물류·항공·해운', energy: '에너지', governance: '지배구조' };
+D.categories.forEach(c => c.picks.forEach(a => { a.cat = c; }));
+const hit = a => !q || [T(a), a.title, a.source, a.tag, ...(a.summary || [])].join(' ').toLowerCase().includes(q);
+const cats = () => D.categories.map(c => ({ ...c, items: c.picks.filter(hit) }));
+// 대표 기사: 중요도가 가장 높은 기사 (같으면 앞 분야)
+const top1 = () => cats().flatMap(c => c.items).reduce((m, a) => !m || a.score > m.score ? a : m, null);
+const tabs = () => `<nav class="tabs" aria-label="분야">${cats().map(c => `<a href="#${c.id}">${esc(SHORT[c.id] || c.label)} ${c.items.length}</a>`).join('')}</nav>`;
+const total = D.categories.reduce((s, c) => s + c.picks.length, 0);
+const how = D.mode === 'claude' ? '건을 Claude가 고르고 요약했습니다.' : '건을 검색어 기준으로 골랐습니다.';
+const row = (a, i) => `<details><summary><div><h3>${esc(T(a))}</h3>${i < 3 && last(a) ? `<p class="p">${last(a)}</p>` : ''}${meta(a)}</div>${chev}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`;
+start({ at: `${D.date_label} ${D.generated_at.slice(11, 16)}`, dates: ARCHIVE, now: D.date, draw() {
+  const L = top1();
+  if (!L) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
+  return `<section class="f"><article class="lead">${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
+  <nav class="flow" aria-label="분야별 흐름">${cats().filter(c => c.picks.length).map(c => `<a href="#${c.id}"><span>${esc(c.label)}</span><b>${esc(c.brief || T(c.picks[0]))}</b></a>`).join('')}</nav></section>
+  ${tabs()}<div class="c">${cats().map(c => { const r = c.items.filter(a => a !== L);
+    return `<section id="${c.id}"><h2>${esc(c.label)}<span>${r.length < c.items.length ? '위 기사 밖에 ' : ''}${r.length}건</span></h2>${r.map(row).join('')}</section>`; }).join('')}</div>
+  <footer><p>${D.lookback_hours}시간 동안 모은 ${D.collected.toLocaleString()}건에서 ${total}${how} __CHANNEL__</p><p>__DISCLAIMER__</p></footer>`;
+} });
+// 인쇄할 때는 밝은 색으로 바꾸고 접힌 요약을 모두 펼침
+let shut = [], was;
+addEventListener('beforeprint', () => { was = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; shut = [...document.querySelectorAll('details:not([open])')]; shut.forEach(e => { e.open = true; }); });
+addEventListener('afterprint', () => { document.documentElement.dataset.theme = was; shut.forEach(e => { e.open = false; }); });
+</script>
+</body>
+</html>

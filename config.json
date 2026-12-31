@@ -170,5 +170,22 @@
       ]
     }
   ],
+  "issue_days": 30,
+  "issues": [
+    {"category": "logistics", "name": "대한항공·아시아나", "words": ["대한항공", "아시아나", "한진칼"]},
+    {"category": "logistics", "name": "LCC 통합", "words": ["LCC", "진에어", "에어부산", "에어서울"]},
+    {"category": "logistics", "name": "HMM", "words": ["HMM"]},
+    {"category": "logistics", "name": "컨테이너 운임", "words": ["컨테이너", "컨운임", "컨 운임", "SCFI"]},
+    {"category": "energy", "name": "국제유가", "words": ["유가", "브렌트", "WTI"]},
+    {"category": "energy", "name": "중동·호르무즈", "words": ["호르무즈", "이란", "중동"]},
+    {"category": "energy", "name": "LNG", "words": ["LNG"]},
+    {"category": "energy", "name": "정유·정제마진", "words": ["정유", "정제"]},
+    {"category": "governance", "name": "자사주 소각", "words": ["자사주", "소각"]},
+    {"category": "governance", "name": "배당·주주환원", "words": ["배당", "주주환원", "밸류업"]},
+    {"category": "governance", "name": "PBR·주가누르기", "words": ["PBR", "주가누르기", "주가 누르기"]},
+    {"category": "governance", "name": "SK", "words": ["SK"], "except": ["SK하이닉스"]},
+    {"category": "governance", "name": "한화", "words": ["한화"]},
+    {"category": "governance", "name": "CJ", "words": ["CJ"]}
+  ],
   "naver_ai_safe": true
 }
