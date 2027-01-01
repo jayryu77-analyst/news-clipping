@@ -17,7 +17,7 @@ import requests
 
 log = logging.getLogger("pagemeta")
 STATS = {"checked": 0, "replaced": 0, "dropped": 0, "no_snippet": 0, "fallback_runs": 0}
-MIN_SUCCESS = 0.5        # 언론사 페이지 성공률이 이보다 낮으면(사이트 차단 등) 이번 분야는 기존 방식 유지
+MIN_SUCCESS = 0.5        # 언론사 페이지 성공률이 이보다 낮으면(사이트 차단 등) 이번 분야는 구글 제목 기사 위주로 진행
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
 
@@ -103,10 +103,8 @@ def make_ai_safe(cands: list[dict], workers: int = 8) -> list[dict]:
     ok_rate = sum(1 for t, _ in metas if t) / len(need)
     if ok_rate < MIN_SUCCESS:
         STATS["fallback_runs"] += 1
-        log.warning("언론사 페이지 성공률 %.0f%% < %.0f%% → 이번 분야는 기존 방식(네이버 정보) 유지",
+        log.warning("언론사 페이지 성공률 %.0f%% < %.0f%% → 네이버 글은 넣지 않고 구글 제목 기사 위주로 진행",
                     ok_rate * 100, MIN_SUCCESS * 100)
-        return cands
-    # 성공률 확인 뒤에만 실제로 바꿈
     ok_ids, dropped, no_snip = set(), 0, 0
     for a, (t, d) in zip(need, metas):
         if a.get("title_src") == "naver":
@@ -126,4 +124,13 @@ def make_ai_safe(cands: list[dict], workers: int = 8) -> list[dict]:
     out = [a for a in cands if id(a) in ok_ids or id(a) not in need_ids]
     log.info("네이버→언론사 정보 교체 %d건 (제목 못 찾아 제외 %d건, 요약문 없음 %d건)",
              len(need) - dropped, dropped, no_snip)
+    return out
+
+
+def google_only(cands: list[dict]) -> list[dict]:
+    """구글 제목이 있는 기사만. 네이버 요약문은 비움 (언론사 페이지를 많이 못 열었을 때 후보 보충용)."""
+    out = [a for a in cands if a.get("title_src") == "google"]
+    for a in out:
+        if a.get("snip_src") == "naver":
+            a["snippet"], a["snip_src"] = "", ""
     return out
