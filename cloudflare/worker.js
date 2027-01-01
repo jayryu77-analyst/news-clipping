@@ -7,12 +7,12 @@
  * 매일 아침 자동 실행도 맡음: Cron Trigger(30 21 * * * = 06:30 KST) → GitHub Actions auto 모드
  * 오늘 이미 그룹으로 보냈으면 GitHub 쪽에서 건너뜀.
  *
- * Worker 설정(Settings → Variables and Secrets)에 넣을 값:
- *   TELEGRAM_BOT_TOKEN  (Secret)  텔레그램 봇 토큰
- *   ADMIN_CHAT_ID       (Secret)  본인 개인 대화방 ID
- *   GH_TOKEN            (Secret)  GitHub 토큰 (news-clipping 저장소 Actions 읽기/쓰기 권한)
- *   WEBHOOK_SECRET      (Secret)  아무 영문·숫자 조합 (웹훅 위조 방지)
- *   GH_REPO             (Text)    jayryu77-analyst/news-clipping
+ * 배포 설정은 저장소 맨 위 wrangler.jsonc (이름, 실행 시각, GH_REPO).
+ * Worker 설정(Settings → Variables and Secrets)에 Secret으로 넣을 값:
+ *   GH_TOKEN            [필수]       GitHub 토큰 (news-clipping 저장소 Actions 읽기/쓰기 권한)
+ *   TELEGRAM_BOT_TOKEN  [명령·알림]  텔레그램 봇 토큰
+ *   ADMIN_CHAT_ID       [명령·알림]  본인 개인 대화방 ID
+ *   WEBHOOK_SECRET      [명령]       아무 영문·숫자 조합 (웹훅 위조 방지). 없으면 명령을 모두 거절함
  */
 
 const COMMANDS = {
@@ -30,13 +30,16 @@ const HELP =
   "/help — 이 안내";
 
 export default {
-  // 매일 06:30 KST 자동 실행 (시각은 Worker 설정의 Cron Triggers에서 정함)
+  // 매일 06:30 KST 자동 실행 (시각은 wrangler.jsonc의 crons에서 정함)
   async scheduled(event, env) {
     try {
       await dispatch(env, "auto");
     } catch (e) {
-      await reply(env, env.ADMIN_CHAT_ID, "⚠️ 아침 자동 실행 요청 실패: " + escapeHtml(String(e.message || e)).slice(0, 300) +
-                                          "\n/clip 을 보내면 바로 실행됨");
+      if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_CHAT_ID) {
+        await reply(env, env.ADMIN_CHAT_ID, "⚠️ 아침 자동 실행 요청 실패: " + escapeHtml(String(e.message || e)).slice(0, 300) +
+                                            "\n/clip 을 보내면 바로 실행됨");
+      }
+      throw e;      // Cloudflare 실행 기록에도 실패로 남김
     }
   },
 

@@ -6,7 +6,7 @@
 
 - 대시보드: https://jayryu77-analyst.github.io/news-clipping/
 - 실행 장소: GitHub Actions (PC가 꺼져 있어도 동작)
-- 자동 실행: 매일 **06:30 KST** (Cloudflare Worker가 실행 신호를 보냄. 설정: `cloudflare/SETUP.md` 7단계)
+- 자동 실행: 매일 **06:30 KST** (Cloudflare Worker가 실행 신호를 보냄. 설정: `cloudflare/SETUP.md` 1부)
 
 ---
 
@@ -74,7 +74,7 @@
 | `send_on_fallback` | `false`면 Claude 실패한 날 그룹 전송 보류 (개인 대화방으로 알림) |
 | `lookback_hours` | 수집 기간 (기본 24시간, 월요일 72시간) |
 
-실행 시각 변경: Cloudflare Worker의 Cron Triggers (UTC 기준, 한국시간 −9시간)
+실행 시각 변경: `wrangler.jsonc`의 `crons` (UTC 기준, 한국시간 −9시간). Cloudflare 화면에서 바꾸면 다음 배포 때 되돌아감
 
 ---
 
@@ -90,7 +90,8 @@ templates/               두 화면의 디자인 (base.css 색·글자, base.js 
 tests/                   화면 만들기 시험 (python -m unittest discover tests)
 src/telegram_send.py     텔레그램 전송 (텍스트·파일·이미지)
 .github/workflows/       GitHub Actions 자동 실행 설정
-cloudflare/worker.js     텔레그램 명령 접수용 Worker
+cloudflare/worker.js     아침 06:30 자동 실행 + 텔레그램 명령 접수용 Worker
+wrangler.jsonc           Worker 배포 설정 (이름, 실행 시각)
 data/                    날짜별 결과 JSON, 중복 방지 기록 (자동 저장)
 output/                  날짜별 대시보드 HTML (자동 저장, Pages로 게시)
 *.bat                    PC(윈도우)에서 직접 돌릴 때 쓰는 실행 파일
