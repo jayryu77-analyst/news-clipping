@@ -147,6 +147,12 @@ def run(args, log) -> dict:
         "source_note": naver_summary(),
     }
     DATA_DIR.mkdir(exist_ok=True)
+    try:                                             # 미리보기로 다시 만들어도 '오늘 그룹 전송함' 기록 유지 → 예약 실행 중복 전송 방지
+        prev = json.loads((DATA_DIR / f"{result['date']}.json").read_text(encoding="utf-8"))
+        if prev.get("sent_to"):
+            result["sent_to"] = prev["sent_to"]
+    except Exception:
+        pass
     (DATA_DIR / f"{result['date']}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA_DIR / f"{result['date']}_dropped.json").write_text(
