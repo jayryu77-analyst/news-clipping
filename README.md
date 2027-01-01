@@ -84,7 +84,10 @@ clipping.py              실행 파일 (수집 → 선정 → 대시보드 → �
 config.json              검색어·옵션
 src/collector.py         네이버 뉴스 API + Google News RSS 수집, 중복 제거
 src/ranker.py            Claude 선정·음슴체 요약, 숫자 검증, 키워드 대체
-src/render.py            대시보드 HTML
+src/render.py            대시보드 HTML (날짜별 화면)
+src/issues.py            이슈별 화면 (config.json 의 issues 단어로 지난 기사를 묶음)
+templates/               두 화면의 디자인 (base.css 색·글자, base.js 검색·테마)
+tests/                   화면 만들기 시험 (python -m unittest discover tests)
 src/telegram_send.py     텔레그램 전송 (텍스트·파일·이미지)
 .github/workflows/       GitHub Actions 자동 실행 설정
 cloudflare/worker.js     텔레그램 명령 접수용 Worker
