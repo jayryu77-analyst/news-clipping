@@ -20,6 +20,7 @@
 - `data/sent_history.json` : 최근 N일 보낸 기사 재전송 방지
 - 실행: Cloudflare Worker Cron Trigger(30 21 * * * UTC = 06:30 KST) → `.github/workflows/clipping.yml` workflow_dispatch(mode=auto). GitHub 자체 schedule은 몇 시간씩 늦어 예비용. auto·schedule은 오늘 이미 그룹으로 보냈으면 건너뜀(중복 방지). 수동은 mode=send/preview/resend
 - 결과 data/·output/ 은 워크플로가 저장소에 커밋, output/ 은 GitHub Pages로 게시 (dashboard_url)
+- Worker 배포: Cloudflare가 저장소에 연결됨(Worker 이름 news-clipping). `wrangler.jsonc`·`cloudflare/`가 main에서 바뀌면 자동 배포(Build watch paths로 매일 클리핑 커밋은 제외). 실행 시각은 화면이 아니라 wrangler.jsonc의 crons에서 바꿈. 06:30 실행에 필요한 비밀값은 GH_TOKEN 하나, 텔레그램 값은 명령·실패 알림용
 - 텔레그램 명령: Cloudflare Worker(`cloudflare/worker.js`, 웹훅 → workflow_dispatch) 사용. 설정법 `cloudflare/SETUP.md`. 예전 폴링 방식(`commands.yml`+`commands.py`)은 GitHub cron이 하루 2회 수준으로 밀려 schedule 주석 처리(수동 실행만 남김). 웹훅과 getUpdates는 동시 사용 불가
 - 비밀값: GitHub Secrets 6개 (ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ADMIN_CHAT_ID, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET)
 - PC(윈도우) 실행 파일(*.bat, install_schedule.ps1)은 보조용. 클라우드와 동시에 예약 실행하지 말 것(중복 전송)
