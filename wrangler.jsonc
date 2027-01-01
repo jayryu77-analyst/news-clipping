@@ -8,5 +8,6 @@
   "keep_vars": true,                       // 화면에서 넣은 일반 변수를 배포 때 지우지 않음
   "vars": { "GH_REPO": "jayryu77-analyst/news-clipping" },
   "triggers": { "crons": ["30 21 * * *"] },   // UTC. 한국시간 매일 06:30
-  "observability": { "enabled": true }     // 실행 기록 남기기
+  "observability": { "enabled": true },    // 실행 기록 남기기
+  "previews": {}                           // PR 미리보기 빌드에 필요한 빈 칸. 실제 실행(06:30)과는 무관
 }
