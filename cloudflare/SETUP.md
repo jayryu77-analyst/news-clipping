@@ -57,6 +57,9 @@ Worker 화면 → **Settings** → **Runtime variables and secrets** → **Add**
 
 ## 4단계. 확인
 
+**바로 확인**: Worker 주소(Worker 화면의 **Domains** 에 표시) 뒤에 `/check` 를 붙여 브라우저로 열기.
+`✅ 정상` 이 나오면 토큰이 맞음. 클리핑이 실행되거나 전송되지는 않음.
+
 다음 날 06:30 이후 GitHub → **Actions** 에 `news-clipping (auto)` 기록이 있으면 성공.
 
 - 처음 설정하거나 시각을 바꾼 뒤 적용까지 최대 15분 걸림
