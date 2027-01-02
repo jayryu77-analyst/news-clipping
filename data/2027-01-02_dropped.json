@@ -1,0 +1,505 @@
+{
+ "date": "2027-01-02",
+ "count": 60,
+ "naver_ai_safe": {
+  "checked": 172,
+  "replaced": 162,
+  "dropped": 10,
+  "no_snippet": 5,
+  "fallback_runs": 0
+ },
+ "dropped": [
+  {
+   "category": "energy",
+   "title": "올해 국제유가 82달러로 하락 전망…공급과잉 예고",
+   "url": "https://www.yna.co.kr/view/AKR20270101028100009?input=1195m",
+   "source": "연합뉴스",
+   "score": null,
+   "reason": "최근 며칠 내 이미 보냄"
+  },
+  {
+   "category": "governance",
+   "title": "‘코리아 디스카운트’에서 ‘코리아 프리미엄’으로…주주환원 새 판 짠다",
+   "url": "https://www.m-i.kr/news/articleView.html?idxno=2035232",
+   "source": "m-i.kr",
+   "score": null,
+   "reason": "최근 며칠 내 이미 보냄"
+  },
+  {
+   "category": "logistics",
+   "title": "[포토] 38년 색동 날개 역사 속으로…통합 대한항공 출범",
+   "url": "https://news.google.com/rss/articles/CBMihwZBVV95cUxNU0ZlN3ZsTTllSUgxcDBRTXpYNzZBYlh3OE1pdXliNXFWdTV0V3JjRDhrc3ZNOFMtSWxNaDRkTkIyUjJ0Z3dwZE42YlZITUU0SnRQZncyUGk3RXFFTzNRcGlHcnVOUlJ6bUY2QWlncFQzMFJwSWFRY2N6U2ZfVTFhMkNQYmJaaDVMVjMtNjZfVU05NGFjTFRSNEY0WXI1Rkd4WFNqN3BfWVFaTkRfQXZ3N3MxNV9TTkdvSTBLcS1rbFdYYTB5Q0tHYWN4Zk9MRll1OS0wR191bTJnTE8xaW4tQV9nUTRfd1czX1YyLTNaVVRNQzBxQktUdGw3Q1pLOVdmTkotTURSWVpxM3JuSmFsdFluOXppUXJ5QXlIRU16OThiWnBpMm9xZlBfeHZBUnlSaTZlMHBfSk5tU0tiU3IzV240ZUltOXUwSXhKMGhWSlBUdzdvdDI4MTNIaW9LWDZGUTg5b190XzBpSkhwZUZTYVJHV2FIT19nZWZfOEVtdHYyZm50ZGJYWUs1VEw0SmNZMllvOVlUbERtYU9xQnZZNXVKeG9QVmFaejRPazJoSmMzelF3MHhBR0xaYzVYcTVGVVFvLW1ONjczR1ozUHo2eXQzTDVsWlRmc2V2bHhGMkFMcDZaV0tpclRGRlhXZnpPSXBuSTU2NHhGSUNNd0NmMWxGZ3NMMGd0NjhGR3pteEJ5TW9VeDdPR2ttb2t3UXlKTl9aRFdUWlZ5VTR5WU00Q1BqbzVrbnZ0S3FFcnlpRnZIZ1p3Qkw1ejIzQ1VsY1FSTzhmdEp3OUlIQllfSW9FZmI0RzdYWjdUaGxrTjdnczRzbmRxUEY2a096Z3pLcFRXNWJQWERrbUFEbnV6U0xBWms5ZVhVRF9xY0pWaEtPczk3MldyZmFsVUZKWmVGMnYyN0JBc0gzWDJxYVBYYzZ1eWRxbUhMdEpqQmZLSk5DTlN1VDRGYWF6aVdRQURGMXhWOUl4Tkx1OWk3WmpTVXk1SF9nZUdkeTRNbHZ1UDEzVEJKWlJIMU80?oc=5",
+   "source": "전자신문",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공, 인천공항서 첫 새해맞이…오사카발 승객 전원에 깜짝 선물",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oblhxZDBjUEh5b05IcHI0Vlo4TzNCRHpjNS1IZTF6T0NKU2xmYkNGZHFLUHYyX1cwOXEyOHltMzdscE1NZ1BndTRwN3VoMmt4RVZtRWNtbG5ZVzA0djRINg?oc=5",
+   "source": "자치의정브리핑",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공의 첫 새해&hellip;새로운 하늘길 첫 고객맞이",
+   "url": "https://www.peoplewatch.co.kr/article/view/ppw202701010002",
+   "source": "peoplewatch.co.kr",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공, 통합 후 첫 새해 고객맞이...오사카발 승객 환영",
+   "url": "https://www.ytn.co.kr/_ln/0102_202701012316408162",
+   "source": "YTN",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공, 인천서 2027년 첫 손님맞이",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5aMVNBZGFfdVFxbnQyUmlLUkpsMzZWSWozWjlndGdzOFBseTc2T3g3cFE5NW15Ul83aEJMN3BFcnd3M0NOMURiSlRad1dveTNkS09YUkNpZklnYkt5eTNzMWhR?oc=5",
+   "source": "시사매거진",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공, 통합 출범 후 첫 새해 고객맞이…오사카발 승객 환영",
+   "url": "https://www.businessplus.kr/news/articleView.html?idxno=122444",
+   "source": "businessplus.kr",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공 출범 기념 스페셜 리버리 항공기 전경.",
+   "url": "https://news.google.com/rss/articles/CBMihwZBVV95cUxPX19HMWhvM0JEWm92dVZiTmp2eWkyNThkYnBWTlNCSmZiTWhFMUhSUFo3d3doaDBpN1RkWUpYMmxpNktJN1RTbmxvOXlWTm5ZbHNLTVFBZWpwNVY0bmNqMGt3TUJoZ0NOa3kwN2M5M296Y29vWnpfSU9BUWNoV3BuLVFSb3Y3RHVQZGR0ZTFyU2xTUk5BRG41NUZiTGsxZFpVcC1MbllSOHZJampwcHd0UkZjX0hQWjZ0QkhhOGtHWTJRWTdtR1JRUExxUXgxNUh4X28wdnhhVlhoZTR2a2xZakl0ZUZhMGFxbWNhQXFrRnVENVFSa0JnalJ6YUpCUEtyOU5WOFF0Q2gySzZlRmRjRnNQLUhpNjROYU5JUnZ6Rl96cjA3V24tbE9xUEJ2VHRZQ1lmZ3kzckdGRlFOOThBdW9BQzBTVy16YTRZNjQ3X2l2QXVlaHhya3JsRmJ3MVc3blJQSk14SFN3eUx6cThtX19fV3N0OVpVZm5MT1hTQUNGVHVsNGtpbHp2SDdRMEVhNFdKZkZNNGRGQzJ0YUx3SUZWNUpvQzF0UDB1WDFzbmZtUnRoOGY0TGJHeFJzZzNqVUp5SVhRREtJYU82aFhkT0dmczdfN3NITzZ5QWhNYXc5Z1VxMm9ES3otbjdPUzBEcmgtS3MxV2UxNG1ZSkZ0b0V3aTc2MmRHczM5LWJHYzN0b0J3NUZmaDROdU9QTGc2REJXSWVHa2VHRmVmY2FRRFpMYk5BOVhPMjBIRGNWUHlVLWpLNEZ0UHVUOUtYV2RTa2NDWFZoN2IxWGQxSDZKdVJxRWlpajZEaUdxSGNWRmdaYWI3aTduUVFrdG9ITGZxVnk4MXlPWTRjbEZBWjZWTFlFV2ZkWTRYazhvMmtzand4MERmaE56MmwwcW5LY2t2TGhwaTJ1TGd6QlMxTWtaSFRyY3hOU3JpSl9HaE9xZGpZU3M3ak5pOTBoblpoRVlFTy1NWGIyRmJCY3ZxZUdVWUM5R1hRZEw3SV9ENGV0T0dFeUtLUjdn?oc=5",
+   "source": "전자신문",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "조원태 \"돌아가도 아시아나 인수\"…통합 대한항공, 항공우주로 승부수"
+  },
+  {
+   "category": "energy",
+   "title": "트럼프 \"이란 '암' 제거…역내 에너지 공격 시 경제 완전 파괴\"",
+   "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4452200",
+   "source": "연합인포맥스",
+   "score": 8,
+   "reason": "같은 이슈",
+   "대표": "국제유가 다시 100달러 넘나…트럼프, 이란 공습 재개"
+  },
+  {
+   "category": "energy",
+   "title": "새해 첫날 전쟁 재개한 트럼프…세계 에너지 위기 심화 우려",
+   "url": "https://www.donga.com/news/Inter/article/all/20270102/135304930/1",
+   "source": "동아일보",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "국제유가 다시 100달러 넘나…트럼프, 이란 공습 재개"
+  },
+  {
+   "category": "energy",
+   "title": "새해 국제 유가 82달러로 하락 전망…공급 과잉 예고",
+   "url": "https://www.ytn.co.kr/_ln/0104_202701011133294328",
+   "source": "YTN",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "\"호르무즈 뚫리자 원유 남아돈다\"…올해 국제유가 82달러 전망"
+  },
+  {
+   "category": "energy",
+   "title": "미·이란전쟁이 만든 사상 최고 유가…새해 전망은",
+   "url": "http://www.e2news.com/news/articleView.html?idxno=337257",
+   "source": "이투뉴스",
+   "score": 6,
+   "reason": "같은 이슈",
+   "대표": "\"호르무즈 뚫리자 원유 남아돈다\"…올해 국제유가 82달러 전망"
+  },
+  {
+   "category": "governance",
+   "title": "저PBR 방치 시 세금·경영권 이중 압박…상장사 971곳 소각·배당 압박",
+   "url": "https://www.wolyo.co.kr/news/articleView.html?idxno=323085",
+   "source": "wolyo.co.kr",
+   "score": 7,
+   "reason": "같은 이슈",
+   "대표": "2027년 증시 화두 '증여 러시'…저PBR 최대주주 증여·배당 확대"
+  },
+  {
+   "category": "logistics",
+   "title": "조원태 “돌아가도 아시아나 인수”…통합 대한항공, 글로벌 도약에 시동",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=334048",
+   "source": "thepublic.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "아시아나 품은 대한항공…'통합' 이름으로 새해 첫 입국 승객 맞아",
+   "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=908870",
+   "source": "뉴스웍스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[2027 터닝포인트] 두 번의 합병, 다시 짜이는 하늘길",
+   "url": "https://www.news1.kr/industry/general-industry/6404596",
+   "source": "뉴스1",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[데스크에서] 점쟁이 노릇하는 ‘관치 경제’",
+   "url": "https://www.chosun.com/opinion/desk/2027/01/01/M3U3T6ZENZDZLH7ANY2PREVE7U/",
+   "source": "조선일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[1347호 ER커버스토리] 2027 전망-한국경제, 다음 한 수는?",
+   "url": "https://www.econovill.com/news/articleView.html?idxno=762695",
+   "source": "econovill.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "[2027 전망-한국경제, 다음 한 수는?] 하나 된 대한항공, ‘글로벌 톱10’ 정조준",
+   "url": "https://www.econovill.com/news/articleView.html?idxno=761881",
+   "source": "econovill.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "'통합 대한항공' 새해 첫 하늘길 열었다…고객 환영 행사 개최",
+   "url": "https://www.hankookilbo.com/news/article/A2027010111340004353?did=NA",
+   "source": "한국일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "‘통합 대한항공’ 정미년 첫 하늘길 열었다…새해 첫 입국 승객 맞이 행사",
+   "url": "https://biz.heraldcorp.com/article/10985914?ref=naver",
+   "source": "헤럴드경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공, 2027년 첫 고객맞이…“세계를 연결하는 든든한 하늘길 열 것”",
+   "url": "https://www.ddaily.co.kr/page/view/2027010110034313579",
+   "source": "디지털데일리",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "정미년 맞은 양띠 CEO&hellip;자동차&middot;항공업계 새해 승부수",
+   "url": "https://www.ddaily.co.kr/page/view/2026123009522854456",
+   "source": "디지털데일리",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "통합 대한항공, 정미년 새해 첫 입국편 고객 맞아",
+   "url": "https://www.fntimes.com/html/view.php?ud=202701010911027828fa6b69a559_18",
+   "source": "fntimes.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "연준 독립성 흔들리고 국채시장까지 위기…월가가 경고한 금융충격",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519888",
+   "source": "핀포인트뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "새해에도 인천 연안여객선 유류할증료 최고 단계…9개월 연속",
+   "url": "https://www.yna.co.kr/view/AKR20261231108600065?input=1195m",
+   "source": "연합뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "항공우주 도약 조원태·신년 현장경영 이재용·'계왕개래' 최태원 [재계in]",
+   "url": "https://www.dailian.co.kr/news/view/1734292/?sc=Naver",
+   "source": "데일리안",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "logistics",
+   "title": "대한항공, 통합 이후 첫 새해 맞아 오사카발 항공편 탑승객 환영",
+   "url": "https://www.moneystorm.kr/news/articleView.html?idxno=10287",
+   "source": "moneystorm.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[2027 갈라진 전망 ⑥] 브렌트유 118달러에서 95달러로…유가는 내리는데 식탁은 오른다",
+   "url": "https://www.the-today.com/news/articleView.html?idxno=96043",
+   "source": "the-today.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "올해 국제유가 82달러로 하락 전망한다는데…그 이유는?",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919539&plink=ORI&cooper=NAVER",
+   "source": "SBS",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "연준 독립성 흔들리고 국채시장까지 위기…월가가 경고한 금융충격",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519888",
+   "source": "핀포인트뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "실적은 올라도 수주는 내리막…상선 밖에서 성장동력 찾는다 [2027 투자노트-②조선]",
+   "url": "https://www.ekn.kr/web/view.php?key=20261223022217391",
+   "source": "에너지경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "2026년 수출 1조 1,931억 달러… AI 인프라 수요에 전기기기·일반기계 동반 성장",
+   "url": "https://www.mtnews.net/news/articleView.html?idxno=27001",
+   "source": "mtnews.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "인공지능이 견인한 대한민국 수출 1조달러 시대…2027년 1조4000억달러 도전",
+   "url": "https://www.aitimes.kr/news/articleView.html?idxno=43524",
+   "source": "aitimes.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[신년기획 / 붉은 양의 승부사들 ③] 주력사업의 경계를 허물다···일흔 넘어 다시 뛰는 회장님들",
+   "url": "https://www.seoulfn.com/news/articleView.html?idxno=647391",
+   "source": "서울파이낸스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "공급과잉에 올해 국제유가 하락 전망…브렌트유 82달러 예상",
+   "url": "https://www.sentv.co.kr/article/view/sentv202701010012",
+   "source": "sentv.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[신년인터뷰] 홍의락 한국가스공사 사장 “연결과 균형으로 에너지 미래 연다”",
+   "url": "https://www.energydaily.co.kr/news/articleView.html?idxno=206581",
+   "source": "energydaily.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "반도체·조선 ‘질주’, 철강·석유화학 ‘버티기’…2027년 산업 기상도",
+   "url": "https://www.econovill.com/news/articleView.html?idxno=762499",
+   "source": "econovill.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "반도체가 벌어준 '골든타임'…경쟁력 유지하려면",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919877&plink=ORI&cooper=NAVER",
+   "source": "SBS",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "HMM 채용·연봉·복지… 최원혁 대표와 부산 시대",
+   "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089681",
+   "source": "newsclaim.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "[직썰 2027 전망] 아파트 넘어 AI·원전으로…건설업계, 성장판 넓힌다",
+   "url": "https://www.ziksir.com/news/articleView.html?idxno=159038",
+   "source": "ziksir.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "1억이 5억 됐다…가장 많이 뛴 주식, 반도체 아닌 이것[김근희의 증시랩업]",
+   "url": "https://www.mt.co.kr/stock/2027/01/02/2026123115492646063",
+   "source": "머니투데이",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "energy",
+   "title": "쿠바 공습한 트럼프…中 태양광이 눈엣가시?[기후로운 경제생활]",
+   "url": "https://www.nocutnews.co.kr/news/6630059",
+   "source": "노컷뉴스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "정기선 HD현대 회장, 47억 규모 자사주 매입…지분율 9.71%",
+   "url": "http://www.newstomato.com/ReadNews.aspx?no=1325839&inflow=N",
+   "source": "newstomato.com",
+   "score": 5,
+   "reason": "배분 한도 초과"
+  },
+  {
+   "category": "governance",
+   "title": "[2027 산업 기상도②] 부동산 대출 저무는 은행권, 기업금융 경쟁 본격화…수익성·건전성 관리 관건",
+   "url": "https://www.goodkyung.com/news/articleView.html?idxno=294961",
+   "source": "goodkyung.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[신년기획 / 유통 3세 경영본색②] 백화점 넘어 종합생활문화기업으로···정지선, 성장 방정식 새로 쓴다",
+   "url": "https://www.seoulfn.com/news/articleView.html?idxno=647243",
+   "source": "서울파이낸스",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "은행권, 돌고 돌아 이자이익으로 곳간 채운다 [2027 전망] - 시사오늘(시사ON)",
+   "url": "https://www.sisaon.co.kr/news/articleView.html?idxno=207333",
+   "source": "sisaon.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "‘삼전닉스’ 4분기 또 신기록…영업익 230조·주주환원 200조",
+   "url": "https://www.sedaily.com/article/20133263?ref=naver",
+   "source": "서울경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[인터뷰] 박세익 체슬리자문 대표 “바이오·소부장·2차전지 주목… 삼전닉스는 박스권”",
+   "url": "https://biz.chosun.com/stock/stock_general/2027/01/02/ARFB433T4FEXBFBRQB3CX4OJOQ/",
+   "source": "조선일보",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[더페어 돋보기] 금리·AI 수익화·신주도주·주주환원…2027년 새해 증시 4대 관전 포인트와 주요 일정",
+   "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=99445",
+   "source": "thefairnews.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[데스크시각] 행동주의의 권력",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=682907",
+   "source": "bloter.net",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "5대 금융 회장이 본 2027년…AI發 성장 기대 속 고금리·양극화 경계",
+   "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=319082",
+   "source": "straightnews.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "“코스피 1만 시대 꿈꿨는데”…5100선으로 밀린 코스피, 올해는 웃을까",
+   "url": "https://www.mk.co.kr/article/12247696",
+   "source": "매일경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "“주택공급 3법 더 미룰 수 없다”…정쟁 속 ‘민생’ 한우물 與김남근 [주간 여의도 Who?]",
+   "url": "https://www.seoul.co.kr/news/plan/congressperson/2027/01/01/20270101500102?wlog_tag3=naver",
+   "source": "서울신문",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[AT 인사이드]②지분 6.94% 중 36%가 담보…최성원 광동제약 회장의 약한 지배력",
+   "url": "https://www.asiatime.co.kr/article/20261231500275",
+   "source": "asiatime.co.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "‘만년 저평가’ 코스닥 체질 개선…부실 털고 기업가치 제고 가속 페달",
+   "url": "https://www.m-i.kr/news/articleView.html?idxno=2035111",
+   "source": "m-i.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[주식도락] '삼전닉스 화양연화'…다시 오려나",
+   "url": "http://www.newsdream.kr/news/articleView.html?idxno=125487",
+   "source": "newsdream.kr",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "[2027 전망]금융지주·은행권, 새해 경영 화두는 '생산적금융·AI·지배구조'",
+   "url": "https://daily.hankooki.com/news/articleView.html?idxno=1439779",
+   "source": "daily.hankooki.com",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  },
+  {
+   "category": "governance",
+   "title": "삼성라이온즈, 이재용 회장과 제일기획의 첫우승[윤호의 야구章]①",
+   "url": "https://biz.heraldcorp.com/article/10986119?ref=naver",
+   "source": "헤럴드경제",
+   "score": null,
+   "reason": "Claude 미선정(관련도 상위 후보)"
+  }
+ ]
+}
