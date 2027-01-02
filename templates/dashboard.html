@@ -16,10 +16,10 @@ __BASE_CSS__
 .c{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;align-items:start}
 .c h2{font-size:25px;letter-spacing:-.035em;font-weight:800;color:var(--act);line-height:1.2;display:flex;justify-content:space-between;align-items:baseline}.c h2 span{font-weight:400;font-size:13px;letter-spacing:0;color:var(--mute)}.b{font-size:15.5px;color:var(--sub);margin:5px 0 12px}@media(min-width:1001px){.b{min-height:3.1em}}
 .top{background:var(--acc);color:#fff;padding:20px 22px;margin-bottom:6px}.top .no{font-size:min(64px,calc(94cqi/var(--w)));margin-bottom:12px}.top h3{font-size:20px;line-height:1.36;letter-spacing:-.03em;font-weight:750}.top :is(.m,.m b,.s p,.s .k,.s .k em,.go){color:#fff}.top .m{margin:5px 0 8px}.top .m i{background:#fff;color:#262A33}.top .s .k{border-top:1px solid #ffffff70;padding-top:9px;margin-top:9px}.top .go{display:inline-block;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
-details{border-top:1px solid var(--line)}.top+details,.b+details{border:0}summary{display:flex;gap:10px;padding:13px 0}summary div{flex:1}summary .no{color:var(--act);font-size:30px;flex:none;margin-bottom:5px}summary h3{font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:650}summary:hover h3{color:var(--act)}summary .m{margin-top:3px}
+details{border-top:1px solid var(--line)}.top+details,.b+details{border:0}summary{padding:13px 0}summary .ch{float:right;margin:5px 0 4px 12px}summary .no{color:var(--act);font-size:30px;margin-bottom:5px}summary h3{font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:650}summary:hover h3{color:var(--act)}summary .m{margin-top:3px}
 .p{color:var(--sub);font-size:14.5px;margin-top:3px}details[open] .p{display:none}.x{padding:0 22px 16px 0}.x .s p{font-size:15px}.x .go{display:inline-block;margin-top:8px}
 @media(max-width:1000px) and (min-width:761px){.c{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.f{display:block;margin:0 -18px 14px}.lead{padding:22px 18px}.lead h2{font-size:30px}.fig{padding:22px 18px}.fig .no{font-size:min(130px,calc(94cqi/var(--w)))}.c{display:block}.c section{padding-top:20px}.top{margin-inline:-18px;padding:20px 18px}.top h3{font-size:21px}summary h3{font-size:18px}.p,.x .s p{font-size:16px}}
+@media(max-width:760px){.f{display:block;margin:0 -16px 14px}.lead{padding:22px 16px}.lead h2{font-size:30px}.fig{padding:22px 16px}.fig .no{font-size:min(130px,calc(94cqi/var(--w)))}.c{display:block}.c section{padding-top:20px}.top{margin-inline:-16px;padding:20px 16px}.x{padding-right:0}.top h3{font-size:21px}summary h3{font-size:18px}.p,.x .s p{font-size:16px}}
 @media print{.fig,.top,.first,.m i{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,details{break-inside:avoid}}
 </style>
 </head>
@@ -47,7 +47,7 @@ const num = a => { for (const s of [...(a.summary || []), T(a)]) for (const m of
 // --w: 글자 폭 어림값. 숫자가 길면 글자를 줄여 칸에 맞춤
 const big = n => n ? `<p class="no" style="--w:${Math.max(2, [...n.v].reduce((s, c) => s + (/[\d]/.test(c) ? .6 : /[.,]/.test(c) ? .3 : .95), 0) + n.u.length * .5).toFixed(2)}">${esc(n.v)}<small>${esc(n.u)}</small></p>` : '';
 const lead1 = a => `<article class="top">${big(num(a))}<h3>${link(a)}</h3>${meta(a)}${orig(a)}${sum(a)}${go(a)}</article>`;
-const row = a => { const n = num(a), p = n && n.s !== T(a) ? esc(n.s) : last(a); return `<details><summary><div>${big(n)}<h3>${esc(T(a))}</h3>${p ? `<p class="p">${p}</p>` : ''}${meta(a)}</div>${chev}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`; };
+const row = a => { const n = num(a), p = n && n.s !== T(a) ? esc(n.s) : last(a); return `<details><summary>${chev}${big(n)}<h3>${esc(T(a))}</h3>${p ? `<p class="p">${p}</p>` : ''}${meta(a)}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`; };
 start({ at: `${D.date_label} ${D.generated_at.slice(11, 16)}`, dates: ARCHIVE, now: D.date, draw() {
   const L = top1();
   if (!L) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
