@@ -46,7 +46,7 @@ const redraw = start({ at: `${md(0)}부터 ${md(LAST)}까지`, search: '지난 �
   const x = found || IS[cur], o = by(x), ds = Object.keys(o).map(Number).sort((a, b) => b - a);
   return `<section class="L" style="--n:${N};--m:${M}"><div class="gr ax"><span></span>${H.days.map((d, i) => `<span class="${far(i)} ${i === LAST ? 'td' : ''}">${(LAST - i) % 5 ? '' : md(i)}</span>`).join('')}<span></span></div>
   ${found ? `<h2>검색한 단어</h2>${row(found, true)}` : ''}${H.cats.map(([id, label]) => { const g = IS.filter(y => y.category === id); return g.length ? `<h2 class="k-${id}">${esc(label)}</h2>${g.map(y => row(y, !found && y.i === cur)).join('')}` : ''; }).join('')}
-  <p class="key"><span class="ph">휴대폰에서는 최근 ${M}일만 보입니다. 건수는 ${N}일 전체입니다. </span>원이 클수록 그날 기사가 많습니다. 진한 원은 중요도 8점 이상 기사가 있는 날입니다. __CHANNEL__</p><p class="key">__DISCLAIMER__</p></section>
+  <p class="key"><span class="ph">휴대폰에서는 최근 ${M}일만 보입니다. 건수는 ${N}일 전체입니다. </span>원이 클수록 그날 기사가 많습니다. 진한 원은 중요한 기사가 있는 날입니다. __CHANNEL__</p><p class="key">__DISCLAIMER__</p></section>
   <aside class="R k-${x.category || 'none'}"><h2>${esc(x.name)}</h2><p>${x.h.length ? `${N}일 가운데 ${ds.length}일에 실렸고, 모두 ${x.h.length}건입니다.` : '찾은 기사가 없습니다. 다른 단어로 찾아 보세요.'}</p>
   ${ds.map(d => `<div class="dy ${d === LAST ? 'td' : ''}"><b>${md(d)}</b><ul>${o[d].map(h => `<li><a href="${url(h[2])}" target="_blank" rel="noopener">${esc(h[1])}</a><span class="m">${sc(h[3])}${esc(h[4])}</span>${h[5] ? sum({ summary: h[5] }) : ''}</li>`).join('')}</ul></div>`).join('')}</aside>`;
 } });
