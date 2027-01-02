@@ -3,200 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morning Clipping · 2026-12-28</title>
+<title>Morning Clipping 2026-12-28</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
 <style>
-:root{
-  --paper:#f5f3ee; --card:#fffdf9; --ink:#17191f; --sub:#5b6170; --mute:#9097a5;
-  --line:#e3dfd5; --soft:#efece4; --hot:#c8332b;
-  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --serif:"Fraunces",Georgia,serif;
+:root{color-scheme:light;--bg:#fff;--ink:#14202F;--sub:#46546A;--mute:#637087;--line:#DFE5ED;--wash:#F1F5FA;--navy:#043B72;--band:#043B72;--onband:#C9D8E8;--hot:#B4530A;--pick:#FFF1E4}
+[data-theme=dark]{color-scheme:dark;--bg:#0E1825;--ink:#E7EDF5;--sub:#B4C0D0;--mute:#8E9CB0;--line:#26374B;--wash:#162434;--navy:#9CC6F0;--band:#0A2A4D;--onband:#B9CCE0;--hot:#FFA255;--pick:#33261A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.w{max-width:1360px;margin:0 auto;padding:0 28px}
+button,select,input{font:inherit;font-size:14px;height:36px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:0 12px}button,select{cursor:pointer}option{color:#14202F;background:#fff}
+input::placeholder{color:inherit;opacity:.75}:focus-visible{outline:2px solid #F58220;outline-offset:2px}
+.tools{display:flex;gap:8px}.tools input{width:180px}
+.band{background:var(--band);color:#fff}.band :is(button,select,input){border-color:#6F92B5}
+.m{font-size:13px;color:var(--mute)}.m b{font-weight:600;color:var(--sub)}.m i{font-style:normal;color:var(--hot);font-weight:700}
+.s p{color:var(--sub);margin-top:4px}.s .k{color:var(--ink);font-weight:600}.s .k em{font-style:normal;color:var(--navy);margin-right:7px}
+.go{color:var(--navy);font-weight:600;font-size:14px}.none{padding:48px 0;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0 36px;font-size:13px;color:var(--mute)}footer p{max-width:90ch}footer a{color:var(--navy);font-weight:600}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+.ch{flex:none;width:12px;height:12px;fill:none;stroke:var(--mute);stroke-width:2;margin-top:5px}details[open] .ch{transform:rotate(180deg)}
+.sw{display:flex;gap:2px}.sw a{padding:6px 12px;border-radius:4px;color:var(--onband);font-weight:600}.sw a:hover{color:#fff}.sw a[aria-current]{background:#fff;color:#043B72}
+.tabs{display:none}
+@media(max-width:760px){
+ body{font-size:16px}.w{padding:0 18px}.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:100%}.tools input{width:100%}.tools :is(button,select,input){height:44px;font-size:16px}
+ .sw{margin-left:auto}.sw a{padding:9px 14px;font-size:15px}.by{width:100%;order:1}.tools{order:2}#print{display:none}
+ .tabs{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px;padding:0 10px}.tabs a{flex:auto;text-align:center;padding:11px 4px;font-weight:650;font-size:15px;color:var(--navy);white-space:nowrap}
+ .go{display:inline-block;padding:10px 0;font-size:15px}
 }
-[data-theme=dark]{
-  --paper:#111318; --card:#181b22; --ink:#e8eaef; --sub:#a3a9b6; --mute:#6c7383;
-  --line:#272b35; --soft:#1f232c; --hot:#ff6b5e;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1360px;margin:0 auto;padding:28px 24px 60px}
+@media print{.tools,.tabs,.sw,.go,.ch{display:none!important}body{height:auto!important;overflow:visible!important}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-/* masthead */
-.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;
-  border-bottom:3px double var(--ink);padding-bottom:14px}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase}
-.brand{font-family:var(--serif);font-weight:800;font-size:clamp(34px,5vw,56px);letter-spacing:-.02em;line-height:1}
-.brand em{font-style:normal;color:var(--hot)}
-.byline{margin-top:8px;font-size:13px;color:var(--sub)}
-.byline b{color:var(--ink)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.tools select,.tools button,.tools input{font:600 12px var(--sans);color:var(--ink);background:var(--card);
-  border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
-.tools input{cursor:text;width:170px;font-weight:500}
-.tools button:hover,.tools select:hover{border-color:var(--ink)}
-
-/* meta strip */
-.strip{display:flex;gap:22px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:11.5px;color:var(--sub)}
-.strip b{color:var(--ink);font-weight:600}
-.mode{padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
-.mode.claude{border-color:#2f8f5b;color:#2f8f5b}
-.mode.keyword{border-color:var(--hot);color:var(--hot)}
-
-/* briefs */
-.briefs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px}
-.brief{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);
-  border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s}
-.brief:hover{transform:translateY(-2px)}
-.brief .lab{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.02em}
-.brief .txt{font-size:15px;font-weight:600;margin-top:4px;line-height:1.45}
-.brief .top{font-size:12px;color:var(--sub);margin-top:8px;display:-webkit-box;-webkit-line-clamp:1;
-  -webkit-box-orient:vertical;overflow:hidden}
-
-/* columns */
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-.col h2{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;padding-bottom:10px;
-  border-bottom:2px solid var(--acc);margin-bottom:12px}
-.col h2 .n{margin-left:auto;font:600 11px var(--mono);color:var(--mute)}
-.col.hide{display:none}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;
-  margin-bottom:12px;position:relative;transition:box-shadow .15s,border-color .15s}
-.card:hover{border-color:var(--acc);box-shadow:0 6px 22px rgba(0,0,0,.07)}
-.card.lead{border-left:4px solid var(--acc)}
-.row1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.rank{font:800 20px var(--serif);color:var(--acc);width:24px}
-.score{font:600 11px var(--mono);padding:2px 7px;border-radius:5px;background:var(--soft);color:var(--sub)}
-.score.hi{background:var(--hot);color:#fff}
-.stars{font-size:11px;letter-spacing:1px;color:#e0a526}
-.stars i{font-style:normal;color:var(--line)}
-.tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);
-  padding:2px 8px;border-radius:99px}
-.card h3{font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
-.card h3 a{text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;
-  transition:background-size .2s}
-.card h3 a:hover{background-size:100% 2px}
-.orig{font-size:12px;color:var(--mute);margin-top:3px}
-.sum{list-style:none;margin-top:9px;display:grid;gap:4px}
-.sum li{display:grid;grid-template-columns:42px 1fr;gap:6px;font-size:13px;color:var(--sub);line-height:1.5}
-.sum li span{font:600 10.5px var(--mono);color:var(--mute);padding-top:2px}
-.sum li:last-child{color:var(--ink);font-weight:600}
-.sum li:last-child span{color:var(--acc)}
-.foot{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);
-  font:500 11.5px var(--mono);color:var(--mute)}
-.foot .src{color:var(--sub);font-family:var(--sans);font-weight:600}
-.foot a.go{margin-left:auto;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:12px;
-  color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:3px 10px}
-.foot a.go:hover{background:var(--acc);color:#fff}
-.basis{font:600 10.5px var(--sans);color:var(--mute);border:1px dashed var(--mute);border-radius:4px;padding:1px 6px}
-.lead-txt{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;
-  -webkit-box-orient:vertical;overflow:hidden}
-.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
-.nores{display:none;padding:40px;text-align:center;color:var(--mute)}
-
-footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:8px;font:500 11.5px var(--mono);color:var(--mute)}
-
-@media (max-width:1050px){.cols,.briefs{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.cols,.briefs{grid-template-columns:1fr}.mast{grid-template-columns:1fr}.tools{justify-content:flex-start}}
-@media print{.tools{display:none}body{background:#fff}.card{break-inside:avoid}}
+header .w{display:flex;align-items:center;gap:12px;height:58px;color:var(--onband);font-size:14px}h1{font-size:18px;color:#fff}header .tools{margin-left:auto;color:#fff}
+.f{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:52px;padding:26px 0 24px}
+.lead h2{font-size:32px;line-height:1.25;letter-spacing:-.04em;color:var(--navy);margin:5px 0 8px;text-wrap:balance}.lead .s p{font-size:16px}.lead .go{display:inline-block;margin-top:10px}
+.flow{align-self:start}.flow a{display:block;padding:11px 0;border-top:1px solid var(--line)}.flow a:first-child{border:0;padding-top:0}.flow a:hover{text-decoration:none}.flow a:hover b{text-decoration:underline}.flow span{font-size:14px;font-weight:650;color:var(--navy)}.flow b{display:block;font-size:17px;font-weight:600;line-height:1.42;letter-spacing:-.02em}
+.c{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;align-items:start;border-top:2px solid var(--navy)}
+.c h2{font-size:18px;color:var(--navy);padding:13px 0 5px;display:flex;justify-content:space-between;align-items:baseline}.c h2 span{font-weight:400;font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line)}h2+details{border:0}summary{display:flex;gap:10px;padding:10px 0}summary div{flex:1}summary h3{font-size:16px;line-height:1.42;letter-spacing:-.02em;font-weight:650}summary:hover h3{color:var(--navy)}
+.x{padding:0 22px 14px 0}.x .s p{font-size:15px}.x .go{display:inline-block;margin-top:8px}.p{color:var(--sub);font-size:14.5px;margin-top:2px}details[open] .p{display:none}
+@media(max-width:1000px) and (min-width:761px){.c{grid-template-columns:1fr 1fr}.f{gap:32px}}
+@media(max-width:760px){header .w{height:auto;flex-wrap:wrap;padding-block:14px}.f{display:block;padding:20px 0 14px}.lead h2{font-size:27px}.flow{margin-top:20px;background:var(--wash);margin-inline:-18px;padding:14px 18px}.c{display:block;border:0}.c section{padding-top:12px}.c h2{font-size:20px}summary{padding:12px 0}summary h3{font-size:17px}.p,.x .s p{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="mast">
-    <div>
-      <div class="kicker" id="kicker"></div>
-      <div class="brand">Morning <em>Clipping</em></div>
-      <div class="byline"><b>미래에셋 류제현</b> · 물류·항공·해운 / 에너지 / 지배구조·지주회사</div>
-    </div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="🔍 키워드 검색">
-      <select id="arch" title="지난 클리핑"></select>
-      <button id="theme" title="다크/라이트">◐ 테마</button>
-      <button onclick="window.print()" title="인쇄·PDF 저장">⎙ 인쇄</button>
-    </div>
-  </header>
-  <div class="strip" id="strip"></div>
-  <section class="briefs" id="briefs"></section>
-  <section class="cols" id="cols"></section>
-  <div class="nores" id="nores">검색 결과가 없음</div>
-  <footer>
-    <span>제목·[원문 보기]를 누르면 기사 원문이 새 탭으로 열림</span>
-    <span>t.me/RYU_THE</span>
-  </footer>
-</div>
-
+<header class="band"><div class="w"><h1>Morning Clipping</h1><span class="by">미래에셋 류제현, <span id="at"></span></span>
+<nav class="sw" id="sw" aria-label="보기"><a href="index.html" aria-current="page">날짜별</a><a href="issues.html">이슈별</a></nav><div class="tools"></div></div></header>
+<main id="app" class="w"></main>
 <script>
-const D = {"date": "2026-12-28", "date_label": "12/28(월)", "generated_at": "2026-12-28T07:07:46.957410+09:00", "lookback_hours": 72, "collected": 1620, "mode": "claude", "categories": [{"id": "logistics", "icon": "🚢", "label": "물류·항공·해운", "brief": "대한항공-아시아나 통합 후 효과·비용·혼선 부각, 유가·운임 변수", "picks": [{"title": "하역에 23시간… 대한항공 ‘화물대란’[‘메가’ 대한항공 승객은 없다...", "url": "https://www.seoul.co.kr/news/plan/no-passengers-KoreanAir/2026/12/28/20261228001006?wlog_tag3=naver", "source": "서울신문", "lang": "ko", "published": "2026-12-28T05:01:00+09:00", "snippet": "기내 하부 화물칸 늘린 아시아나 대한항공 터미널에 밀어 넣고 지상조업 맡은 법인 따로 운영 인력 부족에 시스템 혼란 가중 2시간 걸리던 작업 하루 넘겨 부품 조달 지연·식품 등 변질 역량 증대 외치더니 뒷북 사과...", "query": "대한항공", "via": "naver", "category": "logistics", "score": 7, "title_ko": "하역에 23시간…대한항공 ‘화물대란’", "summary": ["통합 후 화물량은 크게 늘었으나 지상조업 인력·장비·전산 시스템 등 운영 인프라가 기존 대한항공 체제에 머물러 병목이 발생함", "기내 하부 화물칸을 늘린 아시아나 물량이 대한항공 터미널로 몰리고 지상조업 법인이 분리 운영되며 2시간 걸리던 작업이 하루를 넘김", "부품 조달 지연, 식품 등 변질 문제가 나타났고 대한항공은 뒷북 사과했다는 지적임"], "tg_line": "통합 후 화물 하역 지연, 인프라 병목 리스크", "tag": "항공/화물", "basis": "snippet"}, {"title": "[P.O.W.E.R 리포트] ③ W - 이익 갉아먹은 전쟁(War)", "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612271107383100863", "source": "dnews.co.kr", "lang": "ko", "published": "2026-12-28T06:22:00+09:00", "snippet": "상하이 컨테이너 운임지수( SCFI )는 전쟁 직전 1331포인트에서 3월 1826포인트를 지나 7월 3184포인트까지 급등했다. 2024년 홍해 사태의 85%에 달하는 수준이다. 전쟁으로 인해 세계 해운망 운임비가 2배 넘게 뛴 셈이다....", "query": "컨테이너 SCFI", "via": "naver", "category": "logistics", "score": 6, "title_ko": "이익 갉아먹은 전쟁…SCFI 급등", "summary": ["SCFI가 전쟁 직전 1331포인트에서 3월 1826포인트를 거쳐 7월 3184포인트까지 급등함", "이는 2024년 홍해 사태 당시의 85% 수준이며 세계 해운 운임이 2배 넘게 뛴 셈임", "운임 급등이 해운·물류 업종 비용·수익 구조에 미친 영향 점검 필요함"], "tg_line": "SCFI 7월 3184p, 전쟁發 운임 2배 급등", "tag": "해운/운임", "basis": "snippet"}, {"title": "[더벨][기로에 선 에어프레미아] 항공 사 운영자금 한시가 급한데…매각...", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612231516233800108528", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "snippet": "특히 지금은 대한항공 과 아시아나항공의 통합을 계기로 국내 항공업계 경쟁 구도가 재편되는 시기다. 저비용항공사(LCC)들도 기단과 노선 확대를 통해 규모의 경제를 확보하는 데 주력하고 있다. 에어프레미아 역시...", "query": "대한항공", "via": "naver", "category": "logistics", "score": 5, "title_ko": "기로에 선 에어프레미아…운영자금 급한데 매각 난항", "summary": ["대한항공·아시아나 통합을 계기로 국내 항공업계 경쟁 구도가 재편되는 시기임", "LCC들은 기단·노선 확대로 규모의 경제 확보에 주력 중이며 에어프레미아도 운영자금이 시급한 상황임"], "tg_line": "에어프레미아 운영자금 시급, 매각 변수", "tag": "항공/LCC", "basis": "snippet"}, {"title": "\"지금 사면 10% 할인\"… 항공 권, 연말보다 새해가 쌀까", "url": "https://news.mtn.co.kr/article/2026122409561794459", "source": "MTN", "lang": "ko", "published": "2026-12-28T06:02:00+09:00", "snippet": "28일 항공업계에 따르면 내년 1월 대한항공 의 국제선 유류할증료는 이달보다 편도 기준 최소 1만6200원에서 최대 12만900원까지 내려갑니다.유류할증료는 항공사가 국제유가 변동에 따른 연료비 부담을 운임에 반영하기...", "query": "대한항공", "via": "naver", "category": "logistics", "score": 5, "title_ko": "항공권 새해가 더 싸다…1월 유류할증료 인하", "summary": ["내년 1월 대한항공 국제선 유류할증료는 이달보다 편도 기준 최소 1만6200원~최대 12만900원 내려감", "유류할증료는 국제유가 변동에 따른 연료비 부담을 운임에 반영하는 것임", "유가 안정은 항공사 비용 부담 완화 및 여객 수요에 긍정적 요인임"], "tg_line": "1월 유류할증료 최대 12만900원 인하", "tag": "항공/유가", "basis": "snippet"}]}, {"id": "energy", "icon": "⚡", "label": "에너지", "brief": "호르무즈 LNG 수송 회복·정제마진 둔화 우려, 전기요금 불확실성 부각", "picks": [{"title": "호르무즈 LNG길 다시 열린다…운송량 전쟁 전 절반까지 회복", "url": "https://www.edaily.co.kr/News/Read?newsId=01348086645682784&mediaCodeNo=257", "source": "이데일리", "lang": "ko", "published": "2026-12-27T10:44:00+09:00", "snippet": "호르무즈 해협을 지나는 액화천연가스(LNG) 운송량은 전쟁 전의 절반까지 회복됐고, 중동산 원유 수송량은 우회로를 포함해 전쟁 전 수준으로 돌아왔다. 지난 22일 이란 반다르아바스 해변 인근 호르무즈 해협에...", "query": "호르무즈", "via": "naver", "category": "energy", "score": 8, "title_ko": "호르무즈 LNG길 다시 열린다…운송량 전쟁 전 절반 회복", "summary": ["호르무즈 해협 LNG 운송량이 전쟁 전의 절반까지 회복됐고, 중동산 원유 수송량은 우회로 포함 전쟁 전 수준으로 복귀함", "카타르 공급 회복이 현물 가격 안정에 도움이 될 수 있다는 일본가스협회 회장 발언이 있었음", "LNG·유가 안정 요인이나, 교전 재개 위협이 남아 있어 에너지 가격 변동성 점검 필요"], "tg_line": "호르무즈 LNG 운송 전쟁 전 절반 회복", "tag": "LNG/유가", "basis": "snippet"}, {"title": "\"밴스, 이란에 대화 제안...이란, 아직 응답 안 해\"", "url": "https://www.ytn.co.kr/_ln/0104_202612280621215242", "source": "YTN", "lang": "ko", "published": "2026-12-28T06:21:00+09:00", "snippet": "세계 원유 공급의 핵심 통로인 호르무즈 해협에 교전 재개 위협이 감도는 가운데 스콧 베센트 미 재무장관도... 또 그렇게 되기 전까지는 호르무즈 해협에 대한 제한을 풀지도, 미국과의 협상을 재개하지도 않을 것이라고...", "query": "호르무즈", "via": "naver", "category": "energy", "score": 7, "title_ko": "밴스, 이란에 대화 제안…이란 아직 응답 안 해", "summary": ["호르무즈 해협에 교전 재개 위협이 감도는 가운데 미국이 이란에 대화를 제안했으나 이란은 아직 응답하지 않음", "이란은 그 전까지 호르무즈 제한을 풀지도, 미국과의 협상을 재개하지도 않겠다는 입장임", "협상 여부에 따라 유가·LNG 가격 변동성이 커질 수 있음"], "tg_line": "미·이란 대화 제안, 이란 무응답…유가 변수", "tag": "지정학/유가", "basis": "snippet"}, {"title": "지방 기업 전기 료 깎을 재원 '흔들'···가정용에 불똥 튀나", "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2508782", "source": "이뉴스투데이", "lang": "ko", "published": "2026-12-27T15:00:00+09:00", "snippet": "가정용 전기요금 인상 압력이 한층 커질 수 있다는 우려가 나온다. 27일 업계에 따르면 한국전력 의 부채가 200조원대에 달하는 상황에서 LMP 도입마저 무산될 경우 비수도권 기업의 전기 료 할인에 따른 한전의 매출 감소분을...", "query": "한국전력 전기요금", "via": "naver", "category": "energy", "score": 7, "title_ko": "지방 기업 전기료 깎을 재원 '흔들'…가정용에 불똥 튀나", "summary": ["한전 부채가 200조원대인 상황에서 LMP(지역별 요금제) 도입이 무산될 경우 비수도권 기업 전기료 할인에 따른 매출 감소분 보전이 문제가 될 수 있음", "가정용 전기요금 인상 압력이 한층 커질 수 있다는 우려가 제기됨", "한전 재무 부담과 요금 정책 방향에 주목할 필요가 있음"], "tg_line": "LMP 무산 시 한전 부담·가정용 인상 압력", "tag": "한전/전기요금", "basis": "snippet"}, {"title": "정유 사 '손실 3분의 2' 떠안고 해 넘긴다", "url": "https://news.mtn.co.kr/article/2026122523490053337", "source": "MTN", "lang": "ko", "published": "2026-12-26T06:02:00+09:00", "snippet": "정유 사들은 국제유가가 높던 9~10월 원유를 비싸게 들여왔지만 이후 국제 제품 가격이 내리면서 정제마진 이 약해지고 있다.정부가 이달 중순 휘발유 수출 한도를 전년 같은 달 대비 100%에서 110%로, 경유는 110%에서 120...", "query": "정제마진 정유", "via": "naver", "category": "energy", "score": 7, "title_ko": "정유사 '손실 3분의 2' 떠안고 해 넘긴다", "summary": ["정유사들은 국제유가가 높던 9~10월 원유를 비싸게 들여왔으나 이후 제품 가격이 내리며 정제마진이 약해지고 있음", "정부가 이달 중순 휘발유 수출 한도를 100%에서 110%로, 경유는 110%에서 120%로 상향함", "재고 관련 손실과 정제마진 약세로 정유업종 단기 실적 부담 점검 필요"], "tg_line": "정제마진 약화…정유사 손실 이월", "tag": "정유", "basis": "snippet"}, {"title": "日, 2019년 이후 끊긴 LNG 운반선 건조 재가동… 민관 합동 6,000억 엔 투...", "url": "https://www.g-enews.com/view.php?ud=2026122723051036140c8c1c064d_1", "source": "글로벌이코노믹", "lang": "ko", "published": "2026-12-28T06:26:00+09:00", "snippet": "선박과의 가격 격차를 줄이기 위한 정부 보조금도 포함됐다. 참여 기업들은 이러한 전폭적인 정책 지원을 발판 삼아 당장 2027 회계연도에 총 4척의 LNG 운반선 수주 계약을 체결하는 것을 목표로 삼고 있다. 일본 정부가...", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 6, "title_ko": "日, 2019년 이후 끊긴 LNG 운반선 건조 재가동…민관 6,000억 엔 투입", "summary": ["선박 가격 격차를 줄이기 위한 정부 보조금이 포함됨", "2027회계연도에 LNG 운반선 4척 수주 계약 체결을 목표로 함"], "tg_line": "日 6000억엔 투입 LNG선 건조 부활", "tag": "LNG선", "basis": "snippet"}, {"title": "재생에너지에 힘준 한 해, 성과있지만 과제도 산적", "url": "https://www.sidae.com/article/2026122415062728751", "source": "sidae.com", "lang": "ko", "published": "2026-12-28T05:45:00+09:00", "snippet": "정부가 2040년까지 석탄발전소 60기의 상업운전을 모두 종료한다는 목표를 세웠지만 재생에너지가 충분히 보급되지 않은 상황에서 중동 전쟁에 따른 LNG 가격 상승과 원전 가동 차질이 겹치면서 석탄 의존도가 높아졌다....", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 6, "title_ko": "재생에너지에 힘준 한 해, 성과 있지만 과제 산적", "summary": ["정부가 2040년까지 석탄발전소 60기 상업운전을 종료할 목표를 세움", "재생에너지 보급이 충분치 않은 상황에서 중동 전쟁에 따른 LNG 가격 상승과 원전 가동 차질이 겹쳐 석탄 의존도가 높아짐", "에너지 전환 정책 속도와 발전 믹스 부담이 쟁점임"], "tg_line": "LNG 가격↑·원전 차질에 석탄 의존 확대", "tag": "전력/정책", "basis": "snippet"}, {"title": "[아듀 2026] 정유 업계, 호황에도 쓴웃음… 석화는 구조조정에도 불안", "url": "https://it.chosun.com/news/articleView.html?idxno=3000000004190", "source": "조선일보", "lang": "ko", "published": "2026-12-26T08:00:00+09:00", "snippet": "3줄 요약 ㆍ 정유 4사, 3분기 누적 영업익 총합 지난해 연간 대비 11배 ㆍ 정유 업계 국제유가· 정제마진 하락 가능성에 피크아웃 우려 ㆍ석유화학업계 구조조정 본격화했지만 내년 공급 과잉 지속 정유 ·석유화학업계가...", "query": "정제마진 정유", "via": "naver", "category": "energy", "score": 6, "title_ko": "정유 업계 호황에도 쓴웃음…석화는 구조조정에도 불안", "summary": ["정유 4사의 3분기 누적 영업이익 합계가 지난해 연간 대비 11배에 달함", "국제유가·정제마진 하락 가능성에 피크아웃 우려가 제기됨", "석유화학은 구조조정이 본격화됐으나 내년에도 공급과잉이 지속될 전망임"], "tg_line": "정유 피크아웃 우려, 석화 공급과잉 지속", "tag": "정유/석화", "basis": "snippet"}, {"title": "[더벨][종합상사 투자 점검] 포스코인터, 이익 절반 에너지 사업에서…...", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612230824385480104915", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "snippet": "올해 10월에는 미국 셰니에르와 맺은 연 40만톤 규모 LNG 장기 도입계약의 첫 선적이 시작됐다. 철강 그룹이라는 대형 수요처를 낀 도입·저장·발전 사업이 버텨주니 포스코인터내셔널은 자산의 가격 변동을...", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 5, "title_ko": "포스코인터, 이익 절반 에너지 사업에서", "summary": ["올해 10월 미국 셰니에르와 맺은 연 40만톤 LNG 장기 도입계약의 첫 선적이 시작됨", "철강 그룹 수요처를 낀 도입·저장·발전 사업이 자산 가격 변동 부담을 줄여줌"], "tg_line": "포스코인터 이익 절반이 에너지 부문", "tag": "종합상사", "basis": "snippet"}]}, {"id": "governance", "icon": "🏢", "label": "지배구조·지주회사", "brief": "주주환원·자사주 소각 제도 변화 속 SK이노 합병·현대모비스 소각 주목", "picks": [{"title": "[더벨]SKIET 합병 주총 통과…마지막 허들은 반대주주 청구", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612231332443080101740", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "snippet": "SK 이노베이션의 SK 아이이테크놀로지(SKIET) 흡수합병안이 SKIET 주주총회를 통과했다. 계획을 발표한 지... 앞서 이마트의 신세계푸드 완전자회사화, 동양생명과 우리금융 지주 의 주식교환에서도 같은 방식이...", "query": "SK㈜ 지주", "via": "naver", "category": "governance", "score": 7, "title_ko": "SK이노베이션·SKIET 합병안 SKIET 주총 통과, 반대주주 청구가 마지막 관문", "summary": ["SK이노베이션의 SK아이이테크놀로지(SKIET) 흡수합병안이 SKIET 주주총회를 통과함", "앞서 이마트의 신세계푸드 완전자회사화, 동양생명과 우리금융지주의 주식교환에서도 같은 방식이 활용됐음", "마지막 허들은 반대주주의 주식매수청구 규모로, 합병 완료 여부의 변수임"], "tg_line": "SKIET 합병 주총 통과, 반대주주 청구가 변수", "tag": "M&A·지배구조", "basis": "snippet"}, {"title": "1.6조 부담도 감수한 현대모비스…백철승號 체질 개선 '셈법'", "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=897804", "source": "hansbiz.co.kr", "lang": "ko", "published": "2026-12-28T06:10:00+09:00", "snippet": "금융투자업계 관계자는 \" 자사주 소각 규모와 시점이 단기 주가 상승의 촉매가 될 것\"이라며 \"비주력 사업 매각 이후 전동화, 로보틱스 등의 자원 재배분이 얼마나 빠르게 이뤄져 실질적인 성과로 이어질지가 관건...", "query": "자사주 소각", "via": "naver", "category": "governance", "score": 7, "title_ko": "현대모비스, 1.6조 부담 감수하고 체질 개선 추진", "summary": ["현대모비스가 자사주 소각을 추진하며 백철승 체제의 체질 개선에 나섬(약 1.6조 원 부담 언급)", "업계에서는 자사주 소각 규모와 시점이 단기 주가 상승의 촉매가 될 것이라고 봄", "비주력 사업 매각 이후 전동화·로보틱스로의 자원 재배분이 얼마나 빠르게 성과로 이어질지가 관건임"], "tg_line": "모비스 자사주 소각, 단기 주가 촉매 기대", "tag": "자사주 소각", "basis": "snippet"}, {"title": "107번 울린 경보…증시 브레이크 손본다", "url": "https://www.todayeconomic.com/news/article.html?no=33448", "source": "todayeconomic.com", "lang": "ko", "published": "2026-12-27T16:06:00+09:00", "snippet": "정부는 배당소득 분리과세 확대와 장기투자 소득공제 강화 등을 검토하고 신규 자사주 매입· 소각 을 주주환원 실적으로 인정하는 방안을 마련할 예정이다. 공개적인 인수·합병(M&A) 제안에 대해 대상 기업 이사회가...", "query": "자사주 소각", "via": "naver", "category": "governance", "score": 7, "title_ko": "정부, 증시 체질개선 방안 검토: 배당 분리과세 확대·자사주 소각 실적 인정", "summary": ["정부는 배당소득 분리과세 확대와 장기투자 소득공제 강화 등을 검토함", "신규 자사주 매입·소각을 주주환원 실적으로 인정하는 방안을 마련할 예정임", "공개 M&A 제안에 대한 대상 기업 이사회 대응 관련 제도도 논의되는 것으로 보임"], "tg_line": "배당 분리과세 확대·자사주 소각 인정 추진", "tag": "정책·규제", "basis": "snippet"}, {"title": "주주환원· 개정 상법 영향에 증권사 자사주 소각 잰걸음", "url": "https://www.edaily.co.kr/News/Read?newsId=01558006645682784&mediaCodeNo=257", "source": "이데일리", "lang": "ko", "published": "2026-12-27T13:44:00+09:00", "snippet": "이처럼 증권사들이 자사주 처리에 속도를 내는 배경은 올해 3월 시행된 개정 상법 때문이다. 개정 상법 은 신규 취득한 자사주를 원칙적으로 1년 이내에 소각하도록 규정했다. 법 시행 전 직접 취득한 기존...", "query": "상법 개정", "via": "naver", "category": "governance", "score": 6, "title_ko": "주주환원·개정 상법 영향에 증권사 자사주 소각 속도", "summary": ["증권사들이 자사주 처리에 속도를 내는 배경은 올해 3월 시행된 개정 상법임", "개정 상법은 신규 취득 자사주를 원칙적으로 1년 이내 소각하도록 규정함", "기존 자사주는 유예기간이 있어 소각 흐름이 이어질 전망임"], "tg_line": "개정 상법에 증권사 자사주 소각 가속", "tag": "자사주 소각", "basis": "snippet"}, {"title": "한화 그룹, 계열사 잇단 수사에 공정위 조사까지", "url": "http://www.newsbrite.net/news/articleView.html?idxno=202316", "source": "newsbrite.net", "lang": "ko", "published": "2026-12-27T08:56:00+09:00", "snippet": "특히 한화 에너지와 그룹 지주 사 격인 한화 간의 합병 과정, 그리고 그 과정에서 발생한 계열사 간 일감 몰아주기 논란은 검찰 수사의 핵심 고리가 되고 있다. 사정당국은 한화 그룹이 총수 일가의 지배력을 강화하기 위해...", "query": "한화 지주", "via": "naver", "category": "governance", "score": 6, "title_ko": "한화그룹, 계열사 잇단 수사에 공정위 조사까지", "summary": ["한화에너지와 그룹 지주사 격인 한화 간 합병 과정이 검찰 수사의 핵심 고리로 꼽힘", "합병 과정의 계열사 간 일감 몰아주기 논란이 불거짐", "사정당국은 총수 일가 지배력 강화 여부를 들여다보고 있어 지배구조 리스크로 작용할 전망임"], "tg_line": "한화에너지-한화 합병 수사·공정위 조사 리스크", "tag": "지배구조 리스크", "basis": "snippet"}, {"title": "한화 證 \"자사주 매입 \\한도 풀어도 신규공시 제자리…내년초 소각 주목...", "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451337", "source": "연합인포맥스", "lang": "ko", "published": "2026-12-26T08:02:00+09:00", "snippet": "한화 투자증권이 지난달 20일 기준 자사주 매입 잔액을 추산해 추린 15개사 가운데 13개사는 이미 소각 계획을 공시했고, 신한 지주 와 하나금융 지주 , 크래프톤, 메리츠금융 지주 등 10개사는 내년 1분기 중 매입을 마칠...", "query": "한화 지주", "via": "naver", "category": "governance", "score": 6, "title_ko": "한화증권 “자사주 매입 한도 풀어도 신규공시 제자리…내년 초 소각 주목”", "summary": ["자사주 매입 잔액 기준 15개사 중 13개사는 이미 소각 계획을 공시함", "신한지주·하나금융지주·크래프톤·메리츠금융지주 등 10개사는 내년 1분기 중 매입을 마칠 예정임", "내년 초 소각 공시가 주목 포인트임"], "tg_line": "내년 1분기 금융지주 등 자사주 소각 주목", "tag": "자사주 소각", "basis": "snippet"}, {"title": "[단독] 금감원이 반려한 HLB 합병보고서, 곳곳 오류·불일치", "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=81976", "source": "hitnews.co.kr", "lang": "ko", "published": "2026-12-28T06:12:00+09:00", "snippet": "HLB가 제출한 증권신고서에는 상법 개정 에 따른 법무부 가이드라인에 맞춰 특별위원회를 가동하고 제약·바이오 업종의 공시 모범사례를 반영하는 등 합병 절차와 공시의 합리성을 확보하려는 흔적이 담겼다. 그러나...", "query": "상법 개정", "via": "naver", "category": "governance", "score": 5, "title_ko": "금감원이 반려한 HLB 합병보고서, 곳곳 오류·불일치", "summary": ["금감원이 반려한 HLB 합병 관련 보고서에 오류와 불일치가 있다는 단독 보도임", "HLB는 상법 개정에 따른 법무부 가이드라인에 맞춰 특별위원회를 가동하는 등 합리성 확보 노력을 증권신고서에 담았음"], "tg_line": "HLB 합병보고서 금감원 반려, 오류 지적", "tag": "M&A", "basis": "snippet"}, {"title": "DB손보 계열분리설 재점화에도… 지분 정리부터 쉽지 않다", "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261228010010674", "source": "asiatoday.co.kr", "lang": "ko", "published": "2026-12-27T17:22:00+09:00", "snippet": "이종우 남서울대 교수는 \"경영권 분쟁이라기보다는 경영 주도권을 두고 경쟁하는 모습\"이라고 분석했다.서지용 상명대 교수는 \"지분율 변화만으로 경영권 승계 방향을 단정하기는 어렵지만 향후 지배구조 개편 ...", "query": "지배구조 개편", "via": "naver", "category": "governance", "score": 5, "title_ko": "DB손보 계열분리설 재점화에도 지분 정리부터 쉽지 않아", "summary": ["DB손보 계열분리설이 재점화됐으나 지분 정리부터 쉽지 않다는 분석임", "전문가는 경영권 분쟁이라기보다 경영 주도권 경쟁으로 봄", "지분율 변화만으로 승계 방향을 단정하기 어려우며 향후 지배구조 개편 방향이 변수임"], "tg_line": "DB손보 계열분리설, 지분 정리가 난관", "tag": "지배구조", "basis": "snippet"}]}], "source_note": "네이버: 성공 40회 / 실패 0회"};
-const ARCHIVE = ["2026-12-28", "2026-12-27", "2026-12-26", "2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06"];
-const ACC = {"logistics": "#0f7b83", "energy": "#c2631a", "governance": "#4c4fc4"};
+// 두 화면(오늘 기사, 이슈별 보기)이 함께 쓰는 동작: 검색, 날짜, 테마, 인쇄
+let q = '';
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const url = u => /^https?:/i.test(u || '') ? esc(u) : '#';
+const T = a => a.title_ko || a.title;
+const link = a => `<a href="${url(a.url)}" target="_blank" rel="noopener">${esc(T(a))}</a>`;
+const go = a => `<a class="go" href="${url(a.url)}" target="_blank" rel="noopener">원문 보기</a>`;
+const orig = a => a.lang === 'en' && T(a) !== a.title ? `<p class="m">${esc(a.title)}</p>` : '';
+const when = a => a.published ? `${+a.published.slice(5, 7)}/${+a.published.slice(8, 10)} ${a.published.slice(11, 16)}` : '';
+const meta = (a, more = '') => `<p class="m">${a.score >= 8 ? '<i>중요</i> ' : ''}${more}<b>${esc(a.source)}</b> ${when(a)}${a.basis === 'title' && a.summary?.length ? ', 제목만 보고 요약' : ''}</p>`;
+// 요약이 세 줄일 때만 마지막 줄이 시사점. 두 줄이면 이름을 붙이지 않음. 요약이 없으면 기사 소개글.
+const sum = a => { const s = a.summary || []; return `<div class="s">${s.length ? s.map((x, i) => i === 2 ? `<p class="k"><em>시사점</em>${esc(x)}</p>` : `<p>${esc(x)}</p>`).join('') : a.snippet ? `<p>${esc(a.snippet)}</p>` : ''}</div>`; };
+const last = a => esc((a.summary || []).at(-1) || '');
+const chev = '<svg class="ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>';
+const pref = v => { try { return v ? localStorage.setItem('nc-theme', v) : localStorage.getItem('nc-theme'); } catch { return null; } };
+function start({ at, dates, now, search = '기사 검색', draw }) {
+  const root = document.documentElement, app = $('#app');
+  $('#at').textContent = at;
+  if (dates && dates.length < 2) $('#sw').remove();      // 파일 하나만 따로 보낼 때는 다른 화면 단추를 뺌
+  $('.tools').innerHTML = `<input id="q" type="search" placeholder="${search}" aria-label="${search}">${dates ? `<select id="day" aria-label="지난 클리핑">${dates.map(d => `<option value="${d}" ${d === now ? 'selected' : ''}>${+d.slice(5, 7)}/${+d.slice(8)}</option>`).join('')}</select>` : ''}<button id="theme"></button>${dates ? '<button id="print">인쇄</button>' : ''}`;
+  const theme = t => { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '밝게' : '어둡게'; };
+  theme(pref() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('#theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; theme(t); pref(t); };
+  if (dates) { $('#day').onchange = e => { location.href = e.target.value + '.html'; }; $('#print').onclick = () => print(); }
+  const redraw = () => { app.innerHTML = draw(); };
+  $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); redraw(); };
+  redraw();
+  return redraw;
+}
 
-/* theme (저장 실패해도 동작) */
-const getPref = () => { try { return localStorage.getItem("nc-theme"); } catch { return null; } };
-const setPref = v => { try { localStorage.setItem("nc-theme", v); } catch {} };
-const applyTheme = t => document.documentElement.setAttribute("data-theme", t);
-applyTheme(getPref() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-$("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; applyTheme(t); setPref(t); };
-
-/* header */
-$("#kicker").textContent = `${D.date_label} · ${D.generated_at.slice(11,16)} KST 발행`;
-const total = D.categories.reduce((s,c)=>s+c.picks.length,0);
-const modeTxt = {claude:"Claude 선정·요약", keyword:"키워드 선정 (요약 없음)", none:"-"}[D.mode] || D.mode;
-$("#strip").innerHTML =
-  `<span>수집 <b>${D.collected}</b>건</span><span>선정 <b>${total}</b>건</span>` +
-  `<span>대상 기간 <b>${D.lookback_hours}h</b></span><span class="mode ${D.mode}">${modeTxt}</span>` +
-  (D.source_note ? `<span>${esc(D.source_note)}</span>` : "");
-
-/* archive */
-const sel = $("#arch");
-ARCHIVE.forEach(d => { const o = document.createElement("option"); o.value = d; o.textContent = "📅 " + d; if (d === D.date) o.selected = true; sel.appendChild(o); });
-sel.onchange = () => { location.href = sel.value + ".html"; };
-
-/* briefs */
-$("#briefs").innerHTML = D.categories.map(c => `
-  <div class="brief" style="--acc:${ACC[c.id]}" onclick="document.getElementById('col-${c.id}').scrollIntoView({behavior:'smooth'})">
-    <div class="lab">${c.icon} ${esc(c.label)}</div>
-    <div class="txt">${esc(c.brief || (c.picks[0] ? (c.picks[0].title_ko || c.picks[0].title) : "오늘 선정 기사 없음"))}</div>
-    ${c.brief && c.picks[0] ? `<div class="top">TOP · ${esc(c.picks[0].title_ko || c.picks[0].title)}</div>` : ""}
-  </div>`).join("");
-
-/* cards */
-const LBL = ["사실","배경","시사점"];
-const stars = s => { const k = Math.round(s/2); return "★".repeat(k) + `<i>${"★".repeat(5-k)}</i>`; };
-const ago = iso => { if(!iso) return ""; const h = (Date.now()-new Date(iso))/36e5;
-  return h < 1 ? `${Math.max(1,Math.round(h*60))}분 전` : h < 24 ? `${Math.round(h)}시간 전` : iso.slice(5,10).replace("-","/"); };
-
-$("#cols").innerHTML = D.categories.map(c => `
-  <div class="col" id="col-${c.id}" style="--acc:${ACC[c.id]}">
-    <h2>${c.icon} ${esc(c.label)}<span class="n">TOP ${c.picks.length}</span></h2>
-    ${c.picks.length ? c.picks.map((a,i) => {
-      const t = a.title_ko || a.title;
-      const sum = (a.summary||[]).map((s,j)=>`<li><span>${LBL[j]||""}</span>${esc(s)}</li>`).join("");
-      return `<article class="card ${i===0?"lead":""}" data-text="${esc((t+" "+a.title+" "+(a.summary||[]).join(" ")+" "+a.source).toLowerCase())}">
-        <div class="row1"><span class="rank">${i+1}</span>
-          <span class="score ${a.score>=8?"hi":""}">${a.score}/10</span><span class="stars">${stars(a.score)}</span>
-          ${a.tag?`<span class="tag">#${esc(a.tag)}</span>`:""}</div>
-        <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(t)}</a></h3>
-        ${a.lang==="en" && t!==a.title ? `<div class="orig">${esc(a.title)}</div>` : ""}
-        ${sum ? `<ul class="sum">${sum}</ul>` : (a.snippet ? `<p class="lead-txt">${esc(a.snippet)}</p>` : "")}
-        <div class="foot"><span class="src">${esc(a.source)}</span><span>${ago(a.published)}</span>${a.basis==="title" && sum ? `<span class="basis" title="기사 요약문을 확보하지 못해 제목만 보고 요약함 — 원문 확인 권장">제목 기반</span>` : ""}
-          <a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>
-      </article>`;
-    }).join("") : `<div class="empty">오늘 선정된 기사 없음</div>`}
-  </div>`).join("");
-
-/* search */
-$("#q").oninput = e => {
-  const q = e.target.value.trim().toLowerCase(); let shown = 0;
-  document.querySelectorAll(".card").forEach(el => { const ok = !q || el.dataset.text.includes(q); el.style.display = ok ? "" : "none"; if (ok) shown++; });
-  $("#nores").style.display = shown ? "none" : "block";
-};
+</script>
+<script>
+const D = {"date": "2026-12-28", "date_label": "12/28(월)", "generated_at": "2026-12-28T07:07:46.957410+09:00", "lookback_hours": 72, "collected": 1620, "mode": "claude", "categories": [{"id": "logistics", "icon": "🚢", "label": "물류·항공·해운", "brief": "대한항공-아시아나 통합 후 효과·비용·혼선 부각, 유가·운임 변수", "picks": [{"title": "하역에 23시간… 대한항공 ‘화물대란’[‘메가’ 대한항공 승객은 없다...", "url": "https://www.seoul.co.kr/news/plan/no-passengers-KoreanAir/2026/12/28/20261228001006?wlog_tag3=naver", "source": "서울신문", "lang": "ko", "published": "2026-12-28T05:01:00+09:00", "query": "대한항공", "via": "naver", "category": "logistics", "score": 7, "title_ko": "하역에 23시간…대한항공 ‘화물대란’", "summary": ["통합 후 화물량은 크게 늘었으나 지상조업 인력·장비·전산 시스템 등 운영 인프라가 기존 대한항공 체제에 머물러 병목이 발생함", "기내 하부 화물칸을 늘린 아시아나 물량이 대한항공 터미널로 몰리고 지상조업 법인이 분리 운영되며 2시간 걸리던 작업이 하루를 넘김", "부품 조달 지연, 식품 등 변질 문제가 나타났고 대한항공은 뒷북 사과했다는 지적임"], "tg_line": "통합 후 화물 하역 지연, 인프라 병목 리스크", "tag": "항공/화물", "basis": "snippet"}, {"title": "[P.O.W.E.R 리포트] ③ W - 이익 갉아먹은 전쟁(War)", "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612271107383100863", "source": "dnews.co.kr", "lang": "ko", "published": "2026-12-28T06:22:00+09:00", "query": "컨테이너 SCFI", "via": "naver", "category": "logistics", "score": 6, "title_ko": "이익 갉아먹은 전쟁…SCFI 급등", "summary": ["SCFI가 전쟁 직전 1331포인트에서 3월 1826포인트를 거쳐 7월 3184포인트까지 급등함", "이는 2024년 홍해 사태 당시의 85% 수준이며 세계 해운 운임이 2배 넘게 뛴 셈임", "운임 급등이 해운·물류 업종 비용·수익 구조에 미친 영향 점검 필요함"], "tg_line": "SCFI 7월 3184p, 전쟁發 운임 2배 급등", "tag": "해운/운임", "basis": "snippet"}, {"title": "[더벨][기로에 선 에어프레미아] 항공 사 운영자금 한시가 급한데…매각...", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612231516233800108528", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "query": "대한항공", "via": "naver", "category": "logistics", "score": 5, "title_ko": "기로에 선 에어프레미아…운영자금 급한데 매각 난항", "summary": ["대한항공·아시아나 통합을 계기로 국내 항공업계 경쟁 구도가 재편되는 시기임", "LCC들은 기단·노선 확대로 규모의 경제 확보에 주력 중이며 에어프레미아도 운영자금이 시급한 상황임"], "tg_line": "에어프레미아 운영자금 시급, 매각 변수", "tag": "항공/LCC", "basis": "snippet"}, {"title": "\"지금 사면 10% 할인\"… 항공 권, 연말보다 새해가 쌀까", "url": "https://news.mtn.co.kr/article/2026122409561794459", "source": "MTN", "lang": "ko", "published": "2026-12-28T06:02:00+09:00", "query": "대한항공", "via": "naver", "category": "logistics", "score": 5, "title_ko": "항공권 새해가 더 싸다…1월 유류할증료 인하", "summary": ["내년 1월 대한항공 국제선 유류할증료는 이달보다 편도 기준 최소 1만6200원~최대 12만900원 내려감", "유류할증료는 국제유가 변동에 따른 연료비 부담을 운임에 반영하는 것임", "유가 안정은 항공사 비용 부담 완화 및 여객 수요에 긍정적 요인임"], "tg_line": "1월 유류할증료 최대 12만900원 인하", "tag": "항공/유가", "basis": "snippet"}]}, {"id": "energy", "icon": "⚡", "label": "에너지", "brief": "호르무즈 LNG 수송 회복·정제마진 둔화 우려, 전기요금 불확실성 부각", "picks": [{"title": "호르무즈 LNG길 다시 열린다…운송량 전쟁 전 절반까지 회복", "url": "https://www.edaily.co.kr/News/Read?newsId=01348086645682784&mediaCodeNo=257", "source": "이데일리", "lang": "ko", "published": "2026-12-27T10:44:00+09:00", "query": "호르무즈", "via": "naver", "category": "energy", "score": 8, "title_ko": "호르무즈 LNG길 다시 열린다…운송량 전쟁 전 절반 회복", "summary": ["호르무즈 해협 LNG 운송량이 전쟁 전의 절반까지 회복됐고, 중동산 원유 수송량은 우회로 포함 전쟁 전 수준으로 복귀함", "카타르 공급 회복이 현물 가격 안정에 도움이 될 수 있다는 일본가스협회 회장 발언이 있었음", "LNG·유가 안정 요인이나, 교전 재개 위협이 남아 있어 에너지 가격 변동성 점검 필요"], "tg_line": "호르무즈 LNG 운송 전쟁 전 절반 회복", "tag": "LNG/유가", "basis": "snippet"}, {"title": "\"밴스, 이란에 대화 제안...이란, 아직 응답 안 해\"", "url": "https://www.ytn.co.kr/_ln/0104_202612280621215242", "source": "YTN", "lang": "ko", "published": "2026-12-28T06:21:00+09:00", "query": "호르무즈", "via": "naver", "category": "energy", "score": 7, "title_ko": "밴스, 이란에 대화 제안…이란 아직 응답 안 해", "summary": ["호르무즈 해협에 교전 재개 위협이 감도는 가운데 미국이 이란에 대화를 제안했으나 이란은 아직 응답하지 않음", "이란은 그 전까지 호르무즈 제한을 풀지도, 미국과의 협상을 재개하지도 않겠다는 입장임", "협상 여부에 따라 유가·LNG 가격 변동성이 커질 수 있음"], "tg_line": "미·이란 대화 제안, 이란 무응답…유가 변수", "tag": "지정학/유가", "basis": "snippet"}, {"title": "지방 기업 전기 료 깎을 재원 '흔들'···가정용에 불똥 튀나", "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2508782", "source": "이뉴스투데이", "lang": "ko", "published": "2026-12-27T15:00:00+09:00", "query": "한국전력 전기요금", "via": "naver", "category": "energy", "score": 7, "title_ko": "지방 기업 전기료 깎을 재원 '흔들'…가정용에 불똥 튀나", "summary": ["한전 부채가 200조원대인 상황에서 LMP(지역별 요금제) 도입이 무산될 경우 비수도권 기업 전기료 할인에 따른 매출 감소분 보전이 문제가 될 수 있음", "가정용 전기요금 인상 압력이 한층 커질 수 있다는 우려가 제기됨", "한전 재무 부담과 요금 정책 방향에 주목할 필요가 있음"], "tg_line": "LMP 무산 시 한전 부담·가정용 인상 압력", "tag": "한전/전기요금", "basis": "snippet"}, {"title": "정유 사 '손실 3분의 2' 떠안고 해 넘긴다", "url": "https://news.mtn.co.kr/article/2026122523490053337", "source": "MTN", "lang": "ko", "published": "2026-12-26T06:02:00+09:00", "query": "정제마진 정유", "via": "naver", "category": "energy", "score": 7, "title_ko": "정유사 '손실 3분의 2' 떠안고 해 넘긴다", "summary": ["정유사들은 국제유가가 높던 9~10월 원유를 비싸게 들여왔으나 이후 제품 가격이 내리며 정제마진이 약해지고 있음", "정부가 이달 중순 휘발유 수출 한도를 100%에서 110%로, 경유는 110%에서 120%로 상향함", "재고 관련 손실과 정제마진 약세로 정유업종 단기 실적 부담 점검 필요"], "tg_line": "정제마진 약화…정유사 손실 이월", "tag": "정유", "basis": "snippet"}, {"title": "日, 2019년 이후 끊긴 LNG 운반선 건조 재가동… 민관 합동 6,000억 엔 투...", "url": "https://www.g-enews.com/view.php?ud=2026122723051036140c8c1c064d_1", "source": "글로벌이코노믹", "lang": "ko", "published": "2026-12-28T06:26:00+09:00", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 6, "title_ko": "日, 2019년 이후 끊긴 LNG 운반선 건조 재가동…민관 6,000억 엔 투입", "summary": ["선박 가격 격차를 줄이기 위한 정부 보조금이 포함됨", "2027회계연도에 LNG 운반선 4척 수주 계약 체결을 목표로 함"], "tg_line": "日 6000억엔 투입 LNG선 건조 부활", "tag": "LNG선", "basis": "snippet"}, {"title": "재생에너지에 힘준 한 해, 성과있지만 과제도 산적", "url": "https://www.sidae.com/article/2026122415062728751", "source": "sidae.com", "lang": "ko", "published": "2026-12-28T05:45:00+09:00", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 6, "title_ko": "재생에너지에 힘준 한 해, 성과 있지만 과제 산적", "summary": ["정부가 2040년까지 석탄발전소 60기 상업운전을 종료할 목표를 세움", "재생에너지 보급이 충분치 않은 상황에서 중동 전쟁에 따른 LNG 가격 상승과 원전 가동 차질이 겹쳐 석탄 의존도가 높아짐", "에너지 전환 정책 속도와 발전 믹스 부담이 쟁점임"], "tg_line": "LNG 가격↑·원전 차질에 석탄 의존 확대", "tag": "전력/정책", "basis": "snippet"}, {"title": "[아듀 2026] 정유 업계, 호황에도 쓴웃음… 석화는 구조조정에도 불안", "url": "https://it.chosun.com/news/articleView.html?idxno=3000000004190", "source": "조선일보", "lang": "ko", "published": "2026-12-26T08:00:00+09:00", "query": "정제마진 정유", "via": "naver", "category": "energy", "score": 6, "title_ko": "정유 업계 호황에도 쓴웃음…석화는 구조조정에도 불안", "summary": ["정유 4사의 3분기 누적 영업이익 합계가 지난해 연간 대비 11배에 달함", "국제유가·정제마진 하락 가능성에 피크아웃 우려가 제기됨", "석유화학은 구조조정이 본격화됐으나 내년에도 공급과잉이 지속될 전망임"], "tg_line": "정유 피크아웃 우려, 석화 공급과잉 지속", "tag": "정유/석화", "basis": "snippet"}, {"title": "[더벨][종합상사 투자 점검] 포스코인터, 이익 절반 에너지 사업에서…...", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612230824385480104915", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "query": "LNG 가격", "via": "naver", "category": "energy", "score": 5, "title_ko": "포스코인터, 이익 절반 에너지 사업에서", "summary": ["올해 10월 미국 셰니에르와 맺은 연 40만톤 LNG 장기 도입계약의 첫 선적이 시작됨", "철강 그룹 수요처를 낀 도입·저장·발전 사업이 자산 가격 변동 부담을 줄여줌"], "tg_line": "포스코인터 이익 절반이 에너지 부문", "tag": "종합상사", "basis": "snippet"}]}, {"id": "governance", "icon": "🏢", "label": "지배구조·지주회사", "brief": "주주환원·자사주 소각 제도 변화 속 SK이노 합병·현대모비스 소각 주목", "picks": [{"title": "[더벨]SKIET 합병 주총 통과…마지막 허들은 반대주주 청구", "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612231332443080101740", "source": "더벨", "lang": "ko", "published": "2026-12-28T07:02:00+09:00", "query": "SK㈜ 지주", "via": "naver", "category": "governance", "score": 7, "title_ko": "SK이노베이션·SKIET 합병안 SKIET 주총 통과, 반대주주 청구가 마지막 관문", "summary": ["SK이노베이션의 SK아이이테크놀로지(SKIET) 흡수합병안이 SKIET 주주총회를 통과함", "앞서 이마트의 신세계푸드 완전자회사화, 동양생명과 우리금융지주의 주식교환에서도 같은 방식이 활용됐음", "마지막 허들은 반대주주의 주식매수청구 규모로, 합병 완료 여부의 변수임"], "tg_line": "SKIET 합병 주총 통과, 반대주주 청구가 변수", "tag": "M&A·지배구조", "basis": "snippet"}, {"title": "1.6조 부담도 감수한 현대모비스…백철승號 체질 개선 '셈법'", "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=897804", "source": "hansbiz.co.kr", "lang": "ko", "published": "2026-12-28T06:10:00+09:00", "query": "자사주 소각", "via": "naver", "category": "governance", "score": 7, "title_ko": "현대모비스, 1.6조 부담 감수하고 체질 개선 추진", "summary": ["현대모비스가 자사주 소각을 추진하며 백철승 체제의 체질 개선에 나섬(약 1.6조 원 부담 언급)", "업계에서는 자사주 소각 규모와 시점이 단기 주가 상승의 촉매가 될 것이라고 봄", "비주력 사업 매각 이후 전동화·로보틱스로의 자원 재배분이 얼마나 빠르게 성과로 이어질지가 관건임"], "tg_line": "모비스 자사주 소각, 단기 주가 촉매 기대", "tag": "자사주 소각", "basis": "snippet"}, {"title": "107번 울린 경보…증시 브레이크 손본다", "url": "https://www.todayeconomic.com/news/article.html?no=33448", "source": "todayeconomic.com", "lang": "ko", "published": "2026-12-27T16:06:00+09:00", "query": "자사주 소각", "via": "naver", "category": "governance", "score": 7, "title_ko": "정부, 증시 체질개선 방안 검토: 배당 분리과세 확대·자사주 소각 실적 인정", "summary": ["정부는 배당소득 분리과세 확대와 장기투자 소득공제 강화 등을 검토함", "신규 자사주 매입·소각을 주주환원 실적으로 인정하는 방안을 마련할 예정임", "공개 M&A 제안에 대한 대상 기업 이사회 대응 관련 제도도 논의되는 것으로 보임"], "tg_line": "배당 분리과세 확대·자사주 소각 인정 추진", "tag": "정책·규제", "basis": "snippet"}, {"title": "주주환원· 개정 상법 영향에 증권사 자사주 소각 잰걸음", "url": "https://www.edaily.co.kr/News/Read?newsId=01558006645682784&mediaCodeNo=257", "source": "이데일리", "lang": "ko", "published": "2026-12-27T13:44:00+09:00", "query": "상법 개정", "via": "naver", "category": "governance", "score": 6, "title_ko": "주주환원·개정 상법 영향에 증권사 자사주 소각 속도", "summary": ["증권사들이 자사주 처리에 속도를 내는 배경은 올해 3월 시행된 개정 상법임", "개정 상법은 신규 취득 자사주를 원칙적으로 1년 이내 소각하도록 규정함", "기존 자사주는 유예기간이 있어 소각 흐름이 이어질 전망임"], "tg_line": "개정 상법에 증권사 자사주 소각 가속", "tag": "자사주 소각", "basis": "snippet"}, {"title": "한화 그룹, 계열사 잇단 수사에 공정위 조사까지", "url": "http://www.newsbrite.net/news/articleView.html?idxno=202316", "source": "newsbrite.net", "lang": "ko", "published": "2026-12-27T08:56:00+09:00", "query": "한화 지주", "via": "naver", "category": "governance", "score": 6, "title_ko": "한화그룹, 계열사 잇단 수사에 공정위 조사까지", "summary": ["한화에너지와 그룹 지주사 격인 한화 간 합병 과정이 검찰 수사의 핵심 고리로 꼽힘", "합병 과정의 계열사 간 일감 몰아주기 논란이 불거짐", "사정당국은 총수 일가 지배력 강화 여부를 들여다보고 있어 지배구조 리스크로 작용할 전망임"], "tg_line": "한화에너지-한화 합병 수사·공정위 조사 리스크", "tag": "지배구조 리스크", "basis": "snippet"}, {"title": "한화 證 \"자사주 매입 \\한도 풀어도 신규공시 제자리…내년초 소각 주목...", "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451337", "source": "연합인포맥스", "lang": "ko", "published": "2026-12-26T08:02:00+09:00", "query": "한화 지주", "via": "naver", "category": "governance", "score": 6, "title_ko": "한화증권 “자사주 매입 한도 풀어도 신규공시 제자리…내년 초 소각 주목”", "summary": ["자사주 매입 잔액 기준 15개사 중 13개사는 이미 소각 계획을 공시함", "신한지주·하나금융지주·크래프톤·메리츠금융지주 등 10개사는 내년 1분기 중 매입을 마칠 예정임", "내년 초 소각 공시가 주목 포인트임"], "tg_line": "내년 1분기 금융지주 등 자사주 소각 주목", "tag": "자사주 소각", "basis": "snippet"}, {"title": "[단독] 금감원이 반려한 HLB 합병보고서, 곳곳 오류·불일치", "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=81976", "source": "hitnews.co.kr", "lang": "ko", "published": "2026-12-28T06:12:00+09:00", "query": "상법 개정", "via": "naver", "category": "governance", "score": 5, "title_ko": "금감원이 반려한 HLB 합병보고서, 곳곳 오류·불일치", "summary": ["금감원이 반려한 HLB 합병 관련 보고서에 오류와 불일치가 있다는 단독 보도임", "HLB는 상법 개정에 따른 법무부 가이드라인에 맞춰 특별위원회를 가동하는 등 합리성 확보 노력을 증권신고서에 담았음"], "tg_line": "HLB 합병보고서 금감원 반려, 오류 지적", "tag": "M&A", "basis": "snippet"}, {"title": "DB손보 계열분리설 재점화에도… 지분 정리부터 쉽지 않다", "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261228010010674", "source": "asiatoday.co.kr", "lang": "ko", "published": "2026-12-27T17:22:00+09:00", "query": "지배구조 개편", "via": "naver", "category": "governance", "score": 5, "title_ko": "DB손보 계열분리설 재점화에도 지분 정리부터 쉽지 않아", "summary": ["DB손보 계열분리설이 재점화됐으나 지분 정리부터 쉽지 않다는 분석임", "전문가는 경영권 분쟁이라기보다 경영 주도권 경쟁으로 봄", "지분율 변화만으로 승계 방향을 단정하기 어려우며 향후 지배구조 개편 방향이 변수임"], "tg_line": "DB손보 계열분리설, 지분 정리가 난관", "tag": "지배구조", "basis": "snippet"}]}], "source_note": "네이버: 성공 40회 / 실패 0회", "sent_to": "group"}, ARCHIVE = ["2027-01-02", "2027-01-01", "2026-12-31", "2026-12-30", "2026-12-29", "2026-12-28", "2026-12-27", "2026-12-26", "2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06"];
+const SHORT = { logistics: '물류·항공·해운', energy: '에너지', governance: '지배구조' };
+D.categories.forEach(c => c.picks.forEach(a => { a.cat = c; }));
+const hit = a => !q || [T(a), a.title, a.source, a.tag, ...(a.summary || [])].join(' ').toLowerCase().includes(q);
+const cats = () => D.categories.map(c => ({ ...c, items: c.picks.filter(hit) }));
+// 대표 기사: 중요도가 가장 높은 기사 (같으면 앞 분야)
+const top1 = () => cats().flatMap(c => c.items).reduce((m, a) => !m || a.score > m.score ? a : m, null);
+const tabs = () => `<nav class="tabs" aria-label="분야">${cats().map(c => `<a href="#${c.id}">${esc(SHORT[c.id] || c.label)} ${c.items.length}</a>`).join('')}</nav>`;
+const total = D.categories.reduce((s, c) => s + c.picks.length, 0);
+const how = D.mode === 'claude' ? '건을 Claude가 고르고 요약했습니다.' : '건을 검색어 기준으로 골랐습니다.';
+const row = (a, i) => `<details><summary><div><h3>${esc(T(a))}</h3>${i < 3 && last(a) ? `<p class="p">${last(a)}</p>` : ''}${meta(a)}</div>${chev}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`;
+start({ at: `${D.date_label} ${D.generated_at.slice(11, 16)}`, dates: ARCHIVE, now: D.date, draw() {
+  const L = top1();
+  if (!L) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
+  return `<section class="f"><article class="lead">${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
+  <nav class="flow" aria-label="분야별 흐름">${cats().filter(c => c.picks.length).map(c => `<a href="#${c.id}"><span>${esc(c.label)}</span><b>${esc(c.brief || T(c.picks[0]))}</b></a>`).join('')}</nav></section>
+  ${tabs()}<div class="c">${cats().map(c => { const r = c.items.filter(a => a !== L);
+    return `<section id="${c.id}"><h2>${esc(c.label)}<span>${r.length < c.items.length ? '위 기사 밖에 ' : ''}${r.length}건</span></h2>${r.map(row).join('')}</section>`; }).join('')}</div>
+  <footer><p>${D.lookback_hours}시간 동안 모은 ${D.collected.toLocaleString()}건에서 ${total}${how} <a href="https://t.me/RYU_THE" target="_blank" rel="noopener">t.me/RYU_THE</a></p><p>본 게시물은 기업 공시 및 뉴스 등 공개된 정보를 공유하기 위한 것으로, 투자 권유를 목적으로 하지 않습니다. 최종 투자 판단과 책임은 투자자 본인에게 있습니다.</p></footer>`;
+} });
+// 인쇄할 때는 밝은 색으로 바꾸고 접힌 요약을 모두 펼침
+let shut = [], was;
+addEventListener('beforeprint', () => { was = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; shut = [...document.querySelectorAll('details:not([open])')]; shut.forEach(e => { e.open = true; }); });
+addEventListener('afterprint', () => { document.documentElement.dataset.theme = was; shut.forEach(e => { e.open = false; }); });
 </script>
 </body>
 </html>
+<!-- nc-design-3 -->
