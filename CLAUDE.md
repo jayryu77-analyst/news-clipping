@@ -10,8 +10,9 @@
 - `src/collector.py` : 네이버 뉴스 API(description=요약문, originallink) + Google News RSS(ko/en). 중복 시 요약문 있는 쪽 정보로 병합. 타 증권사 리서치 인용 기사(제목에 증권사명+인용부호/목표가·리포트 등, 미래에셋 제외)는 `is_broker_research`로 제외 + Claude 프롬프트에도 제외 규칙
 - 네이버 정책 변경(2027-01-25~): display 20·start≤181·sort=date 폐지 → `fetch_naver`가 시행일부터 자동으로 관련도순 20건×3쪽 방식 전환 (시험: 환경변수 NAVER_POLICY=new/old). 약관상 AI 입력 제한(2026-09) 대응 = B+ 방식 `src/pagemeta.py`: 네이버는 기사 주소 찾기에만, Claude에 넣는 제목·요약문은 언론사 페이지 og:title/og:description(구글 제목 있으면 그것). 못 찾으면 후보 제외. 분야별 성공률이 50% 미만이어도 네이버 글은 넣지 않고, 후보가 절반 넘게 줄면 구글 제목 기사로 채움(횟수는 fallback_runs). config `naver_ai_safe`, 통계는 data/날짜_dropped.json의 naver_ai_safe
 - `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
-- `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html. 디자인은 `templates/`(dashboard.html, issues.html, base.css, base.js). 디자인을 바꾸고 지난 날짜 화면까지 다시 그리려면 render.py의 MARK 숫자를 올림. 색은 base.css 맨 위 한 곳(FT 살구색 바탕, 분야별 청록·주황·남보라 `.k-분야id`, 강조 자주색). 큰 숫자는 dashboard.html의 `num`이 요약·제목에서 단위가 붙은 첫 숫자를 찾은 것
+- `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html. 디자인은 `templates/`(dashboard.html, issues.html, base.css, base.js). 디자인을 바꾸고 지난 날짜 화면까지 다시 그리려면 render.py의 MARK 숫자를 올림
 - `src/issues.py` : 이슈별 화면 output/issues.html. 최근 `issue_days`(30)일 기사를 config `issues`의 단어로 묶음(제목 기준, except 단어는 지우고 찾음). 실패해도 오늘 화면과 전송은 계속됨
+  - 색은 base.css 맨 위 한 곳(FT 살구색 바탕, 분야별 청록·주황·남보라 `.k-분야id`, 강조 자주색). 큰 숫자는 dashboard.html의 `num`이 요약·제목에서 단위가 붙은 첫 숫자를 찾은 것
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
   - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 링크는 📊대시보드 → ⚡텔레그램에서 바로 보기 순서, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN
