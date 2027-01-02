@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&display=swap">
 <style>
 __BASE_CSS__
-@media(min-width:761px){body{height:100vh;overflow:hidden}#app{height:calc(100vh - 58px)}}
-header .w{max-width:none;display:flex;align-items:center;gap:12px;height:58px;color:var(--onband);font-size:14px}h1{font-size:18px;color:#fff}header .tools{margin-left:auto;color:#fff}.tools input{width:240px}
+@media(min-width:761px){body{height:100vh;overflow:hidden}#app{height:calc(100vh - 69px)}}
+header .w{max-width:none}.tools input{width:240px}
 #app{display:grid;grid-template-columns:minmax(0,1fr) 440px}
 .L{padding:18px 28px;overflow:auto}.R{background:var(--wash);padding:24px 28px;overflow:auto}
 .gr{display:grid;grid-template-columns:132px repeat(var(--n),minmax(0,1fr)) 44px;align-items:center}
 .ax{font-size:12.5px;color:var(--mute);height:26px}.ax span{white-space:nowrap;text-align:center}.ax .td{color:var(--hot);font-weight:700}
-.L h2{font-size:13.5px;color:var(--mute);font-weight:600;padding:9px 0 3px}
-.is{width:100%;height:clamp(35px,4.75vh,48px);border:0;border-radius:3px;padding:0;text-align:left;gap:0}.is:hover{background:var(--wash)}.is[aria-pressed=true]{background:var(--pick)}
-.is .nm{font-size:16px;font-weight:650;padding-left:8px;white-space:nowrap}.is[aria-pressed=true] .nm{color:var(--hot)}.is .ct{font-size:13px;color:var(--mute);text-align:right;padding-right:8px}
-.is i{justify-self:center;border-radius:50%;background:var(--navy);width:var(--r);height:var(--r)}.is i.hi{background:#F58220}.is i.z{width:4px;height:4px;background:var(--line)}
-.key{font-size:13px;color:var(--mute);margin-top:12px}
-.R h2{font-size:29px;letter-spacing:-.04em;line-height:1.2;color:var(--navy)}.R>p{color:var(--sub);margin:6px 0 16px}
+.L h2{font-size:14px;color:var(--act);font-weight:700;padding:9px 0 3px}
+.is{width:100%;height:clamp(35px,4.75vh,48px);border:0;border-radius:3px;padding:0;text-align:left;gap:0}.is:hover{background:var(--wash)}.is[aria-pressed=true]{background:var(--tint)}
+.is .nm{font-size:16px;font-weight:650;padding-left:8px;white-space:nowrap}.is[aria-pressed=true] .nm{color:var(--act)}.is .ct{font-size:13px;color:var(--mute);text-align:right;padding-right:8px}
+.is i{justify-self:center;border-radius:50%;background:var(--acc);opacity:.36;width:var(--r);height:var(--r)}.is i.hi{opacity:1}.is i.z{opacity:1;width:4px;height:4px;background:var(--line)}
+.ph{display:none}.key{font-size:13px;color:var(--mute);margin-top:12px}
+.R h2{font-size:29px;letter-spacing:-.04em;line-height:1.2;color:var(--act)}.R>p{color:var(--sub);margin:6px 0 16px}
 .dy{display:grid;grid-template-columns:52px 1fr;padding:9px 0;border-top:1px solid var(--line)}.dy>b{font-size:14px;color:var(--mute);line-height:1.6}.dy.td>b{color:var(--hot)}.dy li+li{margin-top:9px}.dy a{font-weight:600;line-height:1.42;display:block}.dy.td a{font-size:17px}.dy .s p{font-size:14.5px}
-@media(max-width:760px){header .w{height:auto;flex-wrap:wrap;padding-block:12px}.tools{grid-template-columns:minmax(0,1fr) auto!important}.tools input{width:100%}#app{display:block}.L{padding:12px 18px}.ax{display:none}.is{height:52px;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 40px;grid-template-rows:27px 18px;border-top:1px solid var(--line);border-radius:0}.is .nm{grid-column:1/calc(var(--n) + 1);padding-left:4px}.is .ct{grid-column:-2;grid-row:1}.is i{grid-row:2;width:calc(var(--r)*.62);height:calc(var(--r)*.62)}.is i.z{width:2px;height:2px}.R{padding:22px 18px;scroll-margin-top:0}}
+@media(max-width:760px){.tools{grid-template-columns:minmax(0,1fr) auto!important}.tools input{width:100%}#app{display:block}.L{padding:12px 16px}.far{display:none}.ph{display:inline}.ax{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.ax>span:first-child,.ax>span:last-child{display:none}.is{height:62px;grid-template-columns:repeat(var(--m),minmax(0,1fr));grid-template-rows:28px 26px;border-top:1px solid var(--line);border-radius:0}.is .nm{grid-column:1/-4;grid-row:1;padding-left:4px;font-size:17px}.is .ct{grid-column:-4/-1;grid-row:1;padding-right:4px}.is i{grid-row:2}.is i.z{width:3px;height:3px}.R{padding:22px 16px}.dy{display:block;padding:12px 0}.dy>b{display:block;margin-bottom:4px}.dy a{font-size:17px}.dy.td a{font-size:18px}.dy .s p{font-size:16px}}
 </style>
 </head>
 <body>
-<header class="band"><div class="w"><h1>Morning Clipping</h1><span class="by">__AUTHOR__, <span id="at"></span></span>
+<header class="mast"><div class="w"><h1>Morning <em>Clipping</em></h1><span class="by">__AUTHOR__, <span id="at"></span></span>
 <nav class="sw" id="sw" aria-label="보기"><a href="index.html">날짜별</a><a href="issues.html" aria-current="page">이슈별</a></nav><div class="tools"></div></div></header>
 <main id="app"></main>
 <script>
@@ -37,15 +38,17 @@ const IS = H.issues.map((x, i) => ({ ...x, i, h: x.items.map(k => H.items[k]) })
 const peak = x => Math.max(0, ...x.h.filter(h => h[0] === LAST).map(h => h[3]));
 let cur = IS.reduce((m, x) => peak(x) > peak(m) ? x : m, IS[0]).i;
 const by = x => { const o = {}; x.h.forEach(h => (o[h[0]] ??= []).push(h)); return o; };
-const row = (x, on) => { const o = by(x); return `<button class="gr is" data-i="${x.i}" aria-pressed="${on}"><span class="nm">${esc(x.name)}</span>${H.days.map((d, i) => o[i] ? `<i class="${o[i].some(h => h[3] >= 8) ? 'hi' : ''}" style="--r:${[0, 11, 17, 22][Math.min(3, o[i].length)]}px" title="${md(i)} ${o[i].length}건"></i>` : '<i class="z"></i>').join('')}<span class="ct">${x.h.length}건</span></button>`; };
+const M = Math.min(14, N);   // 휴대폰에서는 원이 겹치지 않게 최근 14일만 보여 줌
+const far = i => i < N - M ? 'far' : '';
+const row = (x, on) => { const o = by(x); return `<button class="gr is k-${x.category || 'none'}" data-i="${x.i}" aria-pressed="${on}"><span class="nm">${esc(x.name)}</span>${H.days.map((d, i) => o[i] ? `<i class="${far(i)} ${o[i].some(h => h[3] >= 8) ? 'hi' : ''}" style="--r:${[0, 11, 17, 22][Math.min(3, o[i].length)]}px" title="${md(i)} ${o[i].length}건"></i>` : `<i class="z ${far(i)}"></i>`).join('')}<span class="ct">${x.h.length}건</span></button>`; };
 const redraw = start({ at: `${md(0)}부터 ${md(LAST)}까지`, search: '지난 기사까지 검색', draw() {
   const found = q ? { i: -1, name: `"${q}"`, h: H.items.filter(h => (h[1] + ' ' + h[4]).toLowerCase().includes(q)) } : null;
   const x = found || IS[cur], o = by(x), ds = Object.keys(o).map(Number).sort((a, b) => b - a);
-  return `<section class="L" style="--n:${N}"><div class="gr ax"><span></span>${H.days.map((d, i) => `<span class="${i === LAST ? 'td' : ''}">${(LAST - i) % 5 ? '' : md(i)}</span>`).join('')}<span></span></div>
-  ${found ? `<h2>검색한 단어</h2>${row(found, true)}` : ''}${H.cats.map(([id, label]) => { const g = IS.filter(y => y.category === id); return g.length ? `<h2>${esc(label)}</h2>${g.map(y => row(y, !found && y.i === cur)).join('')}` : ''; }).join('')}
-  <p class="key">원이 클수록 그날 기사가 많습니다. 주황색은 중요도 8점 이상 기사가 있는 날입니다. __CHANNEL__</p><p class="key">__DISCLAIMER__</p></section>
-  <aside class="R"><h2>${esc(x.name)}</h2><p>${x.h.length ? `${N}일 가운데 ${ds.length}일에 실렸고, 모두 ${x.h.length}건입니다.` : '찾은 기사가 없습니다. 다른 단어로 찾아 보세요.'}</p>
-  ${ds.map(d => `<div class="dy ${d === LAST ? 'td' : ''}"><b>${md(d)}</b><ul>${o[d].map(h => `<li><a href="${url(h[2])}" target="_blank" rel="noopener">${esc(h[1])}</a><span class="m">${h[3] >= 8 ? '<i>중요</i> ' : ''}${esc(h[4])}</span>${h[5] ? sum({ summary: h[5] }) : ''}</li>`).join('')}</ul></div>`).join('')}</aside>`;
+  return `<section class="L" style="--n:${N};--m:${M}"><div class="gr ax"><span></span>${H.days.map((d, i) => `<span class="${far(i)} ${i === LAST ? 'td' : ''}">${(LAST - i) % 5 ? '' : md(i)}</span>`).join('')}<span></span></div>
+  ${found ? `<h2>검색한 단어</h2>${row(found, true)}` : ''}${H.cats.map(([id, label]) => { const g = IS.filter(y => y.category === id); return g.length ? `<h2 class="k-${id}">${esc(label)}</h2>${g.map(y => row(y, !found && y.i === cur)).join('')}` : ''; }).join('')}
+  <p class="key"><span class="ph">휴대폰에서는 최근 ${M}일만 보입니다. 건수는 ${N}일 전체입니다. </span>원이 클수록 그날 기사가 많습니다. 진한 원은 중요한 기사가 있는 날입니다. __CHANNEL__</p><p class="key">__DISCLAIMER__</p></section>
+  <aside class="R k-${x.category || 'none'}"><h2>${esc(x.name)}</h2><p>${x.h.length ? `${N}일 가운데 ${ds.length}일에 실렸고, 모두 ${x.h.length}건입니다.` : '찾은 기사가 없습니다. 다른 단어로 찾아 보세요.'}</p>
+  ${ds.map(d => `<div class="dy ${d === LAST ? 'td' : ''}"><b>${md(d)}</b><ul>${o[d].map(h => `<li><a href="${url(h[2])}" target="_blank" rel="noopener">${esc(h[1])}</a><span class="m">${sc(h[3])}${esc(h[4])}</span>${h[5] ? sum({ summary: h[5] }) : ''}</li>`).join('')}</ul></div>`).join('')}</aside>`;
 } });
 document.addEventListener('click', e => {
   const b = e.target.closest('.is'); if (!b || b.dataset.i < 0) return;

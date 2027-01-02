@@ -5,22 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&display=swap">
 <style>
 __BASE_CSS__
-header .w{display:flex;align-items:center;gap:12px;height:58px;color:var(--onband);font-size:14px}h1{font-size:18px;color:#fff}header .tools{margin-left:auto;color:#fff}
-.f{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:52px;padding:26px 0 24px}
-.lead h2{font-size:32px;line-height:1.25;letter-spacing:-.04em;color:var(--navy);margin:5px 0 8px;text-wrap:balance}.lead .s p{font-size:16px}.lead .go{display:inline-block;margin-top:10px}
-.flow{align-self:start}.flow a{display:block;padding:11px 0;border-top:1px solid var(--line)}.flow a:first-child{border:0;padding-top:0}.flow a:hover{text-decoration:none}.flow a:hover b{text-decoration:underline}.flow span{font-size:14px;font-weight:650;color:var(--navy)}.flow b{display:block;font-size:17px;font-weight:600;line-height:1.42;letter-spacing:-.02em}
-.c{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;align-items:start;border-top:2px solid var(--navy)}
-.c h2{font-size:18px;color:var(--navy);padding:13px 0 5px;display:flex;justify-content:space-between;align-items:baseline}.c h2 span{font-weight:400;font-size:13px;color:var(--mute)}
-details{border-top:1px solid var(--line)}h2+details{border:0}summary{display:flex;gap:10px;padding:10px 0}summary div{flex:1}summary h3{font-size:16px;line-height:1.42;letter-spacing:-.02em;font-weight:650}summary:hover h3{color:var(--navy)}
-.x{padding:0 22px 14px 0}.x .s p{font-size:15px}.x .go{display:inline-block;margin-top:8px}.p{color:var(--sub);font-size:14.5px;margin-top:2px}details[open] .p{display:none}
-@media(max-width:1000px) and (min-width:761px){.c{grid-template-columns:1fr 1fr}.f{gap:32px}}
-@media(max-width:760px){header .w{height:auto;flex-wrap:wrap;padding-block:14px}.f{display:block;padding:20px 0 14px}.lead h2{font-size:27px}.flow{margin-top:20px;background:var(--wash);margin-inline:-18px;padding:14px 18px}.c{display:block;border:0}.c section{padding-top:12px}.c h2{font-size:20px}summary{padding:12px 0}summary h3{font-size:17px}.p,.x .s p{font-size:16px}}
+.f{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin:28px 0 34px;background:var(--wash)}.f.solo{grid-template-columns:1fr}
+.nofront{height:26px}.lead{padding:26px 36px 28px 30px}.first{display:inline-block;background:var(--hotfill);color:#fff;font-size:14px;font-weight:700;padding:3px 11px;border-radius:4px;margin-bottom:12px}
+.lead .m i{display:none}.lead h2{font-size:clamp(34px,3.7vw,52px);line-height:1.16;letter-spacing:-.045em;font-weight:800;margin:8px 0 14px;text-wrap:balance}.lead .s p{font-size:16.5px}.lead .s .k{background:var(--tint);border-radius:5px;padding:10px 14px;margin-top:12px}.lead .go{display:inline-block;margin-top:12px}
+.no{font-weight:800;letter-spacing:-.055em;line-height:1;white-space:nowrap}.no small{font-size:.5em;letter-spacing:-.03em;margin-left:.05em;font-weight:750}
+.fig,.top{container-type:inline-size}.fig{background:var(--acc);color:#fff;padding:28px 32px;display:flex;flex-direction:column;justify-content:center}.fig .no{font-size:min(210px,calc(94cqi/var(--w)))}
+.c{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;align-items:start}
+.c h2{font-size:25px;letter-spacing:-.035em;font-weight:800;color:var(--act);line-height:1.2;display:flex;justify-content:space-between;align-items:baseline}.c h2 span{font-weight:400;font-size:13px;letter-spacing:0;color:var(--mute)}.b{font-size:15.5px;color:var(--sub);margin:5px 0 12px}@media(min-width:1001px){.b{min-height:3.1em}}
+.top{background:var(--acc);color:#fff;padding:20px 22px;margin-bottom:6px}.top .no{font-size:min(64px,calc(94cqi/var(--w)));margin-bottom:12px}.top h3{font-size:20px;line-height:1.36;letter-spacing:-.03em;font-weight:750}.top :is(.m,.m b,.s p,.s .k,.s .k em,.go){color:#fff}.top .m{margin:5px 0 8px}.top .m i{background:#fff;color:#262A33}.top .s .k{border-top:1px solid #ffffff70;padding-top:9px;margin-top:9px}.top .go{display:inline-block;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+details{border-top:1px solid var(--line)}.top+details,.b+details{border:0}summary{padding:13px 0}summary .ch{float:right;margin:5px 0 4px 12px}summary .no{color:var(--act);font-size:30px;margin-bottom:5px}summary h3{font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:650}summary:hover h3{color:var(--act)}summary .m{margin-top:3px}
+.p{color:var(--sub);font-size:14.5px;margin-top:3px}details[open] .p{display:none}.x{padding:0 22px 16px 0}.x .s p{font-size:15px}.x .go{display:inline-block;margin-top:8px}
+@media(max-width:1000px) and (min-width:761px){.c{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.f{display:block;margin:0 -16px 14px}.lead{padding:22px 16px}.lead h2{font-size:30px}.fig{padding:22px 16px}.fig .no{font-size:min(130px,calc(94cqi/var(--w)))}.c{display:block}.c section{padding-top:20px}.top{margin-inline:-16px;padding:20px 16px}.x{padding-right:0}.top h3{font-size:21px}summary h3{font-size:18px}.p,.x .s p{font-size:16px}}
+@media print{.fig,.top,.first,.m i{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,details{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="band"><div class="w"><h1>Morning Clipping</h1><span class="by">__AUTHOR__, <span id="at"></span></span>
+<header class="mast"><div class="w"><h1>Morning <em>Clipping</em></h1><span class="by">__AUTHOR__, <span id="at"></span></span>
 <nav class="sw" id="sw" aria-label="보기"><a href="index.html" aria-current="page">날짜별</a><a href="issues.html">이슈별</a></nav><div class="tools"></div></div></header>
 <main id="app" class="w"></main>
 <script>
@@ -32,19 +36,27 @@ const SHORT = { logistics: '물류·항공·해운', energy: '에너지', govern
 D.categories.forEach(c => c.picks.forEach(a => { a.cat = c; }));
 const hit = a => !q || [T(a), a.title, a.source, a.tag, ...(a.summary || [])].join(' ').toLowerCase().includes(q);
 const cats = () => D.categories.map(c => ({ ...c, items: c.picks.filter(hit) }));
-// 대표 기사: 중요도가 가장 높은 기사 (같으면 앞 분야)
-const top1 = () => cats().flatMap(c => c.items).reduce((m, a) => !m || a.score > m.score ? a : m, null);
-const tabs = () => `<nav class="tabs" aria-label="분야">${cats().map(c => `<a href="#${c.id}">${esc(SHORT[c.id] || c.label)} ${c.items.length}</a>`).join('')}</nav>`;
+// 1면 기사는 src/front.py 가 고름. 크게 실을 만한 기사가 없는 날은 비어 있음
+const top1 = () => D.front && cats().flatMap(c => c.items).find(a => a.url === D.front);
+const tabs = () => `<nav class="tabs" aria-label="분야">${cats().map(c => `<a class="k-${c.id}" href="#${c.id}">${esc(SHORT[c.id] || c.label)} ${c.items.length}</a>`).join('')}</nav>`;
 const total = D.categories.reduce((s, c) => s + c.picks.length, 0);
 const how = D.mode === 'claude' ? '건을 Claude가 고르고 요약했습니다.' : '건을 검색어 기준으로 골랐습니다.';
-const row = (a, i) => `<details><summary><div><h3>${esc(T(a))}</h3>${i < 3 && last(a) ? `<p class="p">${last(a)}</p>` : ''}${meta(a)}</div>${chev}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`;
+// 기사에서 단위가 붙은 첫 숫자를 찾음. 크게 싣는 칸은 제목에 있는 숫자만(inTitle), 목록은 요약의 숫자도 씀. 5곳, 3명처럼 작은 개수는 뜻이 약해 건너뜀
+const RE = /(\d[\d,.]*(?:[조억만천]\s?\d[\d,]*)*)((?:조|억|만)?\s?(?:원|달러|척|편|곳|대|배럴|배|건|명|TEU|MW|GW)|%p?)/g;
+const num = (a, from = [...(a.summary || []), T(a)]) => { for (const s of from) for (const m of s.matchAll(RE)) { const u = m[2].trim(); if (/^(편|곳|대|건|명|척|배)$/.test(u) && +m[1] < 10) continue; return { v: m[1], u, s }; } };
+const inTitle = a => num(a, [T(a)]);
+// --w: 글자 폭 어림값. 숫자가 길면 글자를 줄여 칸에 맞춤
+const big = n => n ? `<p class="no" style="--w:${Math.max(2, [...n.v].reduce((s, c) => s + (/[\d]/.test(c) ? .6 : /[.,]/.test(c) ? .3 : .95), 0) + n.u.length * .5).toFixed(2)}">${esc(n.v)}<small>${esc(n.u)}</small></p>` : '';
+const lead1 = a => `<article class="top">${big(inTitle(a))}<h3>${link(a)}</h3>${meta(a)}${orig(a)}${sum(a)}${go(a)}</article>`;
+const row = a => { const n = num(a), p = n && n.s !== T(a) ? esc(n.s) : last(a); return `<details><summary>${chev}${big(n)}<h3>${esc(T(a))}</h3>${p ? `<p class="p">${p}</p>` : ''}${meta(a)}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`; };
 start({ at: `${D.date_label} ${D.generated_at.slice(11, 16)}`, dates: ARCHIVE, now: D.date, draw() {
   const L = top1();
-  if (!L) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
-  return `<section class="f"><article class="lead">${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
-  <nav class="flow" aria-label="분야별 흐름">${cats().filter(c => c.picks.length).map(c => `<a href="#${c.id}"><span>${esc(c.label)}</span><b>${esc(c.brief || T(c.picks[0]))}</b></a>`).join('')}</nav></section>
+  if (!cats().some(c => c.items.length)) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
+  const n = L && inTitle(L);
+  return `${L ? `<section class="f k-${L.cat.id} ${n ? '' : 'solo'}"><article class="lead"><p class="first">오늘 가장 먼저 볼 기사</p>${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
+  ${n ? `<div class="fig">${big(n)}</div>` : ''}</section>` : '<div class="nofront"></div>'}
   ${tabs()}<div class="c">${cats().map(c => { const r = c.items.filter(a => a !== L);
-    return `<section id="${c.id}"><h2>${esc(c.label)}<span>${r.length < c.items.length ? '위 기사 밖에 ' : ''}${r.length}건</span></h2>${r.map(row).join('')}</section>`; }).join('')}</div>
+    return `<section id="${c.id}" class="k-${c.id}"><h2>${esc(c.label)}<span>${r.length < c.items.length ? '위 기사 밖에 ' : ''}${r.length}건</span></h2>${c.brief ? `<p class="b">${esc(c.brief)}</p>` : ''}${r.map((a, i) => i ? row(a) : lead1(a)).join('')}</section>`; }).join('')}</div>
   <footer><p>${D.lookback_hours}시간 동안 모은 ${D.collected.toLocaleString()}건에서 ${total}${how} __CHANNEL__</p><p>__DISCLAIMER__</p></footer>`;
 } });
 // 인쇄할 때는 밝은 색으로 바꾸고 접힌 요약을 모두 펼침

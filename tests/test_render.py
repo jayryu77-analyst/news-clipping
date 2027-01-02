@@ -1,4 +1,5 @@
 """화면 만들기 시험 (인터넷·전송 없음).  실행: python -m unittest discover tests"""
+import html
 import json
 import sys
 import tempfile
@@ -55,6 +56,28 @@ class T(unittest.TestCase):
         t = p.stat().st_mtime_ns
         render.write_dashboard(new, CFG)
         self.assertEqual(p.stat().st_mtime_ns, t)
+
+    def test_front(self):
+        from src import front
+        with mock.patch.object(front, "DATA_DIR", self.data):
+            r = day("2026-12-31"); base = r["categories"][1]["picks"][0]
+            mk = lambda t, s=8, p="01": dict(base, title=t, title_ko=t, url=t, score=s, published=f"2026-12-31T{p}:00:00")
+            top = lambda *x: (r["categories"][1].update(picks=list(x)), front.pick(r, CFG))[1]
+            self.assertIsNone(top(mk("가", 7)))                                            # 8점이 없으면 1면 없음
+            self.assertEqual(top(mk("가", 9), mk("대한항공 실적"))["url"], "가")             # 점수가 먼저
+            self.assertEqual(top(mk("LG전자 신제품", p="09"), mk("대한항공, 증편"))["url"], "대한항공, 증편")
+            (self.data / "2026-12-31_dropped.json").write_text('{"dropped":[{"대표":"나"}]}', encoding="utf-8")
+            self.assertEqual(top(mk("가", p="09"), mk("나"))["url"], "나")                  # 여러 기사가 다룬 이슈
+            self.assertEqual(top(mk("다", p="03"), mk("가", p="09"))["url"], "가")          # 그다음은 최신
+            r["mode"] = "keyword"
+            self.assertIsNone(front.pick(r, CFG))
+
+    def test_every_public_page_has_notice(self):
+        render.write_dashboard(day("2026-12-31"), CFG)
+        notice = html.escape(CFG["disclaimer"])
+        self.assertTrue(CFG["disclaimer"].strip())
+        pages = list(self.out.glob("*.html")) + list((Path(__file__).resolve().parent.parent / "output").glob("*.html"))
+        self.assertEqual([p.name for p in pages if notice not in p.read_text(encoding="utf-8")], [])
 
     def test_issue_failure_keeps_today(self):
         with mock.patch.object(issues, "build", side_effect=ValueError("x")):
