@@ -20,7 +20,7 @@ function start({ at, dates, now, search = '기사 검색', draw }) {
   const root = document.documentElement, app = $('#app');
   $('#at').textContent = at;
   if (dates && dates.length < 2) $('#sw').remove();      // 파일 하나만 따로 보낼 때는 다른 화면 단추를 뺌
-  $('.tools').innerHTML = `<input id="q" type="search" placeholder="${search}" aria-label="${search}">${dates ? `<select id="day" aria-label="지난 클리핑">${dates.map(d => `<option value="${d}" ${d === now ? 'selected' : ''}>${+d.slice(5, 7)}/${+d.slice(8)}</option>`).join('')}</select>` : ''}<button id="theme"></button>${dates ? '<button id="print">인쇄</button>' : ''}`;
+  $('.tools').innerHTML = `<input id="q" type="search" placeholder="${search}" aria-label="${search}">${dates ? `<select id="day" aria-label="지난 클리핑">${dates.map(d => `<option value="${d}" ${d === now ? 'selected' : ''}>${+d.slice(5, 7)}월 ${+d.slice(8)}일</option>`).join('')}</select>` : ''}<button id="theme"></button>${dates ? '<button id="print">인쇄</button>' : ''}`;
   const theme = t => { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '밝게' : '어둡게'; };
   theme(pref() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; theme(t); pref(t); };
