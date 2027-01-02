@@ -29,6 +29,7 @@
 
 ## 규칙
 - 텔레그램 문체: 음슴체, 첫 줄 "미래에셋 류제현", 끝 "t.me/RYU_THE" + 그 아래 회사 SNS 안내문구(공시·뉴스 기반, config `disclaimer`). Telegraph 페이지에도 동일 문구
+- 공개되는 화면(output/*.html)과 글에는 모두 안내문구(config `disclaimer`)가 있어야 함(사용자 2027-01-02). `test_every_public_page_has_notice`가 확인
 - 비밀키는 `.env`에만. config.json·코드에 키 넣지 말 것
 - 외부 패키지는 requests만 (설치 부담 최소화)
 - .bat/.ps1은 ASCII 전용 + CRLF (윈도우 인코딩 문제 방지)

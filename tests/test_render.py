@@ -1,4 +1,5 @@
 """화면 만들기 시험 (인터넷·전송 없음).  실행: python -m unittest discover tests"""
+import html
 import json
 import sys
 import tempfile
@@ -70,6 +71,13 @@ class T(unittest.TestCase):
             self.assertEqual(top(mk("다", p="03"), mk("가", p="09"))["url"], "가")          # 그다음은 최신
             r["mode"] = "keyword"
             self.assertIsNone(front.pick(r, CFG))
+
+    def test_every_public_page_has_notice(self):
+        render.write_dashboard(day("2026-12-31"), CFG)
+        notice = html.escape(CFG["disclaimer"])
+        self.assertTrue(CFG["disclaimer"].strip())
+        pages = list(self.out.glob("*.html")) + list((Path(__file__).resolve().parent.parent / "output").glob("*.html"))
+        self.assertEqual([p.name for p in pages if notice not in p.read_text(encoding="utf-8")], [])
 
     def test_issue_failure_keeps_today(self):
         with mock.patch.object(issues, "build", side_effect=ValueError("x")):
