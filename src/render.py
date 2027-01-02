@@ -11,7 +11,7 @@ import re
 from .util import DATA_DIR, OUT_DIR, ROOT
 
 TPL_DIR = ROOT / "templates"
-MARK = "<!-- nc-design-3 -->"          # 디자인을 바꾼 뒤 예전 날짜 화면도 한 번 다시 그리려면 숫자를 올림
+MARK = "<!-- nc-design-4 -->"          # 디자인을 바꾼 뒤 예전 날짜 화면도 한 번 다시 그리려면 숫자를 올림
 log = logging.getLogger("render")
 
 
