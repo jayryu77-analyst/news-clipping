@@ -9,7 +9,7 @@
 - `clipping.py` : 진입점. collect → rank → write_dashboard → telegram send
 - `src/collector.py` : 네이버 뉴스 API(description=요약문, originallink) + Google News RSS(ko/en). 중복 시 요약문 있는 쪽 정보로 병합. 타 증권사 리서치 인용 기사(제목에 증권사명+인용부호/목표가·리포트 등, 미래에셋 제외)는 `is_broker_research`로 제외 + Claude 프롬프트에도 제외 규칙
 - 네이버 정책 변경(2027-01-25~): display 20·start≤181·sort=date 폐지 → `fetch_naver`가 시행일부터 자동으로 관련도순 20건×3쪽 방식 전환 (시험: 환경변수 NAVER_POLICY=new/old). 약관상 AI 입력 제한(2026-09) 대응 = B+ 방식 `src/pagemeta.py`: 네이버는 기사 주소 찾기에만, Claude에 넣는 제목·요약문은 언론사 페이지 og:title/og:description(구글 제목 있으면 그것). 못 찾으면 후보 제외. 분야별 성공률이 50% 미만이어도 네이버 글은 넣지 않고, 후보가 절반 넘게 줄면 구글 제목 기사로 채움(횟수는 fallback_runs). config `naver_ai_safe`, 통계는 data/날짜_dropped.json의 naver_ai_safe
-- `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
+- `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 답 형식이 어긋나거나 일시 오류(429·5xx)면 3번까지 다시 물음. 그래도 실패·키 없음 → 키워드 점수(한 분야라도 이러면 그룹 전송 보류)
 - `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html. 디자인은 `templates/`(dashboard.html, issues.html, base.css, base.js). 디자인을 바꾸고 지난 날짜 화면까지 다시 그리려면 render.py의 MARK 숫자를 올림
 - `src/issues.py` : 이슈별 화면 output/issues.html. 최근 `issue_days`(30)일 기사를 config `issues`의 단어로 묶음(제목 기준, except 단어는 지우고 찾음). 실패해도 오늘 화면과 전송은 계속됨
   - 1면(맨 위 큰 기사)은 `src/front.py`가 자동으로 고름: 중요도 `front_min_score`(8) 이상만, 동점이면 `coverage` 회사 → 같은 이슈로 묶인 기사 수 → `issues`에 드는 기사 → 최신. 없거나 키워드 모드면 1면 없이 분야별 첫 기사만

@@ -44,6 +44,9 @@ export default {
   },
 
   async fetch(request, env) {
+    if (request.method === "GET" && new URL(request.url).pathname === "/check") {
+      return new Response(await checkToken(env), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
     if (request.method !== "POST") return new Response("ok");
     if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
       return new Response("forbidden", { status: 403 });
@@ -83,6 +86,26 @@ async function dispatch(env, mode) {
     }
   );
   if (r.status !== 204) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
+}
+
+// 주소 뒤에 /check 를 붙여 열면 GH_TOKEN이 맞는지만 확인함. 클리핑은 실행되지 않음.
+// 없는 가지 이름으로 실행을 요청함 → 토큰과 권한이 맞으면 GitHub가 422(그런 가지 없음)로 거절
+async function checkToken(env) {
+  if (!env.GH_TOKEN) return "❌ GH_TOKEN이 없음. Runtime variables and secrets에 Secret으로 넣었는지 확인";
+  let code;
+  try {
+    const r = await fetch(
+      `https://api.github.com/repos/${env.GH_REPO}/actions/workflows/clipping.yml/dispatches`,
+      { method: "POST", headers: gh(env), body: JSON.stringify({ ref: "token-check-no-such-branch" }) }
+    );
+    code = r.status;
+  } catch (e) {
+    return "⚠️ GitHub에 연결하지 못함. 잠시 뒤 다시 열어볼 것";
+  }
+  if (code === 422) return "✅ 정상. 토큰으로 클리핑을 실행할 수 있음 (이번 확인으로 실행되거나 전송된 것은 없음)";
+  if (code === 401) return "❌ 토큰 값이 틀렸거나 만료됨 (GitHub 401)";
+  if (code === 403 || code === 404) return `❌ 토큰 권한 부족. news-clipping 저장소의 Actions: Read and write 확인 (GitHub ${code})`;
+  return `⚠️ 예상하지 못한 응답 (GitHub ${code})`;
 }
 
 async function status(env) {
