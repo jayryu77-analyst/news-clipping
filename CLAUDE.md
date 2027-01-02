@@ -12,7 +12,8 @@
 - `src/ranker.py` : Claude Messages API(requests 직접 호출) 1콜/카테고리, JSON 응답. 실패·키 없음 → 키워드 점수
 - `src/render.py` : 단일 HTML(데이터 내장), output/YYYY-MM-DD.html + index.html. 디자인은 `templates/`(dashboard.html, issues.html, base.css, base.js). 디자인을 바꾸고 지난 날짜 화면까지 다시 그리려면 render.py의 MARK 숫자를 올림
 - `src/issues.py` : 이슈별 화면 output/issues.html. 최근 `issue_days`(30)일 기사를 config `issues`의 단어로 묶음(제목 기준, except 단어는 지우고 찾음). 실패해도 오늘 화면과 전송은 계속됨
-  - 색은 base.css 맨 위 한 곳(FT 살구색 바탕, 분야별 청록·주황·남보라 `.k-분야id`, 강조 자주색). 큰 숫자는 dashboard.html의 `num`이 요약·제목에서 단위가 붙은 첫 숫자를 찾은 것
+  - 1면(맨 위 큰 기사)은 `src/front.py`가 자동으로 고름: 중요도 `front_min_score`(8) 이상만, 동점이면 `coverage` 회사 → 같은 이슈로 묶인 기사 수 → `issues`에 드는 기사 → 최신. 없거나 키워드 모드면 1면 없이 분야별 첫 기사만
+  - 색은 base.css 맨 위 한 곳(FT 살구색 바탕, 분야별 청록·주황·남보라 `.k-분야id`, 강조 자주색). 숫자는 dashboard.html의 `num`이 찾음: 1면과 분야 첫 기사는 제목에 있는 숫자만, 목록은 요약의 숫자도
 - `src/telegram_send.py` : parse_mode=HTML, 4000자 단위 분할, 400 오류 시 평문 재전송
   - 제목은 굵은 일반 글씨(링크 색 변경 불가), 원문 링크는 메타 줄 끝 '원문↗'으로 분리. 링크는 📊대시보드 → ⚡텔레그램에서 바로 보기 순서, 나뉜 메시지마다 맨 밑에도 📊대시보드 링크
 - `src/telegraph.py` : telegra.ph 페이지 발행 → 텔레그램 인스턴트 뷰로 앱 안에서 바로 열림. 실패 시 대시보드 링크만. config `tg_instant_view`로 끄기 가능, 선택 Secret TELEGRAPH_TOKEN

@@ -9,7 +9,7 @@
 <style>
 __BASE_CSS__
 .f{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin:28px 0 34px;background:var(--wash)}.f.solo{grid-template-columns:1fr}
-.lead{padding:26px 36px 28px 30px}.first{display:inline-block;background:var(--hotfill);color:#fff;font-size:14px;font-weight:700;padding:3px 11px;border-radius:4px;margin-bottom:12px}
+.nofront{height:26px}.lead{padding:26px 36px 28px 30px}.first{display:inline-block;background:var(--hotfill);color:#fff;font-size:14px;font-weight:700;padding:3px 11px;border-radius:4px;margin-bottom:12px}
 .lead h2{font-size:clamp(34px,3.7vw,52px);line-height:1.16;letter-spacing:-.045em;font-weight:800;margin:8px 0 14px;text-wrap:balance}.lead .s p{font-size:16.5px}.lead .s .k{background:var(--tint);border-radius:5px;padding:10px 14px;margin-top:12px}.lead .go{display:inline-block;margin-top:12px}
 .no{font-weight:800;letter-spacing:-.055em;line-height:1;white-space:nowrap}.no small{font-size:.5em;letter-spacing:-.03em;margin-left:.05em;font-weight:750}
 .fig,.top{container-type:inline-size}.fig{background:var(--acc);color:#fff;padding:28px 32px;display:flex;flex-direction:column;justify-content:center}.fig .no{font-size:min(210px,calc(94cqi/var(--w)))}
@@ -36,24 +36,25 @@ const SHORT = { logistics: '물류·항공·해운', energy: '에너지', govern
 D.categories.forEach(c => c.picks.forEach(a => { a.cat = c; }));
 const hit = a => !q || [T(a), a.title, a.source, a.tag, ...(a.summary || [])].join(' ').toLowerCase().includes(q);
 const cats = () => D.categories.map(c => ({ ...c, items: c.picks.filter(hit) }));
-// 대표 기사: 중요도가 가장 높은 기사 (같으면 앞 분야)
-const top1 = () => cats().flatMap(c => c.items).reduce((m, a) => !m || a.score > m.score ? a : m, null);
+// 1면 기사는 src/front.py 가 고름. 크게 실을 만한 기사가 없는 날은 비어 있음
+const top1 = () => D.front && cats().flatMap(c => c.items).find(a => a.url === D.front);
 const tabs = () => `<nav class="tabs" aria-label="분야">${cats().map(c => `<a class="k-${c.id}" href="#${c.id}">${esc(SHORT[c.id] || c.label)} ${c.items.length}</a>`).join('')}</nav>`;
 const total = D.categories.reduce((s, c) => s + c.picks.length, 0);
 const how = D.mode === 'claude' ? '건을 Claude가 고르고 요약했습니다.' : '건을 검색어 기준으로 골랐습니다.';
-// 기사에서 단위가 붙은 첫 숫자를 찾음 (요약 먼저, 없으면 제목). 5곳, 3명처럼 작은 개수는 뜻이 약해 건너뜀
+// 기사에서 단위가 붙은 첫 숫자를 찾음. 크게 싣는 칸은 제목에 있는 숫자만(inTitle), 목록은 요약의 숫자도 씀. 5곳, 3명처럼 작은 개수는 뜻이 약해 건너뜀
 const RE = /(\d[\d,.]*(?:[조억만천]\s?\d[\d,]*)*)((?:조|억|만)?\s?(?:원|달러|척|편|곳|대|배럴|배|건|명|TEU|MW|GW)|%p?)/g;
-const num = a => { for (const s of [...(a.summary || []), T(a)]) for (const m of s.matchAll(RE)) { const u = m[2].trim(); if (/^(편|곳|대|건|명|척|배)$/.test(u) && +m[1] < 10) continue; return { v: m[1], u, s }; } };
+const num = (a, from = [...(a.summary || []), T(a)]) => { for (const s of from) for (const m of s.matchAll(RE)) { const u = m[2].trim(); if (/^(편|곳|대|건|명|척|배)$/.test(u) && +m[1] < 10) continue; return { v: m[1], u, s }; } };
+const inTitle = a => num(a, [T(a)]);
 // --w: 글자 폭 어림값. 숫자가 길면 글자를 줄여 칸에 맞춤
 const big = n => n ? `<p class="no" style="--w:${Math.max(2, [...n.v].reduce((s, c) => s + (/[\d]/.test(c) ? .6 : /[.,]/.test(c) ? .3 : .95), 0) + n.u.length * .5).toFixed(2)}">${esc(n.v)}<small>${esc(n.u)}</small></p>` : '';
-const lead1 = a => `<article class="top">${big(num(a))}<h3>${link(a)}</h3>${meta(a)}${orig(a)}${sum(a)}${go(a)}</article>`;
+const lead1 = a => `<article class="top">${big(inTitle(a))}<h3>${link(a)}</h3>${meta(a)}${orig(a)}${sum(a)}${go(a)}</article>`;
 const row = a => { const n = num(a), p = n && n.s !== T(a) ? esc(n.s) : last(a); return `<details><summary>${chev}${big(n)}<h3>${esc(T(a))}</h3>${p ? `<p class="p">${p}</p>` : ''}${meta(a)}</summary><div class="x">${orig(a)}${sum(a)}${go(a)}</div></details>`; };
 start({ at: `${D.date_label} ${D.generated_at.slice(11, 16)}`, dates: ARCHIVE, now: D.date, draw() {
   const L = top1();
-  if (!L) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
-  const n = num(L);
-  return `<section class="f k-${L.cat.id} ${n ? '' : 'solo'}"><article class="lead"><p class="first">오늘 가장 먼저 볼 기사</p>${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
-  ${n ? `<div class="fig">${big(n)}</div>` : ''}</section>
+  if (!cats().some(c => c.items.length)) return `<p class="none">${q ? `"${esc(q)}" 검색 결과가 없습니다. 다른 단어로 찾아 보세요.` : '오늘 선정된 기사가 없습니다.'}</p>`;
+  const n = L && inTitle(L);
+  return `${L ? `<section class="f k-${L.cat.id} ${n ? '' : 'solo'}"><article class="lead"><p class="first">오늘 가장 먼저 볼 기사</p>${meta(L, esc(L.cat.label) + ', ')}<h2>${link(L)}</h2>${orig(L)}${sum(L)}${go(L)}</article>
+  ${n ? `<div class="fig">${big(n)}</div>` : ''}</section>` : '<div class="nofront"></div>'}
   ${tabs()}<div class="c">${cats().map(c => { const r = c.items.filter(a => a !== L);
     return `<section id="${c.id}" class="k-${c.id}"><h2>${esc(c.label)}<span>${r.length < c.items.length ? '위 기사 밖에 ' : ''}${r.length}건</span></h2>${c.brief ? `<p class="b">${esc(c.brief)}</p>` : ''}${r.map((a, i) => i ? row(a) : lead1(a)).join('')}</section>`; }).join('')}</div>
   <footer><p>${D.lookback_hours}시간 동안 모은 ${D.collected.toLocaleString()}건에서 ${total}${how} __CHANNEL__</p><p>__DISCLAIMER__</p></footer>`;

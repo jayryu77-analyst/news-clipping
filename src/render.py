@@ -8,6 +8,7 @@ import json
 import logging
 import re
 
+from . import front
 from .util import DATA_DIR, OUT_DIR, ROOT
 
 TPL_DIR = ROOT / "templates"
@@ -39,6 +40,8 @@ def render(result: dict, cfg: dict, archive: list) -> str:
     # 요약이 있으면 기사 소개글(snippet)은 화면에 쓰지 않으므로 페이지에 넣지 않음
     slim = lambda a: {k: v for k, v in a.items() if k != "snippet" or not a.get("summary")}
     result = dict(result, categories=[dict(c, picks=[slim(a) for a in c["picks"]]) for c in result["categories"]])
+    lead = front.pick(result, cfg)
+    result["front"] = lead["url"] if lead else None
     return fill("dashboard.html", cfg, {
         "TITLE": html.escape(f"Morning Clipping {result['date']}"),
         "DATA": to_js(result), "ARCHIVE": to_js(archive)})
