@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import datetime
 
 import requests
@@ -148,12 +149,65 @@ def _grounded(line: str, source_text: str) -> bool:
     return all(n in src for n in _nums(line))
 
 
+def _score(v) -> int:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 5
+
+
+def _clean_picks(res: dict) -> list[dict]:
+    """Claude 답의 picks를 기사 목록(dict)으로 정리. 가끔 목록 대신 글자로 오는 경우를 풀어 봄.
+    쓸 수 있는 기사가 하나도 없으면 오류 → 다시 물어봄."""
+    picks = res.get("picks")
+    if isinstance(picks, str):                      # 목록이 통째로 글자로 온 경우
+        try:
+            picks = json.loads(picks)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"picks가 목록이 아님: {picks[:80]!r}") from None
+    if not isinstance(picks, list):
+        raise RuntimeError(f"picks가 목록이 아님: {type(picks).__name__}")
+    out = []
+    for p in picks:
+        if isinstance(p, str):                      # 기사 하나하나가 글자로 온 경우
+            try:
+                p = json.loads(p)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(p, dict):
+            out.append(p)
+    if len(out) < len(picks):
+        log.warning("  형식이 어긋난 기사 %d건 제외", len(picks) - len(out))
+    if not out:
+        raise RuntimeError("쓸 수 있는 기사가 없는 답")
+    return out
+
+
+CLAUDE_TRIES = 3          # 형식이 어긋나거나 일시 오류면 이만큼까지 물어봄
+
+
+def _ask_picks(prompt: str, model: str, key: str) -> tuple[dict, list[dict]]:
+    start = time.time()
+    for i in range(1, CLAUDE_TRIES + 1):
+        try:
+            res = _call_claude(prompt, model, key)
+            return res, _clean_picks(res)
+        except Exception as e:
+            # 키 오류·잔액 부족 등은 다시 물어도 같으므로 바로 중단 (429와 5xx만 재시도)
+            fatal = re.match(r"Claude API 4(?!29)\d\d", str(e))
+            too_long = time.time() - start > 150        # 응답이 너무 느린 날 전체 제한 20분을 넘기지 않게
+            if fatal or too_long or i == CLAUDE_TRIES:
+                raise
+            log.warning("  Claude 답을 못 씀 (%d/%d) → 다시 물어봄: %s", i, CLAUDE_TRIES, str(e)[:150])
+            time.sleep(5 * i)
+
+
 def rank_with_claude(cat: dict, cands: list[dict], n: int, hours: int, model: str, key: str, m: int = 5):
     """(brief, picks(4점 이상), reserves(4점 미만 예비)) 반환."""
     prompt = PROMPT.format(hours=hours, label=cat["label"], items=_fmt_candidates(cands), n=n, m=m)
-    res = _call_claude(prompt, model, key)
+    res, raw_picks = _ask_picks(prompt, model, key)
     picks, used = [], set()
-    for p in res.get("picks", []):
+    for p in raw_picks:
         idx = p.get("id")
         if not isinstance(idx, int) or not (0 <= idx < len(cands)) or idx in used:
             continue
@@ -174,7 +228,7 @@ def rank_with_claude(cat: dict, cands: list[dict], n: int, hours: int, model: st
         if len(summ) < len(summ_raw):
             log.info("  숫자 검증으로 요약 %d줄 제거: %s", len(summ_raw) - len(summ), a["title"][:30])
         a.update({
-            "score": max(1, min(10, int(p.get("score", 5)))),
+            "score": max(1, min(10, _score(p.get("score")))),
             "title_ko": title_ko,
             "summary": summ,
             "tg_line": tg,
